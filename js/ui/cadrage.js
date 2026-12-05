@@ -9,6 +9,8 @@ import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, toast, 
 import { lieuCourant } from './lieu.js';
 import { s } from './faisabilite.js';
 import { RELEVES, urlImageCiel, releveAdapte, coinsPanneaux, lienAladin, ouvrirAladin } from './ciel.js';
+import { parametresCadrage, panneauSimulation } from './simulation.js';
+import { geometrie } from '../calc/simulation.js';
 
 const RAD = Math.PI / 180;
 const FOND_DEFAUT = RELEVES[0].id;
@@ -41,12 +43,12 @@ export function tailleMosaique(fov, cols, rows, recouvrement) {
 
 /** Position et taille de la cible (les corps du Système solaire sont calculés pour maintenant). */
 function positionCible(c) {
-  if (!c.corps) return { ra: c.ascension_droite_h, dec: c.declinaison_deg, taille: c.taille_apparente_arcmin, pa: c.angle_position_deg };
+  if (!c.corps) return { ra: c.ascension_droite_h, dec: c.declinaison_deg, taille: c.taille_apparente_arcmin, pa: c.angle_position_deg, mag: c.magnitude };
   const lieu = lieuCourant();
   const d = new Date();
   const p = Astro.positionApparente(c, d, lieu);
   const pr = Astro.proprietesCorps(c, d, lieu);
-  return { ra: p.ra, dec: p.dec, taille: pr.taille_apparente_arcmin, pa: null };
+  return { ra: p.ra, dec: p.dec, taille: pr.taille_apparente_arcmin, pa: null, mag: pr.magnitude };
 }
 
 export function vueCadrage(main, params = new URLSearchParams()) {
@@ -67,9 +69,11 @@ export function vueCadrage(main, params = new URLSearchParams()) {
   if (cd.objets === undefined) cd.objets = true;
   let dernierRendu = null;
 
+  let simulation = null;
   const rendre = () => {
-    const objs = configObjets();
-    const fov = champConfig(objs);
+    const parametres = parametresCadrage();
+    const g = geometrie(parametres.p);
+    const fov = { l: g.l, h: g.h, focale: g.focale, ech: g.ech };
     const pos = positionCible(cible);
     const ov = Math.max(0, Math.min(0.5, (+cd.recouvrement || 0) / 100));
     const cols = Math.max(1, Math.min(8, +cd.cols || 1));
@@ -171,7 +175,8 @@ export function vueCadrage(main, params = new URLSearchParams()) {
         stat(t('echantillonnage'), `${n(fov.ech, 2)} ″/px`),
         remplissage != null ? stat(t('remplissage'), `${n(remplissage * 100, 0)} %`, remplissage > 1 ? t('depasse_champ') : null) : null,
         fov2 ? stat(comp.nom, `${n(fov2.l, 2)}° × ${n(fov2.h, 2)}°`, t('pointilles')) : null)
-        : h('p', { class: 'panel' }, t('config_incomplete'), ' ', h('a', { href: '#/config' }, t('nav_config'))),
+        : null,
+      parametres.sansConfig && !Object.keys(parametres.modifs).length ? h('p', { class: 'muted' }, icone('info'), ' ', t('sim_generique_court')) : null,
       h('p', { class: 'muted' }, t('cadrage_aide', { n: voisins.length })),
       fov && remplissage > 0.9 ? h('p', {}, h('button', { type: 'button', onclick: () => {
         // n panneaux couvrent f × (n − (n − 1) × ov) : on cherche le plus petit n couvrant la cible + 10 %
@@ -179,6 +184,8 @@ export function vueCadrage(main, params = new URLSearchParams()) {
         cd.cols = Math.min(8, besoin(pos.taille[0] / 60, fov.l)); cd.rows = Math.min(8, besoin((pos.taille[1] || pos.taille[0]) / 60, fov.h));
         enregistrer(); vueCadrage(main);
       } }, t('mosaique_auto'))) : null);
+    if (simulation) simulation.rafraichir();
+    if (badgeModif) badgeModif.hidden = !Object.keys(parametres.modifs).length;
   };
 
   const champ = (label, el, attrs = {}) => h('label', { class: 'field', ...attrs }, h('span', {}, label), el);
@@ -228,13 +235,26 @@ export function vueCadrage(main, params = new URLSearchParams()) {
   };
 
   const objs = configObjets();
+  const badgeModif = h('span', { class: 'badge utilisateur', hidden: true }, t('sim_modifiee'));
+  simulation = panneauSimulation({
+    cible,
+    pos: () => positionCible(cible),
+    objets: () => {
+      const pos = positionCible(cible);
+      const liste = state.data.cibles.filter((c) => !c.corps).map((c) => ({ ra: c.ascension_droite_h, dec: c.declinaison_deg, mag: c.magnitude, type: c.type, taille: c.taille_apparente_arcmin, pa: c.angle_position_deg }));
+      if (cible.corps) liste.push({ ra: pos.ra, dec: pos.dec, mag: pos.mag, type: cible.type, taille: pos.taille, pa: 0 });
+      return liste;
+    },
+    onChange: () => rendre(),
+  });
   remplir(main,
     h('h2', {}, t('cadrage_titre')),
     h('p', { class: 'muted' }, t('cadrage_intro')),
     h('div', { class: 'layout-2' },
       h('form', { class: 'panel', onsubmit: (ev) => ev.preventDefault() },
         champ(t('cible'), inputCible), liste,
-        h('p', {}, h('strong', {}, `${t('configuration')} : `), [objs.camera, objs.optique, objs.reducteur].filter(Boolean).map(nomComplet).join(' + ') || '—', ' — ', h('a', { href: '#/config' }, t('modifier'))),
+        h('p', {}, h('strong', {}, `${t('configuration')} : `), [objs.camera, objs.optique, objs.reducteur].filter(Boolean).map(nomComplet).join(' + ') || t('sim_appareil_generique'),
+          ' ', badgeModif, ' — ', h('button', { type: 'button', class: 'link', onclick: () => document.getElementById('sim-parametres')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, t('sim_reglages'))),
         champ(`${t('rotation')} `, h('div', { class: 'row' }, h('input', { type: 'range', min: -90, max: 90, step: 1, value: cd.rotation || 0, oninput: maj('rotation') }), sortieRot)),
         h('div', { class: 'row' },
           champ(t('colonnes'), h('input', { type: 'number', min: 1, max: 8, value: cd.cols, inputmode: 'numeric', onchange: maj('cols') })),
@@ -256,6 +276,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
           h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, icone('telescope'), t('explorer_aladin')),
           h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, t('ouvrir_aladin'), icone('externe'))),
         zoneAladin, infos)),
+    simulation.element,
   );
   rendre();
 }

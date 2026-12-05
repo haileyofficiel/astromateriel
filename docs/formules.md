@@ -57,6 +57,17 @@ La nuit « du soir au lendemain » est échantillonnée toutes les 5 minutes de 
 - Valeurs supposées si non documentées : RN = 3 e⁻, courant d'obscurité 0,1 e⁻/s/px (non refroidi) ou 0,002 (refroidi). Elles sont signalées dans les hypothèses.
 - Cas de référence (tests) : D = 100 mm, É = 2 ″/px, mono, 300 nm, m = 21 → Φ = 1,005e8 × 300 × 10^−8,4 × π·0,05² × 0,85 × 0,6 × 4 ≈ 1,92 e⁻/s/px.
 
+## Simulation du rendu (onglet Cadrage)
+
+Source : image du relevé choisi (hips2fits, CDS) à l'échelle d'affichage *P* = échantillonnage × *k* (*k* ≥ 1 pixels du capteur par pixel affiché ; *k* = 1 en loupe 100 %), ou ciel synthétique hors ligne (objets du catalogue, champ d'étoiles aléatoire suivant log₁₀ N(<m) ≈ 0,42 m − 3,3 par degré²).
+
+- Linéarisation du relevé : *L* = (v/255)^2,2, fond (médiane) soustrait. Calibration : le flux total de l'ellipse de la cible est égalé à sa magnitude intégrée, *m₁* = m + 2,5 log₁₀(P² ΣL), borné entre 14,5 et 19,5 (1 ≙ *m₁* mag/″²).
+- FWHM = √(seeing² + (116,9/D)² + (2,355 × RMS guidage)²) en ″ ; le flou propre au relevé (≈ 3″ DSS2, 1,3″ Pan-STARRS) est retranché en quadrature.
+- Traînée par pose : 15,04 cos δ × t (trépied fixe), min(2π EP/P × t, 2 EP) (monture non guidée), 0 (guidage).
+- Par pixel affiché et par pose : e = min((S + B + D) t, puits), avec S et B donnés par le flux surfacique de la section Exposition (filtre : largeur de bande, ×0,55 sur le fond pour un filtre anti-pollution, gain forfaitaire ×8 sur les nébuleuses en bande étroite), D le courant d'obscurité ; bruit σ = √(e + k² RN²) / √N.
+- Pose brute : fond conservé (teinte orangée sous un ciel pollué). Empilement : fond et obscurité soustraits.
+- Étirement automatique (lié entre canaux) : point noir = médiane − 2,8 σ_MAD, blanc = saturation, tons moyens réglés pour placer le fond à 0,25 (fonction MTF).
+
 ## Verdict
 
 « Non recommandé » si un critère est bloquant ou si au moins deux échouent ; « Faisable avec précautions » si un échoue ou est limite ; sinon « Faisable ». Pose maximale et trainée forment un seul groupe (même cause).

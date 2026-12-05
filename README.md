@@ -10,7 +10,7 @@ Application statique (HTML + JavaScript modules, sans étape de build). Tous les
 | Onglet | Contenu |
 |---|---|
 | **Ce soir** (accueil) | Classement des ~280 cibles du catalogue pour une nuit, un lieu et une configuration : durée observable sans Lune gênante, frise de la nuit, meilleur moment et hauteur, remplissage du champ, intégration conseillée et nombre de nuits. Score sur 100 détaillé (durée / cadrage / accessibilité), filtres par type, durée minimale, « tient dans le champ », recherche et tri. Un clic ouvre la faisabilité au meilleur moment. |
-| **Cadrage** | **Vraie image du ciel** en fond (relevés DSS2, Pan-STARRS, SDSS, 2MASS, Mellinger via le service hips2fits du CDS) et **exploration interactive Aladin Lite** avec le champ du capteur et la mosaïque dessinés sur le ciel. Champ du capteur dessiné sur le ciel (projection gnomonique, nord en haut, est à gauche) avec les objets voisins (OpenNGC, orientations comprises) et les étoiles brillantes ; rotation de la caméra, mosaïque cols × rangées avec recouvrement (calcul automatique), comparaison avec une configuration sauvegardée, Lune à l'échelle, export SVG. |
+| **Cadrage** | **Vraie image du ciel** en fond (relevés DSS2, Pan-STARRS, SDSS, 2MASS, Mellinger via le service hips2fits du CDS) et **exploration interactive Aladin Lite** avec le champ du capteur et la mosaïque dessinés sur le ciel. Champ du capteur dessiné sur le ciel (projection gnomonique, nord en haut, est à gauche) avec les objets voisins (OpenNGC, orientations comprises) et les étoiles brillantes ; rotation de la caméra, mosaïque cols × rangées avec recouvrement (calcul automatique), comparaison avec une configuration sauvegardée, Lune à l'échelle, export SVG. **Simulation du rendu** : tous les paramètres modifiables (focale, diamètre, obstruction, capteur, pixels, couleur/mono, bruit de lecture, puits, rendement quantique, courant d'obscurité, binning, pose, nombre de poses, filtre, suivi, guidage, turbulence, SQM) et image simulée — pose brute ou empilement traité, vue entière ou loupe 100 % — avec échantillonnage, FWHM, traînée, fond de ciel, bruits, saturation et étirement automatique ; bilan RSB par pixel. |
 | **Mon matériel** | Inventaire (« J'ai » dans le catalogue), équipements personnels absents du catalogue (caméra, télescope, objectif, monture), filtre « mon matériel uniquement » dans la configuration, export / import JSON de toutes les données locales. |
 | **Catalogue** | 75 équipements sur 9 types (caméras, télescopes, réducteurs/correcteurs, objectifs, montures, trépieds, têtes, guidage, filtres). Recherche texte, filtres (type, marque, format de capteur, ouverture, poids, gamme de prix), fiche détaillée avec source, statut et date de vérification, lien vers le site du constructeur. |
 | **Comparer** | Tableau côte à côte de 2 à 4 éléments, lignes différentes surlignées, valeur la plus favorable marquée ★, filtre « différences seulement ». |
@@ -61,11 +61,12 @@ index.html, css/, js/
   js/calc/optics.js       champ, échantillonnage, NPF, trainée, magnitude limite, saturation (fonctions pures)
   js/calc/astro.js        éphémérides (astronomy-engine), fuseaux horaires
   js/calc/compat.js       vérifications de configuration
+  js/calc/simulation.js   simulation du rendu (PSF, traînée, bruits, saturation, empilement, étirement)
   js/calc/feasibility.js  critères de faisabilité et verdict
   js/calc/planning.js     nuit échantillonnée, fenêtres d'observation, classement « Ce soir »
   js/calc/exposure.js     pose unitaire optimale, RSB, intégration totale
   js/calc/geo.js          lecture de coordonnées GPS, DMS, horizon local
-  js/ui/*.js              vues (core, lieu, cesoir, faisabilite, cadrage, equipement, materiel, meteo)
+  js/ui/*.js              vues (core, lieu, cesoir, faisabilite, cadrage, simulation, equipement, materiel, meteo)
   sw.js, manifest.webmanifest, icons/   application installable et hors ligne
   js/vendor/astronomy.js  astronomy-engine 2.1.19 (MIT, Don Cross)
 data/equipment/*.json     catalogue de matériel (un fichier par type)
