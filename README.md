@@ -27,7 +27,17 @@ npm install
 npm start
 ```
 
-puis ouvrir <http://localhost:8080>. N'importe quel serveur statique convient (les données sont chargées par `fetch`, donc l'ouverture directe du fichier `index.html` ne fonctionne pas). Le site peut être publié tel quel (GitHub Pages, Netlify…).
+puis ouvrir <http://localhost:8080>. N'importe quel serveur statique convient (les données sont chargées par `fetch`, donc l'ouverture directe du fichier `index.html` ne fonctionne pas).
+
+## Publication sur GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` valide les données, lance les tests puis publie le site à chaque push sur `main` (ou sur la branche de développement), ou à la demande depuis l'onglet *Actions*. Activation, une seule fois :
+
+1. *Settings → Pages → Build and deployment → Source* : choisir **GitHub Actions**.
+2. Sur un dépôt **privé**, GitHub Pages nécessite un abonnement GitHub Pro, Team ou Enterprise ; sinon, rendre le dépôt public.
+3. Relancer le workflow (*Actions → Publication GitHub Pages → Run workflow*). L'adresse est de la forme `https://<utilisateur>.github.io/astromateriel/`.
+
+Seuls `index.html`, `css/`, `js/`, `data/` et `LICENSE` sont publiés. Tous les chemins sont relatifs : le site fonctionne dans le sous-dossier `/astromateriel/`.
 
 ```bash
 npm run check
