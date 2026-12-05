@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fichier de cibles AstroMatériel",
+  "type": "object",
+  "required": [
+    "source",
+    "cibles"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "licence": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "epoque": {
+      "type": "string"
+    },
+    "cibles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "type",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "noms_communs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alias": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "enum": [
+              "etoile",
+              "amas_ouvert",
+              "amas_globulaire",
+              "nebuleuse",
+              "galaxie",
+              "planete",
+              "lune",
+              "soleil"
+            ]
+          },
+          "sous_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "corps": {
+            "type": "string"
+          },
+          "ascension_droite_h": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "declinaison_deg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "magnitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "taille_apparente_arcmin": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          },
+          "brillance_surface": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "not": {
+            "required": [
+              "corps"
+            ]
+          }
+        },
+        "then": {
+          "required": [
+            "ascension_droite_h",
+            "declinaison_deg"
+          ]
+        }
+      }
+    }
+  }
+}

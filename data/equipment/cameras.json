@@ -1,0 +1,686 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "canon-eos-6d",
+      "type": "camera",
+      "marque": "Canon",
+      "modele": "EOS 6D",
+      "annee": 2012,
+      "gamme_prix": "moyen",
+      "specs": {
+        "categorie": "reflex",
+        "capteur": {
+          "nom": "CMOS 20,2 Mpx",
+          "largeur_mm": 35.8,
+          "hauteur_mm": 23.9
+        },
+        "pixel_um": 6.55,
+        "resolution_px": [
+          5472,
+          3648
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "EF",
+        "tirage_capteur_mm": 44.0,
+        "poids_g": 770
+      },
+      "liens": {
+        "constructeur": "https://www.canon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "canon-eos-ra",
+      "type": "camera",
+      "marque": "Canon",
+      "modele": "EOS Ra",
+      "annee": 2019,
+      "gamme_prix": "avance",
+      "specs": {
+        "categorie": "hybride",
+        "capteur": {
+          "nom": "CMOS 30,3 Mpx (filtre IR modifié Hα)",
+          "largeur_mm": 36.0,
+          "hauteur_mm": 24.0
+        },
+        "pixel_um": 5.36,
+        "resolution_px": [
+          6720,
+          4480
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "RF",
+        "tirage_capteur_mm": 20.0,
+        "poids_g": 660
+      },
+      "liens": {
+        "constructeur": "https://www.canon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "canon-eos-2000d",
+      "type": "camera",
+      "marque": "Canon",
+      "modele": "EOS 2000D",
+      "annee": 2018,
+      "gamme_prix": "entree",
+      "specs": {
+        "categorie": "reflex",
+        "capteur": {
+          "nom": "CMOS APS-C 24,1 Mpx",
+          "largeur_mm": 22.3,
+          "hauteur_mm": 14.9
+        },
+        "pixel_um": 3.72,
+        "resolution_px": [
+          6000,
+          4000
+        ],
+        "format": "aps-c",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "EF",
+        "tirage_capteur_mm": 44.0,
+        "poids_g": 475
+      },
+      "liens": {
+        "constructeur": "https://www.canon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "nikon-d810a",
+      "type": "camera",
+      "marque": "Nikon",
+      "modele": "D810A",
+      "annee": 2015,
+      "gamme_prix": "avance",
+      "specs": {
+        "categorie": "reflex",
+        "capteur": {
+          "nom": "CMOS 36,3 Mpx (sensibilité Hα étendue)",
+          "largeur_mm": 35.9,
+          "hauteur_mm": 24.0
+        },
+        "pixel_um": 4.88,
+        "resolution_px": [
+          7360,
+          4912
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "F",
+        "tirage_capteur_mm": 46.5,
+        "poids_g": 880
+      },
+      "liens": {
+        "constructeur": "https://www.nikon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "nikon-z6-ii",
+      "type": "camera",
+      "marque": "Nikon",
+      "modele": "Z 6II",
+      "annee": 2020,
+      "gamme_prix": "avance",
+      "specs": {
+        "categorie": "hybride",
+        "capteur": {
+          "nom": "CMOS BSI 24,5 Mpx",
+          "largeur_mm": 35.9,
+          "hauteur_mm": 23.9
+        },
+        "pixel_um": 5.94,
+        "resolution_px": [
+          6048,
+          4024
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "Z",
+        "tirage_capteur_mm": 16.0,
+        "poids_g": 705
+      },
+      "liens": {
+        "constructeur": "https://www.nikon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sony-a7-iii",
+      "type": "camera",
+      "marque": "Sony",
+      "modele": "Alpha 7 III",
+      "annee": 2018,
+      "gamme_prix": "moyen",
+      "specs": {
+        "categorie": "hybride",
+        "capteur": {
+          "nom": "CMOS BSI 24,2 Mpx",
+          "largeur_mm": 35.6,
+          "hauteur_mm": 23.8
+        },
+        "pixel_um": 5.93,
+        "resolution_px": [
+          6000,
+          4000
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "E",
+        "tirage_capteur_mm": 18.0,
+        "poids_g": 650
+      },
+      "liens": {
+        "constructeur": "https://www.sony.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sony-a7s-iii",
+      "type": "camera",
+      "marque": "Sony",
+      "modele": "Alpha 7S III",
+      "annee": 2020,
+      "gamme_prix": "haut",
+      "specs": {
+        "categorie": "hybride",
+        "capteur": {
+          "nom": "CMOS BSI 12,1 Mpx",
+          "largeur_mm": 35.6,
+          "hauteur_mm": 23.8
+        },
+        "pixel_um": 8.4,
+        "resolution_px": [
+          4240,
+          2832
+        ],
+        "format": "plein_format",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "E",
+        "tirage_capteur_mm": 18.0,
+        "poids_g": 699
+      },
+      "liens": {
+        "constructeur": "https://www.sony.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "om-system-e-m10-iii",
+      "type": "camera",
+      "marque": "Olympus",
+      "modele": "OM-D E-M10 Mark III",
+      "annee": 2017,
+      "gamme_prix": "entree",
+      "specs": {
+        "categorie": "hybride",
+        "capteur": {
+          "nom": "Live MOS 16,1 Mpx",
+          "largeur_mm": 17.3,
+          "hauteur_mm": 13.0
+        },
+        "pixel_um": 3.75,
+        "resolution_px": [
+          4608,
+          3456
+        ],
+        "format": "m43",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": null,
+        "capacite_puits_e": null,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 12,
+        "connexion": "MFT",
+        "tirage_capteur_mm": 19.25,
+        "poids_g": 410
+      },
+      "liens": {
+        "constructeur": "https://explore.omsystem.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi2600mc-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI2600MC Pro",
+      "annee": 2020,
+      "gamme_prix": "avance",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX571",
+          "largeur_mm": 23.5,
+          "hauteur_mm": 15.7
+        },
+        "pixel_um": 3.76,
+        "resolution_px": [
+          6248,
+          4176
+        ],
+        "format": "aps-c",
+        "couleur": true,
+        "refroidie": true,
+        "bruit_lecture_e": 1.0,
+        "capacite_puits_e": 50000,
+        "courant_obscurite_e_s": 0.0022,
+        "adc_bits": 16,
+        "connexion": "M42",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 700
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi2600mm-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI2600MM Pro",
+      "annee": 2021,
+      "gamme_prix": "avance",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX571 (mono)",
+          "largeur_mm": 23.5,
+          "hauteur_mm": 15.7
+        },
+        "pixel_um": 3.76,
+        "resolution_px": [
+          6248,
+          4176
+        ],
+        "format": "aps-c",
+        "couleur": false,
+        "refroidie": true,
+        "bruit_lecture_e": 1.0,
+        "capacite_puits_e": 50000,
+        "courant_obscurite_e_s": 0.0022,
+        "adc_bits": 16,
+        "connexion": "M42",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 700
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi533mc-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI533MC Pro",
+      "annee": 2020,
+      "gamme_prix": "moyen",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX533",
+          "largeur_mm": 11.31,
+          "hauteur_mm": 11.31
+        },
+        "pixel_um": 3.76,
+        "resolution_px": [
+          3008,
+          3008
+        ],
+        "format": "1\"",
+        "couleur": true,
+        "refroidie": true,
+        "bruit_lecture_e": 1.0,
+        "capacite_puits_e": 50000,
+        "courant_obscurite_e_s": 8e-05,
+        "adc_bits": 14,
+        "connexion": "M42",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 470
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi294mc-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI294MC Pro",
+      "annee": 2017,
+      "gamme_prix": "moyen",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX294",
+          "largeur_mm": 19.1,
+          "hauteur_mm": 13.0
+        },
+        "pixel_um": 4.63,
+        "resolution_px": [
+          4144,
+          2822
+        ],
+        "format": "4/3\"",
+        "couleur": true,
+        "refroidie": true,
+        "bruit_lecture_e": 1.2,
+        "capacite_puits_e": 63700,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 14,
+        "connexion": "M42",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 410
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi183mm-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI183MM Pro",
+      "annee": 2017,
+      "gamme_prix": "moyen",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX183 (mono)",
+          "largeur_mm": 13.2,
+          "hauteur_mm": 8.8
+        },
+        "pixel_um": 2.4,
+        "resolution_px": [
+          5496,
+          3672
+        ],
+        "format": "1\"",
+        "couleur": false,
+        "refroidie": true,
+        "bruit_lecture_e": 1.6,
+        "capacite_puits_e": 15000,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 12,
+        "connexion": "M42",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 410
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi6200mm-pro",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI6200MM Pro",
+      "annee": 2020,
+      "gamme_prix": "haut",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX455 (mono)",
+          "largeur_mm": 36.0,
+          "hauteur_mm": 24.0
+        },
+        "pixel_um": 3.76,
+        "resolution_px": [
+          9576,
+          6388
+        ],
+        "format": "plein_format",
+        "couleur": false,
+        "refroidie": true,
+        "bruit_lecture_e": 1.2,
+        "capacite_puits_e": 51400,
+        "courant_obscurite_e_s": 0.0022,
+        "adc_bits": 16,
+        "connexion": "M54",
+        "tirage_capteur_mm": 17.5,
+        "poids_g": 700
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi585mc",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI585MC",
+      "annee": 2022,
+      "gamme_prix": "entree",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX585",
+          "largeur_mm": 11.2,
+          "hauteur_mm": 6.3
+        },
+        "pixel_um": 2.9,
+        "resolution_px": [
+          3840,
+          2160
+        ],
+        "format": "1/1.2\"",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": 0.8,
+        "capacite_puits_e": 47000,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 12,
+        "connexion": "M42",
+        "tirage_capteur_mm": 12.5,
+        "poids_g": 126
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi224mc",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI224MC",
+      "annee": 2015,
+      "gamme_prix": "entree",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Sony IMX224",
+          "largeur_mm": 4.9,
+          "hauteur_mm": 3.7
+        },
+        "pixel_um": 3.75,
+        "resolution_px": [
+          1304,
+          976
+        ],
+        "format": "1/3\"",
+        "couleur": true,
+        "refroidie": false,
+        "bruit_lecture_e": 0.8,
+        "capacite_puits_e": 19200,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 12,
+        "connexion": "M42",
+        "tirage_capteur_mm": 12.5,
+        "poids_g": 120
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-asi120mm-mini",
+      "type": "camera",
+      "marque": "ZWO",
+      "modele": "ASI120MM Mini",
+      "annee": 2017,
+      "gamme_prix": "entree",
+      "specs": {
+        "categorie": "astro_cmos",
+        "capteur": {
+          "nom": "Aptina AR0130CS (mono)",
+          "largeur_mm": 4.8,
+          "hauteur_mm": 3.6
+        },
+        "pixel_um": 3.75,
+        "resolution_px": [
+          1280,
+          960
+        ],
+        "format": "1/3\"",
+        "couleur": false,
+        "refroidie": false,
+        "bruit_lecture_e": 4.0,
+        "capacite_puits_e": 13000,
+        "courant_obscurite_e_s": null,
+        "adc_bits": 12,
+        "connexion": "1.25\"",
+        "tirage_capteur_mm": null,
+        "poids_g": 60
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05",
+      "usage": "guidage"
+    }
+  ]
+}

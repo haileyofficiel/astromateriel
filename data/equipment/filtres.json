@@ -1,0 +1,241 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "optolong-l-extreme",
+      "type": "filtre",
+      "marque": "Optolong",
+      "modele": "L-eXtreme (Hα + OIII 7 nm)",
+      "annee": 2020,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_filtre": "dual_band",
+        "bandes": [
+          {
+            "nom": "Ha",
+            "centre_nm": 656.3,
+            "largeur_nm": 7
+          },
+          {
+            "nom": "OIII",
+            "centre_nm": 500.7,
+            "largeur_nm": 7
+          }
+        ],
+        "bande_passante_nm": null,
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "clip"
+        ],
+        "epaisseur_mm": 2.0,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.optolong.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "optolong-l-pro",
+      "type": "filtre",
+      "marque": "Optolong",
+      "modele": "L-Pro",
+      "annee": 2018,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_filtre": "pollution_lumineuse",
+        "bandes": [],
+        "bande_passante_nm": [
+          430,
+          690
+        ],
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "clip"
+        ],
+        "epaisseur_mm": 1.85,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.optolong.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-uv-ir-cut",
+      "type": "filtre",
+      "marque": "Baader Planetarium",
+      "modele": "UV/IR-Cut / L",
+      "annee": 2008,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_filtre": "uv_ir",
+        "bandes": [],
+        "bande_passante_nm": [
+          420,
+          680
+        ],
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "M48"
+        ],
+        "epaisseur_mm": 2.0,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-ha-65nm",
+      "type": "filtre",
+      "marque": "Baader Planetarium",
+      "modele": "Hα 6,5 nm CMOS",
+      "annee": 2017,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_filtre": "bande_etroite",
+        "bandes": [
+          {
+            "nom": "Ha",
+            "centre_nm": 656.3,
+            "largeur_nm": 6.5
+          }
+        ],
+        "bande_passante_nm": null,
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "36 mm"
+        ],
+        "epaisseur_mm": 2.0,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-oiii-85nm",
+      "type": "filtre",
+      "marque": "Baader Planetarium",
+      "modele": "OIII 8,5 nm CMOS",
+      "annee": 2017,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_filtre": "bande_etroite",
+        "bandes": [
+          {
+            "nom": "OIII",
+            "centre_nm": 500.7,
+            "largeur_nm": 8.5
+          }
+        ],
+        "bande_passante_nm": null,
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "36 mm"
+        ],
+        "epaisseur_mm": 2.0,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-sii-8nm",
+      "type": "filtre",
+      "marque": "Baader Planetarium",
+      "modele": "SII 8 nm CMOS",
+      "annee": 2017,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_filtre": "bande_etroite",
+        "bandes": [
+          {
+            "nom": "SII",
+            "centre_nm": 672.4,
+            "largeur_nm": 8
+          }
+        ],
+        "bande_passante_nm": null,
+        "formats": [
+          "2\"",
+          "1.25\"",
+          "36 mm"
+        ],
+        "epaisseur_mm": 2.0,
+        "securite_solaire": false
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-astrosolar-od5",
+      "type": "filtre",
+      "marque": "Baader Planetarium",
+      "modele": "AstroSolar OD 5.0 (film, pleine ouverture)",
+      "annee": 1999,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_filtre": "solaire",
+        "bandes": [],
+        "bande_passante_nm": null,
+        "formats": [
+          "feuille à monter devant l'ouverture"
+        ],
+        "epaisseur_mm": 0.012,
+        "securite_solaire": true
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "skywatcher-reducteur-085-80ed",
+      "type": "reducteur",
+      "marque": "Sky-Watcher",
+      "modele": "Réducteur/correcteur 0,85× pour Evostar 80ED",
+      "annee": 2011,
+      "gamme_prix": "entree",
+      "specs": {
+        "role": "reducteur",
+        "facteur": 0.85,
+        "telescopes_compatibles": [
+          "skywatcher-evostar-80ed"
+        ],
+        "backfocus_mm": 55,
+        "cercle_image_mm": 44,
+        "connexion_entree": "2\"",
+        "connexion_sortie": "M48",
+        "poids_g": 330
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-reducteur-085-72ed",
+      "type": "reducteur",
+      "marque": "Sky-Watcher",
+      "modele": "Réducteur/correcteur 0,85× pour Evostar 72ED",
+      "annee": 2019,
+      "gamme_prix": "entree",
+      "specs": {
+        "role": "reducteur",
+        "facteur": 0.85,
+        "telescopes_compatibles": [
+          "skywatcher-evostar-72ed"
+        ],
+        "backfocus_mm": 55,
+        "cercle_image_mm": 44,
+        "connexion_entree": "2\"",
+        "connexion_sortie": "M48",
+        "poids_g": 300
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "celestron-reducteur-f63",
+      "type": "reducteur",
+      "marque": "Celestron",
+      "modele": "Réducteur/correcteur f/6.3",
+      "annee": 1995,
+      "gamme_prix": "entree",
+      "specs": {
+        "role": "reducteur",
+        "facteur": 0.63,
+        "telescopes_compatibles": [
+          "celestron-c8"
+        ],
+        "backfocus_mm": 105,
+        "cercle_image_mm": 24,
+        "connexion_entree": "SCT",
+        "connexion_sortie": "SCT",
+        "poids_g": 220
+      },
+      "liens": {
+        "constructeur": "https://www.celestron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "celestron-reducteur-edgehd8-07",
+      "type": "reducteur",
+      "marque": "Celestron",
+      "modele": "Réducteur 0,7× EdgeHD 8",
+      "annee": 2013,
+      "gamme_prix": "moyen",
+      "specs": {
+        "role": "reducteur",
+        "facteur": 0.7,
+        "telescopes_compatibles": [
+          "celestron-edgehd-8"
+        ],
+        "backfocus_mm": 105,
+        "cercle_image_mm": 30,
+        "connexion_entree": "SCT",
+        "connexion_sortie": "SCT",
+        "poids_g": 450
+      },
+      "liens": {
+        "constructeur": "https://www.celestron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "baader-mpcc-mark-iii",
+      "type": "reducteur",
+      "marque": "Baader Planetarium",
+      "modele": "MPCC Mark III (correcteur de coma)",
+      "annee": 2014,
+      "gamme_prix": "entree",
+      "specs": {
+        "role": "correcteur",
+        "facteur": 1.0,
+        "telescopes_compatibles": [
+          "skywatcher-150pds",
+          "skywatcher-200pds"
+        ],
+        "backfocus_mm": 55,
+        "cercle_image_mm": 44,
+        "connexion_entree": "2\"",
+        "connexion_sortie": "M42",
+        "poids_g": 190
+      },
+      "liens": {
+        "constructeur": "https://www.baader-planetarium.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "william-optics-flat61a",
+      "type": "reducteur",
+      "marque": "William Optics",
+      "modele": "Flat61A (aplanisseur)",
+      "annee": 2020,
+      "gamme_prix": "entree",
+      "specs": {
+        "role": "aplanisseur",
+        "facteur": 1.0,
+        "telescopes_compatibles": [
+          "william-optics-zenithstar-61"
+        ],
+        "backfocus_mm": 55,
+        "cercle_image_mm": 44,
+        "connexion_entree": "2\"",
+        "connexion_sortie": "M48",
+        "poids_g": 280
+      },
+      "liens": {
+        "constructeur": "https://williamoptics.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

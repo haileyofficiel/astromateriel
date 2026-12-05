@@ -1,0 +1,929 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astromateriel.local/schemas/equipement.schema.json",
+  "title": "Fichier d'équipements AstroMatériel",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "equipements"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string"
+    },
+    "equipements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/equipement"
+      }
+    }
+  },
+  "$defs": {
+    "equipement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "marque",
+        "modele",
+        "annee",
+        "gamme_prix",
+        "specs",
+        "liens",
+        "source_donnees",
+        "date_verification"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "type": {
+          "enum": [
+            "camera",
+            "telescope",
+            "reducteur",
+            "objectif",
+            "monture",
+            "trepied",
+            "tete",
+            "guidage",
+            "filtre"
+          ]
+        },
+        "marque": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modele": {
+          "type": "string",
+          "minLength": 1
+        },
+        "annee": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "gamme_prix": {
+          "enum": [
+            "entree",
+            "moyen",
+            "avance",
+            "haut"
+          ]
+        },
+        "usage": {
+          "enum": [
+            "guidage",
+            "imagerie"
+          ]
+        },
+        "specs": {
+          "type": "object"
+        },
+        "specs_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "liens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "constructeur"
+          ],
+          "properties": {
+            "constructeur": {
+              "type": "string",
+              "format": "uri"
+            },
+            "fiche": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "source_donnees": {
+          "$ref": "#/$defs/source"
+        },
+        "date_verification": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "camera"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "categorie",
+                  "capteur",
+                  "pixel_um",
+                  "resolution_px",
+                  "format",
+                  "couleur",
+                  "refroidie",
+                  "bruit_lecture_e",
+                  "capacite_puits_e",
+                  "courant_obscurite_e_s",
+                  "adc_bits",
+                  "connexion",
+                  "tirage_capteur_mm",
+                  "poids_g"
+                ],
+                "properties": {
+                  "categorie": {
+                    "enum": [
+                      "reflex",
+                      "hybride",
+                      "astro_cmos",
+                      "astro_ccd"
+                    ]
+                  },
+                  "capteur": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "nom",
+                      "largeur_mm",
+                      "hauteur_mm"
+                    ],
+                    "properties": {
+                      "nom": {
+                        "type": "string"
+                      },
+                      "largeur_mm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "hauteur_mm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  },
+                  "pixel_um": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "resolution_px": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "format": {
+                    "type": "string"
+                  },
+                  "couleur": {
+                    "type": "boolean"
+                  },
+                  "refroidie": {
+                    "type": "boolean"
+                  },
+                  "bruit_lecture_e": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "capacite_puits_e": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "courant_obscurite_e_s": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "adc_bits": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "connexion": {
+                    "type": "string",
+                    "enum": [
+                      "EF",
+                      "RF",
+                      "F",
+                      "Z",
+                      "E",
+                      "MFT",
+                      "L",
+                      "X",
+                      "M42",
+                      "M48",
+                      "M54",
+                      "SCT",
+                      "2\"",
+                      "1.25\""
+                    ]
+                  },
+                  "tirage_capteur_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "poids_g": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "telescope"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type_optique",
+                  "ouverture_mm",
+                  "focale_mm",
+                  "rapport_f",
+                  "correction_champ",
+                  "cercle_image_mm",
+                  "backfocus_mm",
+                  "course_mise_au_point_mm",
+                  "obstruction_pct",
+                  "connexion_sortie",
+                  "poids_kg",
+                  "longueur_mm"
+                ],
+                "properties": {
+                  "type_optique": {
+                    "enum": [
+                      "refracteur",
+                      "newtonien",
+                      "schmidt_cassegrain",
+                      "ritchey_chretien",
+                      "maksutov_cassegrain",
+                      "rasa"
+                    ]
+                  },
+                  "ouverture_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "focale_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "rapport_f": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "correction_champ": {
+                    "enum": [
+                      "aucune",
+                      "integre",
+                      "necessite_correcteur"
+                    ]
+                  },
+                  "cercle_image_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "backfocus_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "course_mise_au_point_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "obstruction_pct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "connexion_sortie": {
+                    "type": "string",
+                    "enum": [
+                      "EF",
+                      "RF",
+                      "F",
+                      "Z",
+                      "E",
+                      "MFT",
+                      "L",
+                      "X",
+                      "M42",
+                      "M48",
+                      "M54",
+                      "SCT",
+                      "2\"",
+                      "1.25\""
+                    ]
+                  },
+                  "poids_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "longueur_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "reducteur"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "facteur",
+                  "telescopes_compatibles",
+                  "backfocus_mm",
+                  "cercle_image_mm",
+                  "connexion_entree",
+                  "connexion_sortie",
+                  "poids_g"
+                ],
+                "properties": {
+                  "role": {
+                    "enum": [
+                      "reducteur",
+                      "correcteur",
+                      "aplanisseur"
+                    ]
+                  },
+                  "facteur": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "telescopes_compatibles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "backfocus_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "cercle_image_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "connexion_entree": {
+                    "type": "string",
+                    "enum": [
+                      "EF",
+                      "RF",
+                      "F",
+                      "Z",
+                      "E",
+                      "MFT",
+                      "L",
+                      "X",
+                      "M42",
+                      "M48",
+                      "M54",
+                      "SCT",
+                      "2\"",
+                      "1.25\""
+                    ]
+                  },
+                  "connexion_sortie": {
+                    "type": "string",
+                    "enum": [
+                      "EF",
+                      "RF",
+                      "F",
+                      "Z",
+                      "E",
+                      "MFT",
+                      "L",
+                      "X",
+                      "M42",
+                      "M48",
+                      "M54",
+                      "SCT",
+                      "2\"",
+                      "1.25\""
+                    ]
+                  },
+                  "poids_g": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "objectif"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "focale_min_mm",
+                  "focale_max_mm",
+                  "ouverture_max",
+                  "couverture",
+                  "montures_disponibles",
+                  "poids_g",
+                  "filetage_filtre_mm"
+                ],
+                "properties": {
+                  "focale_min_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "focale_max_mm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "ouverture_max": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "couverture": {
+                    "enum": [
+                      "plein_format",
+                      "aps-c",
+                      "m43"
+                    ]
+                  },
+                  "montures_disponibles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "EF",
+                        "RF",
+                        "F",
+                        "Z",
+                        "E",
+                        "MFT",
+                        "L",
+                        "X",
+                        "M42",
+                        "M48",
+                        "M54",
+                        "SCT",
+                        "2\"",
+                        "1.25\""
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "poids_g": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "filetage_filtre_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "monture"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type_monture",
+                  "goto",
+                  "suivi",
+                  "charge_max_kg",
+                  "charge_max_sans_contrepoids_kg",
+                  "poids_kg",
+                  "erreur_periodique_arcsec",
+                  "periode_vis_s",
+                  "alimentation",
+                  "port_autoguidage"
+                ],
+                "properties": {
+                  "type_monture": {
+                    "enum": [
+                      "equatoriale",
+                      "equatoriale_tracker",
+                      "altaz"
+                    ]
+                  },
+                  "goto": {
+                    "type": "boolean"
+                  },
+                  "suivi": {
+                    "type": "boolean"
+                  },
+                  "charge_max_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "charge_max_sans_contrepoids_kg": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "poids_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "erreur_periodique_arcsec": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "periode_vis_s": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "alimentation": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "port_autoguidage": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "trepied"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "hauteur_min_cm",
+                  "hauteur_max_cm",
+                  "charge_max_kg",
+                  "materiau",
+                  "poids_kg",
+                  "connexion_tete"
+                ],
+                "properties": {
+                  "hauteur_min_cm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "hauteur_max_cm": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "charge_max_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "materiau": {
+                    "type": "string"
+                  },
+                  "poids_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "connexion_tete": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type_tete",
+                  "charge_max_kg",
+                  "poids_kg",
+                  "connexion"
+                ],
+                "properties": {
+                  "type_tete": {
+                    "enum": [
+                      "equatoriale",
+                      "altaz",
+                      "photo_rotule"
+                    ]
+                  },
+                  "charge_max_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "poids_kg": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "connexion": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "guidage"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type_guidage",
+                  "focale_mm",
+                  "ouverture_mm",
+                  "poids_g",
+                  "epaisseur_optique_mm",
+                  "camera_associee"
+                ],
+                "properties": {
+                  "type_guidage": {
+                    "enum": [
+                      "lunette_guide",
+                      "diviseur_hors_axe"
+                    ]
+                  },
+                  "focale_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "ouverture_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "poids_g": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "epaisseur_optique_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "camera_associee": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "filtre"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "specs": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type_filtre",
+                  "bandes",
+                  "bande_passante_nm",
+                  "formats",
+                  "epaisseur_mm",
+                  "securite_solaire"
+                ],
+                "properties": {
+                  "type_filtre": {
+                    "enum": [
+                      "uv_ir",
+                      "pollution_lumineuse",
+                      "bande_etroite",
+                      "dual_band",
+                      "solaire"
+                    ]
+                  },
+                  "bandes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "nom",
+                        "centre_nm",
+                        "largeur_nm"
+                      ],
+                      "properties": {
+                        "nom": {
+                          "type": "string"
+                        },
+                        "centre_nm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "largeur_nm": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        }
+                      }
+                    }
+                  },
+                  "bande_passante_nm": {
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "formats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "epaisseur_mm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "securite_solaire": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "statut",
+        "reference"
+      ],
+      "properties": {
+        "statut": {
+          "enum": [
+            "constructeur",
+            "verifie_communautaire",
+            "mesure",
+            "a_verifier"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

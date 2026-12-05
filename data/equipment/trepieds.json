@@ -1,0 +1,105 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "manfrotto-mt055xpro3",
+      "type": "trepied",
+      "marque": "Manfrotto",
+      "modele": "055 aluminium 3 sections (MT055XPRO3)",
+      "annee": 2015,
+      "gamme_prix": "moyen",
+      "specs": {
+        "hauteur_min_cm": 9,
+        "hauteur_max_cm": 170,
+        "charge_max_kg": 9.0,
+        "materiau": "aluminium",
+        "poids_kg": 2.5,
+        "connexion_tete": "3/8\""
+      },
+      "liens": {
+        "constructeur": "https://www.manfrotto.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-trepied-heq5",
+      "type": "trepied",
+      "marque": "Sky-Watcher",
+      "modele": "Trépied acier 1,75\" (HEQ5)",
+      "annee": 2005,
+      "gamme_prix": "entree",
+      "specs": {
+        "hauteur_min_cm": 75,
+        "hauteur_max_cm": 125,
+        "charge_max_kg": 15.0,
+        "materiau": "acier",
+        "poids_kg": 5.5,
+        "connexion_tete": "HEQ5"
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-trepied-eq6",
+      "type": "trepied",
+      "marque": "Sky-Watcher",
+      "modele": "Trépied acier 2\" (EQ6)",
+      "annee": 2005,
+      "gamme_prix": "moyen",
+      "specs": {
+        "hauteur_min_cm": 80,
+        "hauteur_max_cm": 130,
+        "charge_max_kg": 25.0,
+        "materiau": "acier",
+        "poids_kg": 7.5,
+        "connexion_tete": "EQ6"
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "ioptron-literoc",
+      "type": "trepied",
+      "marque": "iOptron",
+      "modele": "LiteRoc 1,5\"",
+      "annee": 2016,
+      "gamme_prix": "moyen",
+      "specs": {
+        "hauteur_min_cm": 78,
+        "hauteur_max_cm": 125,
+        "charge_max_kg": 20.0,
+        "materiau": "acier",
+        "poids_kg": 4.5,
+        "connexion_tete": "iOptron"
+      },
+      "liens": {
+        "constructeur": "https://www.ioptron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

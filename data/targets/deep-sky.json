@@ -1,0 +1,3526 @@
+{
+ "source": "OpenNGC (https://github.com/mattiaverga/OpenNGC), extrait via pyongc 1.2.2",
+ "licence": "CC-BY-SA-4.0",
+ "attribution": "OpenNGC — Mattia Verga et contributeurs",
+ "epoque": "J2000",
+ "cibles": [
+  {
+   "id": "m1",
+   "nom": "M1",
+   "noms_communs": [
+    "Crab Nebula"
+   ],
+   "alias": [
+    "NGC 1952"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "remanent_supernova",
+   "ascension_droite_h": 5.57555,
+   "declinaison_deg": 22.0145,
+   "magnitude": 8.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.0,
+    4.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Tau",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m2",
+   "nom": "M2",
+   "noms_communs": [],
+   "alias": [
+    "NGC 7089"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 21.5575,
+   "declinaison_deg": -0.8233,
+   "magnitude": 6.25,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.4,
+    8.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Aqr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m3",
+   "nom": "M3",
+   "noms_communs": [],
+   "alias": [
+    "NGC 5272"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 13.70312,
+   "declinaison_deg": 28.3754,
+   "magnitude": 6.39,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.2,
+    16.2
+   ],
+   "brillance_surface": null,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m4",
+   "nom": "M4",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6121"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.39317,
+   "declinaison_deg": -26.5255,
+   "magnitude": 5.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    28.2,
+    28.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Sco",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m5",
+   "nom": "M5",
+   "noms_communs": [],
+   "alias": [
+    "NGC 5904"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 15.30938,
+   "declinaison_deg": 2.0827,
+   "magnitude": 5.95,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    15.0,
+    15.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Se1",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m6",
+   "nom": "M6",
+   "noms_communs": [
+    "Butterfly Cluster"
+   ],
+   "alias": [
+    "NGC 6405"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 17.67243,
+   "declinaison_deg": -32.2542,
+   "magnitude": 4.2,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    15.6,
+    15.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Sco",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m7",
+   "nom": "M7",
+   "noms_communs": [
+    "Ptolemy's Cluster"
+   ],
+   "alias": [
+    "NGC 6475"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 17.89755,
+   "declinaison_deg": -34.7928,
+   "magnitude": 3.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    22.2,
+    22.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Sco",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m8",
+   "nom": "M8",
+   "noms_communs": [
+    "Lagoon Nebula"
+   ],
+   "alias": [
+    "NGC 6523",
+    "NGC 6533"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 18.06146,
+   "declinaison_deg": -24.3802,
+   "magnitude": 5.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    45.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m9",
+   "nom": "M9",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6333"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 17.31994,
+   "declinaison_deg": -18.5162,
+   "magnitude": 8.42,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.9,
+    6.9
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m10",
+   "nom": "M10",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6254"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.9525,
+   "declinaison_deg": -4.0993,
+   "magnitude": 4.98,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.3,
+    9.3
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m11",
+   "nom": "M11",
+   "noms_communs": [
+    "Amas de l'Ecu de Sobieski",
+    "Wild Duck Cluster"
+   ],
+   "alias": [
+    "NGC 6705"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 18.85166,
+   "declinaison_deg": -6.27,
+   "magnitude": 5.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.0,
+    9.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sct",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m12",
+   "nom": "M12",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6218"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.78737,
+   "declinaison_deg": -1.9478,
+   "magnitude": 6.07,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.1,
+    11.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m13",
+   "nom": "M13",
+   "noms_communs": [
+    "Hercules Globular Cluster"
+   ],
+   "alias": [
+    "NGC 6205"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.6949,
+   "declinaison_deg": 36.4613,
+   "magnitude": 5.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.5,
+    16.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Her",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m14",
+   "nom": "M14",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6402"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 17.62671,
+   "declinaison_deg": -3.2459,
+   "magnitude": 5.73,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.9,
+    9.9
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m15",
+   "nom": "M15",
+   "noms_communs": [],
+   "alias": [
+    "NGC 7078"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 21.49955,
+   "declinaison_deg": 12.1668,
+   "magnitude": 6.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.1,
+    11.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Peg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m16",
+   "nom": "M16",
+   "noms_communs": [
+    "Eagle Nebula"
+   ],
+   "alias": [
+    "NGC 6611"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 18.31338,
+   "declinaison_deg": -13.8072,
+   "magnitude": 6.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    120.0,
+    25.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Se2",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m17",
+   "nom": "M17",
+   "noms_communs": [
+    "Checkmark Nebula",
+    "Lobster Nebula",
+    "Swan Nebula",
+    "omega Nebula"
+   ],
+   "alias": [
+    "NGC 6618"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 18.34642,
+   "declinaison_deg": -16.1715,
+   "magnitude": 7.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    12.6,
+    12.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m18",
+   "nom": "M18",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6613"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 18.33291,
+   "declinaison_deg": -17.102,
+   "magnitude": 6.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.0,
+    6.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m19",
+   "nom": "M19",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6273"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 17.0438,
+   "declinaison_deg": -26.2679,
+   "magnitude": 5.57,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.5,
+    7.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m20",
+   "nom": "M20",
+   "noms_communs": [
+    "Trifid Nebula"
+   ],
+   "alias": [
+    "NGC 6514"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 18.04503,
+   "declinaison_deg": -22.9719,
+   "magnitude": 8.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    28.0,
+    28.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m21",
+   "nom": "M21",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6531"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 18.0704,
+   "declinaison_deg": -22.4901,
+   "magnitude": 5.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.0,
+    6.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m22",
+   "nom": "M22",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6656"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 18.60672,
+   "declinaison_deg": -23.9034,
+   "magnitude": 6.17,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    12.6,
+    12.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m23",
+   "nom": "M23",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6494"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 17.95133,
+   "declinaison_deg": -18.9853,
+   "magnitude": 5.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.8,
+    16.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m24",
+   "nom": "M24",
+   "noms_communs": [
+    "Small Sgr Star Cloud"
+   ],
+   "alias": [
+    "IC 4715"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": "association",
+   "ascension_droite_h": 18.28226,
+   "declinaison_deg": -18.5146,
+   "magnitude": 4.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    120.0,
+    60.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m25",
+   "nom": "M25",
+   "noms_communs": [],
+   "alias": [
+    "IC 4725"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 18.52966,
+   "declinaison_deg": -19.1149,
+   "magnitude": 4.6,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.1,
+    14.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m26",
+   "nom": "M26",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6694"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 18.75518,
+   "declinaison_deg": -9.3836,
+   "magnitude": 8.87,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.0,
+    6.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sct",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m27",
+   "nom": "M27",
+   "noms_communs": [
+    "Dumbbell Nebula"
+   ],
+   "alias": [
+    "NGC 6853"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 19.99344,
+   "declinaison_deg": 22.721,
+   "magnitude": 7.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.7,
+    6.7
+   ],
+   "brillance_surface": null,
+   "constellation": "Vul",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m28",
+   "nom": "M28",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6626"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 18.40914,
+   "declinaison_deg": -24.8698,
+   "magnitude": 6.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.1,
+    5.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m29",
+   "nom": "M29",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6913"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 20.39938,
+   "declinaison_deg": 38.5077,
+   "magnitude": 6.6,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    3.6,
+    3.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m30",
+   "nom": "M30",
+   "noms_communs": [],
+   "alias": [
+    "NGC 7099"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 21.67278,
+   "declinaison_deg": -23.1791,
+   "magnitude": 7.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.0,
+    9.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cap",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m31",
+   "nom": "M31",
+   "noms_communs": [
+    "Andromeda Galaxy"
+   ],
+   "alias": [
+    "NGC 224"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.71232,
+   "declinaison_deg": 41.2691,
+   "magnitude": 3.44,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    177.83,
+    69.66
+   ],
+   "brillance_surface": 23.63,
+   "constellation": "And",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m32",
+   "nom": "M32",
+   "noms_communs": [],
+   "alias": [
+    "NGC 221"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.71162,
+   "declinaison_deg": 40.8653,
+   "magnitude": 8.13,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.74,
+    4.86
+   ],
+   "brillance_surface": 22.17,
+   "constellation": "And",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m33",
+   "nom": "M33",
+   "noms_communs": [
+    "Triangulum Galaxy",
+    "Triangulum Pinwheel"
+   ],
+   "alias": [
+    "NGC 598"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 1.56414,
+   "declinaison_deg": 30.6602,
+   "magnitude": 5.79,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    62.09,
+    36.73
+   ],
+   "brillance_surface": 23.61,
+   "constellation": "Tri",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m34",
+   "nom": "M34",
+   "noms_communs": [],
+   "alias": [
+    "NGC 1039"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 2.70206,
+   "declinaison_deg": 42.7461,
+   "magnitude": 5.2,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    22.5,
+    22.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m35",
+   "nom": "M35",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2168"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 6.15141,
+   "declinaison_deg": 24.3386,
+   "magnitude": 5.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    24.0,
+    24.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Gem",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m36",
+   "nom": "M36",
+   "noms_communs": [],
+   "alias": [
+    "NGC 1960"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 5.60493,
+   "declinaison_deg": 34.1407,
+   "magnitude": 6.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.2,
+    7.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Aur",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m37",
+   "nom": "M37",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2099"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 5.87176,
+   "declinaison_deg": 32.553,
+   "magnitude": 5.6,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.4,
+    11.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Aur",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m38",
+   "nom": "M38",
+   "noms_communs": [],
+   "alias": [
+    "NGC 1912"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 5.47847,
+   "declinaison_deg": 35.8549,
+   "magnitude": 6.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.6,
+    9.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Aur",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m39",
+   "nom": "M39",
+   "noms_communs": [],
+   "alias": [
+    "NGC 7092"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 21.53009,
+   "declinaison_deg": 48.4382,
+   "magnitude": 4.6,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    19.5,
+    19.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m40",
+   "nom": "M40",
+   "noms_communs": [],
+   "alias": [],
+   "type": "etoile",
+   "sous_type": "double",
+   "ascension_droite_h": 12.37114,
+   "declinaison_deg": 58.0844,
+   "magnitude": 8.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": null,
+   "brillance_surface": null,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m41",
+   "nom": "M41",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2287"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 6.76665,
+   "declinaison_deg": -20.7542,
+   "magnitude": 4.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    12.0,
+    12.0
+   ],
+   "brillance_surface": null,
+   "constellation": "CMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m42",
+   "nom": "M42",
+   "noms_communs": [
+    "Great Orion Nebula",
+    "Orion Nebula"
+   ],
+   "alias": [
+    "NGC 1976"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 5.58791,
+   "declinaison_deg": -5.3897,
+   "magnitude": 4.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    90.0,
+    60.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m43",
+   "nom": "M43",
+   "noms_communs": [
+    "Mairan's Nebula"
+   ],
+   "alias": [
+    "NGC 1982"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 5.59205,
+   "declinaison_deg": -5.2675,
+   "magnitude": 9.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    20.0,
+    15.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m44",
+   "nom": "M44",
+   "noms_communs": [
+    "Beehive",
+    "Praesepe Cluster"
+   ],
+   "alias": [
+    "NGC 2632"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 8.67283,
+   "declinaison_deg": 19.6721,
+   "magnitude": 3.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    108.6,
+    108.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Cnc",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m45",
+   "nom": "M45",
+   "noms_communs": [
+    "Pleiades"
+   ],
+   "alias": [
+    "Mel022"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 3.79128,
+   "declinaison_deg": 24.1053,
+   "magnitude": 1.2,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    150.0,
+    150.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Tau",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m46",
+   "nom": "M46",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2437"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 7.69634,
+   "declinaison_deg": -14.81,
+   "magnitude": 6.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    21.0,
+    21.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Pup",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m47",
+   "nom": "M47",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2422",
+    "NGC 2478"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 7.60973,
+   "declinaison_deg": -14.4826,
+   "magnitude": 4.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    19.8,
+    19.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Pup",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m48",
+   "nom": "M48",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2548"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 8.22866,
+   "declinaison_deg": -5.7504,
+   "magnitude": 5.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    28.2,
+    28.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Hya",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m49",
+   "nom": "M49",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4472"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.49632,
+   "declinaison_deg": 8.0005,
+   "magnitude": 8.28,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    10.21,
+    8.38
+   ],
+   "brillance_surface": 23.25,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m50",
+   "nom": "M50",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2323"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 7.04458,
+   "declinaison_deg": -8.364,
+   "magnitude": 5.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.1,
+    14.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Mon",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m51",
+   "nom": "M51",
+   "noms_communs": [
+    "Whirlpool Galaxy"
+   ],
+   "alias": [
+    "NGC 5194"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 13.49798,
+   "declinaison_deg": 47.1952,
+   "magnitude": 8.36,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    13.71,
+    11.67
+   ],
+   "brillance_surface": 22.9,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m52",
+   "nom": "M52",
+   "noms_communs": [],
+   "alias": [
+    "NGC 7654"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 23.41344,
+   "declinaison_deg": 61.5932,
+   "magnitude": 6.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.9,
+    9.9
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m53",
+   "nom": "M53",
+   "noms_communs": [],
+   "alias": [
+    "NGC 5024"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 13.21534,
+   "declinaison_deg": 18.1691,
+   "magnitude": 7.79,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.0,
+    9.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m54",
+   "nom": "M54",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6715"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 18.91757,
+   "declinaison_deg": -30.4785,
+   "magnitude": 7.7,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.1,
+    5.1
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m55",
+   "nom": "M55",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6809"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 19.6665,
+   "declinaison_deg": -30.9621,
+   "magnitude": 6.49,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    12.0,
+    12.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m56",
+   "nom": "M56",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6779"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 19.27653,
+   "declinaison_deg": 30.1845,
+   "magnitude": 8.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.8,
+    5.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Lyr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m57",
+   "nom": "M57",
+   "noms_communs": [
+    "Ring Nebula"
+   ],
+   "alias": [
+    "NGC 6720"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 18.89306,
+   "declinaison_deg": 33.0286,
+   "magnitude": 8.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    1.27,
+    1.27
+   ],
+   "brillance_surface": null,
+   "constellation": "Lyr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m58",
+   "nom": "M58",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4579"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.62876,
+   "declinaison_deg": 11.8182,
+   "magnitude": 10.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.01,
+    3.84
+   ],
+   "brillance_surface": 22.49,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m59",
+   "nom": "M59",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4621"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.70062,
+   "declinaison_deg": 11.647,
+   "magnitude": 9.56,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    4.55,
+    3.21
+   ],
+   "brillance_surface": 22.71,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m60",
+   "nom": "M60",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4649"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.72777,
+   "declinaison_deg": 11.5527,
+   "magnitude": 8.79,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.78,
+    5.45
+   ],
+   "brillance_surface": 22.81,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m61",
+   "nom": "M61",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4303"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.36525,
+   "declinaison_deg": 4.4736,
+   "magnitude": 10.25,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.89,
+    6.56
+   ],
+   "brillance_surface": 23.05,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m62",
+   "nom": "M62",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6266"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 17.02017,
+   "declinaison_deg": -30.1124,
+   "magnitude": 7.39,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.8,
+    7.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m63",
+   "nom": "M63",
+   "noms_communs": [
+    "Sunflower Galaxy"
+   ],
+   "alias": [
+    "NGC 5055"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 13.2637,
+   "declinaison_deg": 42.0293,
+   "magnitude": 8.61,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.83,
+    7.16
+   ],
+   "brillance_surface": 23.04,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m64",
+   "nom": "M64",
+   "noms_communs": [
+    "Black Eye Galaxy",
+    "Evil Eye Galaxy"
+   ],
+   "alias": [
+    "NGC 4826"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.94546,
+   "declinaison_deg": 21.683,
+   "magnitude": 8.52,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    10.52,
+    5.33
+   ],
+   "brillance_surface": 22.68,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m65",
+   "nom": "M65",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3623"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 11.31553,
+   "declinaison_deg": 13.0924,
+   "magnitude": 9.32,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.64,
+    1.97
+   ],
+   "brillance_surface": 22.73,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m66",
+   "nom": "M66",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3627"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 11.33749,
+   "declinaison_deg": 12.9915,
+   "magnitude": 8.92,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    10.28,
+    4.61
+   ],
+   "brillance_surface": 22.96,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m67",
+   "nom": "M67",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2682"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 8.85559,
+   "declinaison_deg": 11.8119,
+   "magnitude": 6.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    33.0,
+    33.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cnc",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m68",
+   "nom": "M68",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4590"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 12.65778,
+   "declinaison_deg": -26.743,
+   "magnitude": 7.96,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.6,
+    6.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Hya",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m69",
+   "nom": "M69",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6634",
+    "NGC 6637"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 18.52312,
+   "declinaison_deg": -32.348,
+   "magnitude": 8.31,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.7,
+    5.7
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m70",
+   "nom": "M70",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6681"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 18.72018,
+   "declinaison_deg": -32.2919,
+   "magnitude": 9.06,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.6,
+    6.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m71",
+   "nom": "M71",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6838",
+    "NGC 6839"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 19.89614,
+   "declinaison_deg": 18.7784,
+   "magnitude": 6.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.9,
+    6.9
+   ],
+   "brillance_surface": null,
+   "constellation": "Sge",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m72",
+   "nom": "M72",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6981"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 20.89109,
+   "declinaison_deg": -12.5371,
+   "magnitude": 8.96,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    4.5,
+    4.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Aqr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m73",
+   "nom": "M73",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6994"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": "nuage_stellaire",
+   "ascension_droite_h": 20.98221,
+   "declinaison_deg": -12.6355,
+   "magnitude": 8.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": null,
+   "brillance_surface": null,
+   "constellation": "Aqr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m74",
+   "nom": "M74",
+   "noms_communs": [],
+   "alias": [
+    "NGC 628"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 1.6116,
+   "declinaison_deg": 15.7837,
+   "magnitude": 9.31,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.89,
+    9.33
+   ],
+   "brillance_surface": 23.37,
+   "constellation": "Psc",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m75",
+   "nom": "M75",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6864"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 20.10134,
+   "declinaison_deg": -21.9222,
+   "magnitude": 8.26,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    3.6,
+    3.6
+   ],
+   "brillance_surface": null,
+   "constellation": "Sgr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m76",
+   "nom": "M76",
+   "noms_communs": [
+    "Barbell Nebula",
+    "Cork Nebula",
+    "Little Dumbbell Nebula"
+   ],
+   "alias": [
+    "NGC 650",
+    "NGC 651"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 1.70547,
+   "declinaison_deg": 51.5755,
+   "magnitude": 10.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    1.12,
+    1.12
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m77",
+   "nom": "M77",
+   "noms_communs": [],
+   "alias": [
+    "NGC 1068"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 2.71131,
+   "declinaison_deg": -0.0133,
+   "magnitude": 9.29,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.11,
+    5.61
+   ],
+   "brillance_surface": 22.35,
+   "constellation": "Cet",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m78",
+   "nom": "M78",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2068"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "reflexion",
+   "ascension_droite_h": 5.77939,
+   "declinaison_deg": 0.0793,
+   "magnitude": 8.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    4.5,
+    4.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m79",
+   "nom": "M79",
+   "noms_communs": [],
+   "alias": [
+    "NGC 1904"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 5.40294,
+   "declinaison_deg": -24.5242,
+   "magnitude": 8.16,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.2,
+    7.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Lep",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m80",
+   "nom": "M80",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6093"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.28403,
+   "declinaison_deg": -22.9751,
+   "magnitude": 7.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.7,
+    5.7
+   ],
+   "brillance_surface": null,
+   "constellation": "Sco",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m81",
+   "nom": "M81",
+   "noms_communs": [
+    "Bode's Galaxy"
+   ],
+   "alias": [
+    "NGC 3031"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 9.92588,
+   "declinaison_deg": 69.0653,
+   "magnitude": 6.92,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    21.63,
+    11.25
+   ],
+   "brillance_surface": 22.78,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m82",
+   "nom": "M82",
+   "noms_communs": [
+    "Cigar Galaxy"
+   ],
+   "alias": [
+    "NGC 3034"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 9.93131,
+   "declinaison_deg": 69.6794,
+   "magnitude": 8.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    10.99,
+    5.11
+   ],
+   "brillance_surface": 22.22,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m83",
+   "nom": "M83",
+   "noms_communs": [
+    "Southern Pinwheel Galaxy"
+   ],
+   "alias": [
+    "NGC 5236"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 13.61693,
+   "declinaison_deg": -29.8654,
+   "magnitude": 7.21,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    13.61,
+    13.21
+   ],
+   "brillance_surface": 22.2,
+   "constellation": "Hya",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m84",
+   "nom": "M84",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4374"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.41771,
+   "declinaison_deg": 12.887,
+   "magnitude": 9.79,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.41,
+    6.44
+   ],
+   "brillance_surface": 23.23,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m85",
+   "nom": "M85",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4382"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.42336,
+   "declinaison_deg": 18.1915,
+   "magnitude": 9.05,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.95,
+    5.35
+   ],
+   "brillance_surface": 22.87,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m86",
+   "nom": "M86",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4406"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.43659,
+   "declinaison_deg": 12.9462,
+   "magnitude": 8.86,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.53,
+    8.43
+   ],
+   "brillance_surface": 23.9,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m87",
+   "nom": "M87",
+   "noms_communs": [
+    "Virgo Galaxy"
+   ],
+   "alias": [
+    "NGC 4486"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.51373,
+   "declinaison_deg": 12.3911,
+   "magnitude": 9.0,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.11,
+    6.67
+   ],
+   "brillance_surface": 22.79,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m88",
+   "nom": "M88",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4501"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.5331,
+   "declinaison_deg": 14.4204,
+   "magnitude": 10.33,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.65,
+    4.38
+   ],
+   "brillance_surface": 23.17,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m89",
+   "nom": "M89",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4552"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.59439,
+   "declinaison_deg": 12.5563,
+   "magnitude": 10.08,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.13,
+    8.0
+   ],
+   "brillance_surface": 24.11,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m90",
+   "nom": "M90",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4569"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.61383,
+   "declinaison_deg": 13.1629,
+   "magnitude": 9.54,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.12,
+    3.82
+   ],
+   "brillance_surface": 23.16,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m91",
+   "nom": "M91",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4548"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.59068,
+   "declinaison_deg": 14.4963,
+   "magnitude": 10.96,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.55,
+    4.52
+   ],
+   "brillance_surface": 23.24,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m92",
+   "nom": "M92",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6341"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 17.28535,
+   "declinaison_deg": 43.1365,
+   "magnitude": 6.52,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.4,
+    14.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Her",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m93",
+   "nom": "M93",
+   "noms_communs": [],
+   "alias": [
+    "NGC 2447"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 7.74145,
+   "declinaison_deg": -23.8531,
+   "magnitude": 6.2,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    15.0,
+    15.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Pup",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m94",
+   "nom": "M94",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4736"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.84807,
+   "declinaison_deg": 41.1204,
+   "magnitude": 8.24,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.74,
+    6.68
+   ],
+   "brillance_surface": 21.79,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m95",
+   "nom": "M95",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3351"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 10.73269,
+   "declinaison_deg": 11.7038,
+   "magnitude": 9.77,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.23,
+    4.45
+   ],
+   "brillance_surface": 23.26,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m96",
+   "nom": "M96",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3368"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 10.77937,
+   "declinaison_deg": 11.8199,
+   "magnitude": 9.21,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.26,
+    5.51
+   ],
+   "brillance_surface": 23.14,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m97",
+   "nom": "M97",
+   "noms_communs": [
+    "Owl Nebula"
+   ],
+   "alias": [
+    "NGC 3587"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 11.24659,
+   "declinaison_deg": 55.019,
+   "magnitude": 9.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    3.58,
+    3.58
+   ],
+   "brillance_surface": null,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m98",
+   "nom": "M98",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4192"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.23008,
+   "declinaison_deg": 14.9003,
+   "magnitude": 10.84,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.04,
+    2.66
+   ],
+   "brillance_surface": 23.89,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m99",
+   "nom": "M99",
+   "noms_communs": [
+    "Coma Pinwheel",
+    "Virgo Cluster Pinwheel"
+   ],
+   "alias": [
+    "NGC 4254"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.31378,
+   "declinaison_deg": 14.4165,
+   "magnitude": 9.84,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    5.04,
+    4.74
+   ],
+   "brillance_surface": 22.6,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m100",
+   "nom": "M100",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4321"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.3819,
+   "declinaison_deg": 15.8218,
+   "magnitude": 9.47,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.1,
+    5.62
+   ],
+   "brillance_surface": 22.61,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m101",
+   "nom": "M101",
+   "noms_communs": [],
+   "alias": [
+    "NGC 5457"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 14.05348,
+   "declinaison_deg": 54.3489,
+   "magnitude": 7.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    23.99,
+    23.07
+   ],
+   "brillance_surface": 23.97,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m103",
+   "nom": "M103",
+   "noms_communs": [],
+   "alias": [
+    "NGC 581"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 1.55606,
+   "declinaison_deg": 60.658,
+   "magnitude": 7.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    4.5,
+    4.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m104",
+   "nom": "M104",
+   "noms_communs": [
+    "Sombrero Galaxy"
+   ],
+   "alias": [
+    "NGC 4594"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.66651,
+   "declinaison_deg": -11.6231,
+   "magnitude": 8.59,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.45,
+    4.91
+   ],
+   "brillance_surface": 22.26,
+   "constellation": "Vir",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m105",
+   "nom": "M105",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3379"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 10.79711,
+   "declinaison_deg": 12.5816,
+   "magnitude": 9.27,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    4.89,
+    4.25
+   ],
+   "brillance_surface": 22.54,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m106",
+   "nom": "M106",
+   "noms_communs": [],
+   "alias": [
+    "NGC 4258"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.31597,
+   "declinaison_deg": 47.304,
+   "magnitude": 9.29,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.98,
+    7.24
+   ],
+   "brillance_surface": 23.36,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m107",
+   "nom": "M107",
+   "noms_communs": [],
+   "alias": [
+    "NGC 6171"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 16.5422,
+   "declinaison_deg": -13.0536,
+   "magnitude": 8.85,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.8,
+    7.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Oph",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m108",
+   "nom": "M108",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3556"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 11.19194,
+   "declinaison_deg": 55.6741,
+   "magnitude": 10.05,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    3.98,
+    1.66
+   ],
+   "brillance_surface": 21.7,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m109",
+   "nom": "M109",
+   "noms_communs": [],
+   "alias": [
+    "NGC 3992"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 11.95999,
+   "declinaison_deg": 53.3745,
+   "magnitude": 9.88,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    8.07,
+    5.64
+   ],
+   "brillance_surface": 23.45,
+   "constellation": "UMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "m110",
+   "nom": "M110",
+   "noms_communs": [],
+   "alias": [
+    "NGC 205"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.6728,
+   "declinaison_deg": 41.6853,
+   "magnitude": 8.15,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.22,
+    9.59
+   ],
+   "brillance_surface": 23.78,
+   "constellation": "And",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic1396",
+   "nom": "IC 1396",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 21.64934,
+   "declinaison_deg": 57.4891,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    14.0,
+    4.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cep",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic1805",
+   "nom": "IC 1805",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 2.54486,
+   "declinaison_deg": 61.4569,
+   "magnitude": 6.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    60.0,
+    60.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic1848",
+   "nom": "IC 1848",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 2.85294,
+   "declinaison_deg": 60.4025,
+   "magnitude": 6.5,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    40.0,
+    10.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic2602",
+   "nom": "IC 2602",
+   "noms_communs": [
+    "tet Car Cluster"
+   ],
+   "alias": [
+    "Caldwell 102"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 10.71596,
+   "declinaison_deg": -64.3942,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    48.0,
+    48.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Car",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic342",
+   "nom": "IC 342",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 5"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 3.78014,
+   "declinaison_deg": 68.0964,
+   "magnitude": 9.68,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    19.77,
+    18.79
+   ],
+   "brillance_surface": 24.85,
+   "constellation": "Cam",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic405",
+   "nom": "IC 405",
+   "noms_communs": [
+    "Flaming Star Nebula"
+   ],
+   "alias": [
+    "Caldwell 31"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 5.27486,
+   "declinaison_deg": 34.3562,
+   "magnitude": 10.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    50.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Aur",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic410",
+   "nom": "IC 410",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 5.37833,
+   "declinaison_deg": 33.3667,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    40.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Aur",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic434",
+   "nom": "IC 434",
+   "noms_communs": [
+    "Flame Nebula",
+    "Orion B"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 5.68358,
+   "declinaison_deg": -2.4538,
+   "magnitude": 11.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    90.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic443",
+   "nom": "IC 443",
+   "noms_communs": [
+    "Gem A"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "remanent_supernova",
+   "ascension_droite_h": 6.27706,
+   "declinaison_deg": 22.5317,
+   "magnitude": 12.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    50.0,
+    40.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Gem",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic4592",
+   "nom": "IC 4592",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "reflexion",
+   "ascension_droite_h": 16.19963,
+   "declinaison_deg": -19.4547,
+   "magnitude": 3.9,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    60.0,
+    40.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Sco",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ic5070",
+   "nom": "IC 5070",
+   "noms_communs": [
+    "Pelican Nebula"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 20.8502,
+   "declinaison_deg": 44.4015,
+   "magnitude": 8.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    60.0,
+    50.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc104",
+   "nom": "NGC 104",
+   "noms_communs": [
+    "47 Tuc Cluster"
+   ],
+   "alias": [
+    "Caldwell 106"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 0.40149,
+   "declinaison_deg": -72.0814,
+   "magnitude": 4.09,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    31.8,
+    31.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Tuc",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc1333",
+   "nom": "NGC 1333",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 3.482,
+   "declinaison_deg": 31.37,
+   "magnitude": 10.9,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    19.5,
+    19.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc1499",
+   "nom": "NGC 1499",
+   "noms_communs": [
+    "California Nebula"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 4.05401,
+   "declinaison_deg": 36.3675,
+   "magnitude": 5.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    160.0,
+    40.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc1909",
+   "nom": "NGC 1909",
+   "noms_communs": [
+    "Witch Head Nebula"
+   ],
+   "alias": [
+    "IC 2118"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "reflexion",
+   "ascension_droite_h": 5.08207,
+   "declinaison_deg": -7.2656,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    180.0,
+    60.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Eri",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc1977",
+   "nom": "NGC 1977",
+   "noms_communs": [
+    "Running Man Nebula"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 5.58772,
+   "declinaison_deg": -4.8443,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    10.2,
+    10.2
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2024",
+   "nom": "NGC 2024",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 5.69516,
+   "declinaison_deg": -1.8563,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    30.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Ori",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2237",
+   "nom": "NGC 2237",
+   "noms_communs": [
+    "Rosette A"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 6.51517,
+   "declinaison_deg": 5.0492,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    80.0,
+    50.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Mon",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2239",
+   "nom": "NGC 2239",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 50",
+    "NGC 2244"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 6.5321,
+   "declinaison_deg": 4.9429,
+   "magnitude": 4.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.3,
+    9.3
+   ],
+   "brillance_surface": null,
+   "constellation": "Mon",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2264",
+   "nom": "NGC 2264",
+   "noms_communs": [
+    "Christmas Tree Cluster"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "amas_et_nebuleuse",
+   "ascension_droite_h": 6.68285,
+   "declinaison_deg": 9.8955,
+   "magnitude": 3.9,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.4,
+    11.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Mon",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2359",
+   "nom": "NGC 2359",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 7.30861,
+   "declinaison_deg": -13.2272,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    10.0,
+    5.0
+   ],
+   "brillance_surface": null,
+   "constellation": "CMa",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2392",
+   "nom": "NGC 2392",
+   "noms_communs": [
+    "Eskimo Nebula"
+   ],
+   "alias": [
+    "Caldwell 39"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 7.48632,
+   "declinaison_deg": 20.9118,
+   "magnitude": 9.61,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    0.86,
+    0.86
+   ],
+   "brillance_surface": null,
+   "constellation": "Gem",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc2403",
+   "nom": "NGC 2403",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 7"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 7.61428,
+   "declinaison_deg": 65.6026,
+   "magnitude": 8.43,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    19.95,
+    10.07
+   ],
+   "brillance_surface": 23.48,
+   "constellation": "Cam",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc253",
+   "nom": "NGC 253",
+   "noms_communs": [
+    "Sculptor Filament",
+    "Silver Coin"
+   ],
+   "alias": [
+    "Caldwell 65"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.79253,
+   "declinaison_deg": -25.2882,
+   "magnitude": 11.11,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    26.79,
+    4.58
+   ],
+   "brillance_surface": 22.42,
+   "constellation": "Scl",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc281",
+   "nom": "NGC 281",
+   "noms_communs": [],
+   "alias": [
+    "IC 11"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 0.88315,
+   "declinaison_deg": 56.6219,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    35.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc300",
+   "nom": "NGC 300",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 70"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.91486,
+   "declinaison_deg": -37.6844,
+   "magnitude": 8.66,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    19.41,
+    13.06
+   ],
+   "brillance_surface": 23.59,
+   "constellation": "Scl",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc3372",
+   "nom": "NGC 3372",
+   "noms_communs": [
+    "Carina Nebula",
+    "eta Car Nebula"
+   ],
+   "alias": [
+    "Caldwell 92"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 10.75237,
+   "declinaison_deg": -59.8667,
+   "magnitude": 3.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    120.0,
+    120.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Car",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc3628",
+   "nom": "NGC 3628",
+   "noms_communs": [],
+   "alias": [],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 11.33805,
+   "declinaison_deg": 13.5897,
+   "magnitude": 9.45,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.04,
+    3.44
+   ],
+   "brillance_surface": 23.13,
+   "constellation": "Leo",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc4565",
+   "nom": "NGC 4565",
+   "noms_communs": [
+    "Needle Galaxy"
+   ],
+   "alias": [
+    "Caldwell 38"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.60577,
+   "declinaison_deg": 25.9877,
+   "magnitude": 10.86,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.75,
+    2.89
+   ],
+   "brillance_surface": 23.75,
+   "constellation": "Com",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc457",
+   "nom": "NGC 457",
+   "noms_communs": [
+    "Owl Cluster"
+   ],
+   "alias": [
+    "Caldwell 13"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 1.32574,
+   "declinaison_deg": 58.2907,
+   "magnitude": 6.4,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    7.8,
+    7.8
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc4631",
+   "nom": "NGC 4631",
+   "noms_communs": [
+    "Whale Galaxy"
+   ],
+   "alias": [
+    "Caldwell 32"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 12.70223,
+   "declinaison_deg": 32.5415,
+   "magnitude": 9.24,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.45,
+    2.2
+   ],
+   "brillance_surface": 22.44,
+   "constellation": "CVn",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc5128",
+   "nom": "NGC 5128",
+   "noms_communs": [
+    "Centaurus A"
+   ],
+   "alias": [
+    "Caldwell 77"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 13.42434,
+   "declinaison_deg": -43.0191,
+   "magnitude": 7.22,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    25.88,
+    19.77
+   ],
+   "brillance_surface": 23.59,
+   "constellation": "Cen",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc5139",
+   "nom": "NGC 5139",
+   "noms_communs": [
+    "Omega Centauri"
+   ],
+   "alias": [
+    "Caldwell 80"
+   ],
+   "type": "amas_globulaire",
+   "sous_type": null,
+   "ascension_droite_h": 13.44608,
+   "declinaison_deg": -47.4769,
+   "magnitude": 5.33,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    27.0,
+    27.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cen",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc55",
+   "nom": "NGC 55",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 72"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 0.24822,
+   "declinaison_deg": -39.1966,
+   "magnitude": 8.54,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    29.85,
+    3.05
+   ],
+   "brillance_surface": 22.52,
+   "constellation": "Scl",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc5907",
+   "nom": "NGC 5907",
+   "noms_communs": [],
+   "alias": [
+    "NGC 5906"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 15.26494,
+   "declinaison_deg": 56.3288,
+   "magnitude": 10.37,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.3,
+    1.75
+   ],
+   "brillance_surface": 23.6,
+   "constellation": "Dra",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6188",
+   "nom": "NGC 6188",
+   "noms_communs": [
+    "Rim Nebula"
+   ],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 16.66829,
+   "declinaison_deg": -48.6623,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    20.0,
+    12.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Ara",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6543",
+   "nom": "NGC 6543",
+   "noms_communs": [
+    "Cat's Eye Nebula"
+   ],
+   "alias": [
+    "Caldwell 6"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 17.97594,
+   "declinaison_deg": 66.6332,
+   "magnitude": 9.01,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    0.9,
+    0.9
+   ],
+   "brillance_surface": null,
+   "constellation": "Dra",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc663",
+   "nom": "NGC 663",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 10"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 1.77113,
+   "declinaison_deg": 61.2182,
+   "magnitude": 7.1,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    6.0,
+    6.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6826",
+   "nom": "NGC 6826",
+   "noms_communs": [
+    "Blinking Planetary"
+   ],
+   "alias": [
+    "Caldwell 15"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 19.7467,
+   "declinaison_deg": 50.525,
+   "magnitude": 9.44,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    0.42,
+    0.42
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6888",
+   "nom": "NGC 6888",
+   "noms_communs": [
+    "Crescent Nebula"
+   ],
+   "alias": [
+    "Caldwell 27"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 20.20182,
+   "declinaison_deg": 38.3549,
+   "magnitude": 7.44,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    20.0,
+    10.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6914",
+   "nom": "NGC 6914",
+   "noms_communs": [],
+   "alias": [],
+   "type": "nebuleuse",
+   "sous_type": "reflexion",
+   "ascension_droite_h": 20.41203,
+   "declinaison_deg": 42.4826,
+   "magnitude": null,
+   "bande_magnitude": null,
+   "taille_apparente_arcmin": [
+    3.0,
+    3.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6946",
+   "nom": "NGC 6946",
+   "noms_communs": [
+    "Fireworks Galaxy"
+   ],
+   "alias": [
+    "Caldwell 12"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 20.5812,
+   "declinaison_deg": 60.1539,
+   "magnitude": 9.05,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    11.4,
+    10.84
+   ],
+   "brillance_surface": 23.73,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6960",
+   "nom": "NGC 6960",
+   "noms_communs": [
+    "Veil Nebula",
+    "Filamentary Nebula",
+    "Western Veil"
+   ],
+   "alias": [
+    "Caldwell 34"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "remanent_supernova",
+   "ascension_droite_h": 20.76616,
+   "declinaison_deg": 30.5951,
+   "magnitude": 7.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    210.0,
+    160.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc6992",
+   "nom": "NGC 6992",
+   "noms_communs": [
+    "Eastern Veil",
+    "Network Nebula"
+   ],
+   "alias": [
+    "Caldwell 33"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "remanent_supernova",
+   "ascension_droite_h": 20.93863,
+   "declinaison_deg": 31.7428,
+   "magnitude": 7.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    60.0,
+    8.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7000",
+   "nom": "NGC 7000",
+   "noms_communs": [
+    "North America Nebula"
+   ],
+   "alias": [
+    "Caldwell 20"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 20.98809,
+   "declinaison_deg": 44.5288,
+   "magnitude": 4.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    120.0,
+    30.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cyg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7023",
+   "nom": "NGC 7023",
+   "noms_communs": [
+    "Iris Nebula"
+   ],
+   "alias": [
+    "Caldwell 4"
+   ],
+   "type": "nebuleuse",
+   "sous_type": null,
+   "ascension_droite_h": 21.02656,
+   "declinaison_deg": 68.1696,
+   "magnitude": 7.2,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    10.0,
+    8.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cep",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7293",
+   "nom": "NGC 7293",
+   "noms_communs": [
+    "Helix Nebula"
+   ],
+   "alias": [
+    "Caldwell 63"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "planetaire",
+   "ascension_droite_h": 22.49405,
+   "declinaison_deg": -20.8373,
+   "magnitude": 7.3,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    16.33,
+    16.33
+   ],
+   "brillance_surface": null,
+   "constellation": "Aqr",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7331",
+   "nom": "NGC 7331",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 30"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 22.61778,
+   "declinaison_deg": 34.4155,
+   "magnitude": 9.41,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    9.27,
+    3.76
+   ],
+   "brillance_surface": 23.08,
+   "constellation": "Peg",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc752",
+   "nom": "NGC 752",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 28"
+   ],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 1.95967,
+   "declinaison_deg": 37.8334,
+   "magnitude": 5.7,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    39.0,
+    39.0
+   ],
+   "brillance_surface": null,
+   "constellation": "And",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7635",
+   "nom": "NGC 7635",
+   "noms_communs": [
+    "Bubble Nebula"
+   ],
+   "alias": [
+    "Caldwell 11"
+   ],
+   "type": "nebuleuse",
+   "sous_type": "emission",
+   "ascension_droite_h": 23.346,
+   "declinaison_deg": 61.2124,
+   "magnitude": 11.0,
+   "bande_magnitude": "B",
+   "taille_apparente_arcmin": [
+    15.0,
+    8.0
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc7789",
+   "nom": "NGC 7789",
+   "noms_communs": [],
+   "alias": [],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 23.95668,
+   "declinaison_deg": 56.7083,
+   "magnitude": 6.7,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.4,
+    14.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Cas",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc869",
+   "nom": "NGC 869",
+   "noms_communs": [
+    "h Persei Cluster"
+   ],
+   "alias": [],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 2.31627,
+   "declinaison_deg": 57.1172,
+   "magnitude": 3.7,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    14.4,
+    14.4
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc884",
+   "nom": "NGC 884",
+   "noms_communs": [
+    "chi Persei Cluster"
+   ],
+   "alias": [],
+   "type": "amas_ouvert",
+   "sous_type": null,
+   "ascension_droite_h": 2.37558,
+   "declinaison_deg": 57.1441,
+   "magnitude": 3.8,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    10.5,
+    10.5
+   ],
+   "brillance_surface": null,
+   "constellation": "Per",
+   "source": "OpenNGC"
+  },
+  {
+   "id": "ngc891",
+   "nom": "NGC 891",
+   "noms_communs": [],
+   "alias": [
+    "Caldwell 23"
+   ],
+   "type": "galaxie",
+   "sous_type": null,
+   "ascension_droite_h": 2.37595,
+   "declinaison_deg": 42.3491,
+   "magnitude": 10.01,
+   "bande_magnitude": "V",
+   "taille_apparente_arcmin": [
+    13.03,
+    3.03
+   ],
+   "brillance_surface": 24.17,
+   "constellation": "And",
+   "source": "OpenNGC"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "zwo-mini-guide-30mm",
+      "type": "guidage",
+      "marque": "ZWO",
+      "modele": "Mini lunette-guide 30 mm f/4",
+      "annee": 2016,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_guidage": "lunette_guide",
+        "focale_mm": 120,
+        "ouverture_mm": 30,
+        "poids_g": 130,
+        "epaisseur_optique_mm": null,
+        "camera_associee": null
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "william-optics-uniguide-32",
+      "type": "guidage",
+      "marque": "William Optics",
+      "modele": "UniGuide 32 mm",
+      "annee": 2019,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_guidage": "lunette_guide",
+        "focale_mm": 120,
+        "ouverture_mm": 32,
+        "poids_g": 300,
+        "epaisseur_optique_mm": null,
+        "camera_associee": null
+      },
+      "liens": {
+        "constructeur": "https://williamoptics.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "svbony-sv106-50",
+      "type": "guidage",
+      "marque": "SVBONY",
+      "modele": "SV106 50 mm",
+      "annee": 2021,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_guidage": "lunette_guide",
+        "focale_mm": 190,
+        "ouverture_mm": 50,
+        "poids_g": 400,
+        "epaisseur_optique_mm": null,
+        "camera_associee": null
+      },
+      "liens": {
+        "constructeur": "https://www.svbony.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "zwo-oag",
+      "type": "guidage",
+      "marque": "ZWO",
+      "modele": "Diviseur optique hors axe (OAG)",
+      "annee": 2017,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_guidage": "diviseur_hors_axe",
+        "focale_mm": null,
+        "ouverture_mm": null,
+        "poids_g": 130,
+        "epaisseur_optique_mm": 16.5,
+        "camera_associee": null
+      },
+      "liens": {
+        "constructeur": "https://www.zwoastro.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

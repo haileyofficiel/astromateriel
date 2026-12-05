@@ -1,0 +1,439 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "skywatcher-evostar-72ed",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Evostar 72ED",
+      "annee": 2019,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 72,
+        "focale_mm": 420,
+        "rapport_f": 5.8,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 1.97,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-evostar-80ed",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Evostar 80ED",
+      "annee": 2011,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 80,
+        "focale_mm": 600,
+        "rapport_f": 7.5,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 2.5,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-esprit-100ed",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Esprit 100ED",
+      "annee": 2013,
+      "gamme_prix": "avance",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 100,
+        "focale_mm": 550,
+        "rapport_f": 5.5,
+        "correction_champ": "integre",
+        "cercle_image_mm": 44,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "M48",
+        "poids_kg": 5.8,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "william-optics-redcat-51",
+      "type": "telescope",
+      "marque": "William Optics",
+      "modele": "RedCat 51",
+      "annee": 2018,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 51,
+        "focale_mm": 250,
+        "rapport_f": 4.9,
+        "correction_champ": "integre",
+        "cercle_image_mm": 44,
+        "backfocus_mm": 55,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "M48",
+        "poids_kg": 1.6,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://williamoptics.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "william-optics-zenithstar-61",
+      "type": "telescope",
+      "marque": "William Optics",
+      "modele": "Zenithstar 61 II",
+      "annee": 2020,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 61,
+        "focale_mm": 360,
+        "rapport_f": 5.9,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 1.6,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://williamoptics.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "askar-fra400",
+      "type": "telescope",
+      "marque": "Askar",
+      "modele": "FRA400",
+      "annee": 2020,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "refracteur",
+        "ouverture_mm": 72,
+        "focale_mm": 400,
+        "rapport_f": 5.6,
+        "correction_champ": "integre",
+        "cercle_image_mm": 44,
+        "backfocus_mm": 55,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "M48",
+        "poids_kg": 3.0,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.askarlens.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-150pds",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Explorer 150PDS",
+      "annee": 2014,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_optique": "newtonien",
+        "ouverture_mm": 150,
+        "focale_mm": 750,
+        "rapport_f": 5.0,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 5.2,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-200pds",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Explorer 200PDS",
+      "annee": 2014,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "newtonien",
+        "ouverture_mm": 200,
+        "focale_mm": 1000,
+        "rapport_f": 5.0,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 7.6,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "celestron-c8",
+      "type": "telescope",
+      "marque": "Celestron",
+      "modele": "C8 (SCT 8\")",
+      "annee": 1970,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "schmidt_cassegrain",
+        "ouverture_mm": 203,
+        "focale_mm": 2032,
+        "rapport_f": 10.0,
+        "correction_champ": "aucune",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": 34,
+        "connexion_sortie": "SCT",
+        "poids_kg": 5.7,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.celestron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "celestron-edgehd-8",
+      "type": "telescope",
+      "marque": "Celestron",
+      "modele": "EdgeHD 8",
+      "annee": 2010,
+      "gamme_prix": "avance",
+      "specs": {
+        "type_optique": "schmidt_cassegrain",
+        "ouverture_mm": 203,
+        "focale_mm": 2032,
+        "rapport_f": 10.0,
+        "correction_champ": "integre",
+        "cercle_image_mm": 42,
+        "backfocus_mm": 133.35,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": 34,
+        "connexion_sortie": "SCT",
+        "poids_kg": 6.4,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.celestron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "celestron-rasa-8",
+      "type": "telescope",
+      "marque": "Celestron",
+      "modele": "RASA 8",
+      "annee": 2019,
+      "gamme_prix": "avance",
+      "specs": {
+        "type_optique": "rasa",
+        "ouverture_mm": 203,
+        "focale_mm": 400,
+        "rapport_f": 2.0,
+        "correction_champ": "integre",
+        "cercle_image_mm": 22,
+        "backfocus_mm": 29,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "M42",
+        "poids_kg": 7.0,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.celestron.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "gso-rc6",
+      "type": "telescope",
+      "marque": "GSO",
+      "modele": "Ritchey-Chrétien 6\"",
+      "annee": 2010,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "ritchey_chretien",
+        "ouverture_mm": 152,
+        "focale_mm": 1370,
+        "rapport_f": 9.0,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 5.7,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "http://www.gs-telescope.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "gso-rc8",
+      "type": "telescope",
+      "marque": "GSO",
+      "modele": "Ritchey-Chrétien 8\"",
+      "annee": 2010,
+      "gamme_prix": "moyen",
+      "specs": {
+        "type_optique": "ritchey_chretien",
+        "ouverture_mm": 203,
+        "focale_mm": 1624,
+        "rapport_f": 8.0,
+        "correction_champ": "necessite_correcteur",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "2\"",
+        "poids_kg": 7.7,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "http://www.gs-telescope.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-skymax-127",
+      "type": "telescope",
+      "marque": "Sky-Watcher",
+      "modele": "Skymax 127",
+      "annee": 2006,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_optique": "maksutov_cassegrain",
+        "ouverture_mm": 127,
+        "focale_mm": 1500,
+        "rapport_f": 11.8,
+        "correction_champ": "aucune",
+        "cercle_image_mm": null,
+        "backfocus_mm": null,
+        "course_mise_au_point_mm": null,
+        "obstruction_pct": null,
+        "connexion_sortie": "1.25\"",
+        "poids_kg": 3.6,
+        "longueur_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

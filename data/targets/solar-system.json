@@ -1,0 +1,97 @@
+{
+ "source": "Positions, magnitudes et diamètres calculés à la date par astronomy-engine (MIT)",
+ "licence": "MIT",
+ "cibles": [
+  {
+   "id": "soleil",
+   "nom": "Soleil",
+   "noms_communs": [
+    "Sun"
+   ],
+   "alias": [],
+   "type": "soleil",
+   "corps": "soleil",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "lune",
+   "nom": "Lune",
+   "noms_communs": [
+    "Moon"
+   ],
+   "alias": [],
+   "type": "lune",
+   "corps": "lune",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "mercure",
+   "nom": "Mercure",
+   "noms_communs": [
+    "Mercury"
+   ],
+   "alias": [],
+   "type": "planete",
+   "corps": "mercure",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "venus",
+   "nom": "Vénus",
+   "noms_communs": [
+    "Venus"
+   ],
+   "alias": [],
+   "type": "planete",
+   "corps": "venus",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "mars",
+   "nom": "Mars",
+   "noms_communs": [],
+   "alias": [],
+   "type": "planete",
+   "corps": "mars",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "jupiter",
+   "nom": "Jupiter",
+   "noms_communs": [],
+   "alias": [],
+   "type": "planete",
+   "corps": "jupiter",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "saturne",
+   "nom": "Saturne",
+   "noms_communs": [
+    "Saturn"
+   ],
+   "alias": [],
+   "type": "planete",
+   "corps": "saturne",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "uranus",
+   "nom": "Uranus",
+   "noms_communs": [],
+   "alias": [],
+   "type": "planete",
+   "corps": "uranus",
+   "source": "astronomy-engine"
+  },
+  {
+   "id": "neptune",
+   "nom": "Neptune",
+   "noms_communs": [],
+   "alias": [],
+   "type": "planete",
+   "corps": "neptune",
+   "source": "astronomy-engine"
+  }
+ ]
+}

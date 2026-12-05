@@ -1,0 +1,74 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "skywatcher-sa-wedge",
+      "type": "tete",
+      "marque": "Sky-Watcher",
+      "modele": "Base équatoriale Star Adventurer",
+      "annee": 2014,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_tete": "equatoriale",
+        "charge_max_kg": 5.0,
+        "poids_kg": 0.7,
+        "connexion": "3/8\""
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "manfrotto-mh496",
+      "type": "tete",
+      "marque": "Manfrotto",
+      "modele": "Rotule MH496",
+      "annee": 2014,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_tete": "photo_rotule",
+        "charge_max_kg": 8.0,
+        "poids_kg": 0.48,
+        "connexion": "3/8\""
+      },
+      "liens": {
+        "constructeur": "https://www.manfrotto.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "skywatcher-az-gti-wedge",
+      "type": "tete",
+      "marque": "Sky-Watcher",
+      "modele": "Base équatoriale pour AZ-GTi",
+      "annee": 2019,
+      "gamme_prix": "entree",
+      "specs": {
+        "type_tete": "equatoriale",
+        "charge_max_kg": 5.0,
+        "poids_kg": 0.9,
+        "connexion": "3/8\""
+      },
+      "liens": {
+        "constructeur": "https://www.skywatcher.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

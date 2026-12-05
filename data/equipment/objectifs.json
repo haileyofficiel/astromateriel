@@ -1,0 +1,303 @@
+{
+  "schema": "../../schemas/equipement.schema.json",
+  "equipements": [
+    {
+      "id": "samyang-14mm-f28",
+      "type": "objectif",
+      "marque": "Samyang",
+      "modele": "14 mm f/2.8 ED AS IF UMC",
+      "annee": 2010,
+      "gamme_prix": "entree",
+      "specs": {
+        "focale_min_mm": 14,
+        "focale_max_mm": 14,
+        "ouverture_max": 2.8,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF",
+          "F",
+          "E",
+          "MFT",
+          "RF",
+          "Z"
+        ],
+        "poids_g": 552,
+        "filetage_filtre_mm": null
+      },
+      "liens": {
+        "constructeur": "https://www.samyanglensglobal.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "samyang-24mm-f14",
+      "type": "objectif",
+      "marque": "Samyang",
+      "modele": "24 mm f/1.4 ED AS IF UMC",
+      "annee": 2012,
+      "gamme_prix": "entree",
+      "specs": {
+        "focale_min_mm": 24,
+        "focale_max_mm": 24,
+        "ouverture_max": 1.4,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF",
+          "F",
+          "E",
+          "MFT"
+        ],
+        "poids_g": 680,
+        "filetage_filtre_mm": 77
+      },
+      "liens": {
+        "constructeur": "https://www.samyanglensglobal.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sigma-35mm-f14-art",
+      "type": "objectif",
+      "marque": "Sigma",
+      "modele": "35 mm f/1.4 DG HSM Art",
+      "annee": 2012,
+      "gamme_prix": "moyen",
+      "specs": {
+        "focale_min_mm": 35,
+        "focale_max_mm": 35,
+        "ouverture_max": 1.4,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF",
+          "F",
+          "E",
+          "L"
+        ],
+        "poids_g": 665,
+        "filetage_filtre_mm": 67
+      },
+      "liens": {
+        "constructeur": "https://www.sigma-global.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "samyang-135mm-f2",
+      "type": "objectif",
+      "marque": "Samyang",
+      "modele": "135 mm f/2 ED UMC",
+      "annee": 2015,
+      "gamme_prix": "entree",
+      "specs": {
+        "focale_min_mm": 135,
+        "focale_max_mm": 135,
+        "ouverture_max": 2.0,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF",
+          "F",
+          "E",
+          "MFT"
+        ],
+        "poids_g": 830,
+        "filetage_filtre_mm": 77
+      },
+      "liens": {
+        "constructeur": "https://www.samyanglensglobal.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "canon-ef-200mm-f28l-ii",
+      "type": "objectif",
+      "marque": "Canon",
+      "modele": "EF 200 mm f/2.8L II USM",
+      "annee": 1996,
+      "gamme_prix": "moyen",
+      "specs": {
+        "focale_min_mm": 200,
+        "focale_max_mm": 200,
+        "ouverture_max": 2.8,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF"
+        ],
+        "poids_g": 765,
+        "filetage_filtre_mm": 72
+      },
+      "liens": {
+        "constructeur": "https://www.canon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sigma-105mm-f14-art",
+      "type": "objectif",
+      "marque": "Sigma",
+      "modele": "105 mm f/1.4 DG HSM Art",
+      "annee": 2018,
+      "gamme_prix": "avance",
+      "specs": {
+        "focale_min_mm": 105,
+        "focale_max_mm": 105,
+        "ouverture_max": 1.4,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF",
+          "F",
+          "E",
+          "L"
+        ],
+        "poids_g": 1645,
+        "filetage_filtre_mm": 105
+      },
+      "liens": {
+        "constructeur": "https://www.sigma-global.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "canon-ef-70-200mm-f4l-is",
+      "type": "objectif",
+      "marque": "Canon",
+      "modele": "EF 70-200 mm f/4L IS USM",
+      "annee": 2006,
+      "gamme_prix": "moyen",
+      "specs": {
+        "focale_min_mm": 70,
+        "focale_max_mm": 200,
+        "ouverture_max": 4.0,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "EF"
+        ],
+        "poids_g": 760,
+        "filetage_filtre_mm": 67
+      },
+      "liens": {
+        "constructeur": "https://www.canon.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "olympus-mzuiko-17mm-f18",
+      "type": "objectif",
+      "marque": "Olympus",
+      "modele": "M.Zuiko Digital 17 mm f/1.8",
+      "annee": 2012,
+      "gamme_prix": "entree",
+      "specs": {
+        "focale_min_mm": 17,
+        "focale_max_mm": 17,
+        "ouverture_max": 1.8,
+        "couverture": "m43",
+        "montures_disponibles": [
+          "MFT"
+        ],
+        "poids_g": 120,
+        "filetage_filtre_mm": 46
+      },
+      "liens": {
+        "constructeur": "https://explore.omsystem.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sigma-18-35mm-f18-dc",
+      "type": "objectif",
+      "marque": "Sigma",
+      "modele": "18-35 mm f/1.8 DC HSM Art",
+      "annee": 2013,
+      "gamme_prix": "moyen",
+      "specs": {
+        "focale_min_mm": 18,
+        "focale_max_mm": 35,
+        "ouverture_max": 1.8,
+        "couverture": "aps-c",
+        "montures_disponibles": [
+          "EF",
+          "F"
+        ],
+        "poids_g": 810,
+        "filetage_filtre_mm": 72
+      },
+      "liens": {
+        "constructeur": "https://www.sigma-global.com"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    },
+    {
+      "id": "sony-fe-135mm-f18-gm",
+      "type": "objectif",
+      "marque": "Sony",
+      "modele": "FE 135 mm f/1.8 GM",
+      "annee": 2019,
+      "gamme_prix": "avance",
+      "specs": {
+        "focale_min_mm": 135,
+        "focale_max_mm": 135,
+        "ouverture_max": 1.8,
+        "couverture": "plein_format",
+        "montures_disponibles": [
+          "E"
+        ],
+        "poids_g": 950,
+        "filetage_filtre_mm": 82
+      },
+      "liens": {
+        "constructeur": "https://www.sony.fr"
+      },
+      "source_donnees": {
+        "statut": "a_verifier",
+        "reference": "Fiche technique constructeur (saisie initiale)",
+        "note": "Valeurs saisies depuis les fiches constructeur, à revérifier sur le site officiel avant de passer au statut « constructeur »."
+      },
+      "date_verification": "2026-12-05"
+    }
+  ]
+}

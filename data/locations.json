@@ -1,0 +1,338 @@
+{
+ "source": "Coordonnées géographiques publiques (arrondies) ; classe de Bortle = estimation par défaut à ajuster selon le site réel.",
+ "lieux": [
+  {
+   "id": "paris",
+   "nom": "Paris",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "altitude_m": 35,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "lyon",
+   "nom": "Lyon",
+   "lat": 45.764,
+   "lon": 4.8357,
+   "altitude_m": 170,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "marseille",
+   "nom": "Marseille",
+   "lat": 43.2965,
+   "lon": 5.3698,
+   "altitude_m": 12,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "toulouse",
+   "nom": "Toulouse",
+   "lat": 43.6047,
+   "lon": 1.4442,
+   "altitude_m": 146,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "nice",
+   "nom": "Nice",
+   "lat": 43.7102,
+   "lon": 7.262,
+   "altitude_m": 10,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "nantes",
+   "nom": "Nantes",
+   "lat": 47.2184,
+   "lon": -1.5536,
+   "altitude_m": 20,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "strasbourg",
+   "nom": "Strasbourg",
+   "lat": 48.5734,
+   "lon": 7.7521,
+   "altitude_m": 142,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "montpellier",
+   "nom": "Montpellier",
+   "lat": 43.6108,
+   "lon": 3.8767,
+   "altitude_m": 27,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "bordeaux",
+   "nom": "Bordeaux",
+   "lat": 44.8378,
+   "lon": -0.5792,
+   "altitude_m": 6,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "lille",
+   "nom": "Lille",
+   "lat": 50.6292,
+   "lon": 3.0573,
+   "altitude_m": 20,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "rennes",
+   "nom": "Rennes",
+   "lat": 48.1173,
+   "lon": -1.6778,
+   "altitude_m": 30,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "grenoble",
+   "nom": "Grenoble",
+   "lat": 45.1885,
+   "lon": 5.7245,
+   "altitude_m": 212,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "clermont-ferrand",
+   "nom": "Clermont-Ferrand",
+   "lat": 45.7772,
+   "lon": 3.087,
+   "altitude_m": 358,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "dijon",
+   "nom": "Dijon",
+   "lat": 47.322,
+   "lon": 5.0415,
+   "altitude_m": 245,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "brest",
+   "nom": "Brest",
+   "lat": 48.3904,
+   "lon": -4.4861,
+   "altitude_m": 50,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 6
+  },
+  {
+   "id": "ajaccio",
+   "nom": "Ajaccio",
+   "lat": 41.9192,
+   "lon": 8.7386,
+   "altitude_m": 10,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 6
+  },
+  {
+   "id": "saint-véran-hautes-alpes",
+   "nom": "Saint-Véran (Hautes-Alpes)",
+   "lat": 44.7031,
+   "lon": 6.8686,
+   "altitude_m": 2042,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 2
+  },
+  {
+   "id": "pic-du-midi-de-bigorre",
+   "nom": "Pic du Midi de Bigorre",
+   "lat": 42.9364,
+   "lon": 0.1419,
+   "altitude_m": 2877,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 2
+  },
+  {
+   "id": "observatoire-de-haute-provence",
+   "nom": "Observatoire de Haute-Provence",
+   "lat": 43.9317,
+   "lon": 5.7128,
+   "altitude_m": 650,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 3
+  },
+  {
+   "id": "causse-méjean-rice-cévennes",
+   "nom": "Causse Méjean (RICE Cévennes)",
+   "lat": 44.2167,
+   "lon": 3.5,
+   "altitude_m": 1000,
+   "fuseau": "Europe/Paris",
+   "bortle_defaut": 2
+  },
+  {
+   "id": "pointe-à-pitre",
+   "nom": "Pointe-à-Pitre",
+   "lat": 16.2411,
+   "lon": -61.5331,
+   "altitude_m": 5,
+   "fuseau": "America/Guadeloupe",
+   "bortle_defaut": 6
+  },
+  {
+   "id": "saint-denis-la-réunion",
+   "nom": "Saint-Denis (La Réunion)",
+   "lat": -20.8823,
+   "lon": 55.4504,
+   "altitude_m": 30,
+   "fuseau": "Indian/Reunion",
+   "bortle_defaut": 6
+  },
+  {
+   "id": "nouméa",
+   "nom": "Nouméa",
+   "lat": -22.2758,
+   "lon": 166.458,
+   "altitude_m": 10,
+   "fuseau": "Pacific/Noumea",
+   "bortle_defaut": 6
+  },
+  {
+   "id": "bruxelles",
+   "nom": "Bruxelles",
+   "lat": 50.8503,
+   "lon": 4.3517,
+   "altitude_m": 60,
+   "fuseau": "Europe/Brussels",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "genève",
+   "nom": "Genève",
+   "lat": 46.2044,
+   "lon": 6.1432,
+   "altitude_m": 375,
+   "fuseau": "Europe/Zurich",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "luxembourg",
+   "nom": "Luxembourg",
+   "lat": 49.6116,
+   "lon": 6.1319,
+   "altitude_m": 300,
+   "fuseau": "Europe/Luxembourg",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "montréal",
+   "nom": "Montréal",
+   "lat": 45.5017,
+   "lon": -73.5673,
+   "altitude_m": 40,
+   "fuseau": "America/Toronto",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "québec",
+   "nom": "Québec",
+   "lat": 46.8139,
+   "lon": -71.208,
+   "altitude_m": 90,
+   "fuseau": "America/Toronto",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "dakar",
+   "nom": "Dakar",
+   "lat": 14.7167,
+   "lon": -17.4677,
+   "altitude_m": 20,
+   "fuseau": "Africa/Dakar",
+   "bortle_defaut": 7
+  },
+  {
+   "id": "casablanca",
+   "nom": "Casablanca",
+   "lat": 33.5731,
+   "lon": -7.5898,
+   "altitude_m": 30,
+   "fuseau": "Africa/Casablanca",
+   "bortle_defaut": 8
+  },
+  {
+   "id": "london",
+   "nom": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "altitude_m": 20,
+   "fuseau": "Europe/London",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "new-york",
+   "nom": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "altitude_m": 10,
+   "fuseau": "America/New_York",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "los-angeles",
+   "nom": "Los Angeles",
+   "lat": 34.0522,
+   "lon": -118.2437,
+   "altitude_m": 90,
+   "fuseau": "America/Los_Angeles",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "san-pedro-de-atacama",
+   "nom": "San Pedro de Atacama",
+   "lat": -22.9087,
+   "lon": -68.1997,
+   "altitude_m": 2407,
+   "fuseau": "America/Santiago",
+   "bortle_defaut": 1
+  },
+  {
+   "id": "la-palma-roque-de-los-muchachos",
+   "nom": "La Palma (Roque de los Muchachos)",
+   "lat": 28.7606,
+   "lon": -17.8816,
+   "altitude_m": 2396,
+   "fuseau": "Atlantic/Canary",
+   "bortle_defaut": 1
+  },
+  {
+   "id": "sydney",
+   "nom": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "altitude_m": 30,
+   "fuseau": "Australia/Sydney",
+   "bortle_defaut": 9
+  },
+  {
+   "id": "tokyo",
+   "nom": "Tokyo",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "altitude_m": 40,
+   "fuseau": "Asia/Tokyo",
+   "bortle_defaut": 9
+  }
+ ]
+}
