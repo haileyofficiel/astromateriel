@@ -16,6 +16,7 @@
    "magnitude": 2.88,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -33,6 +34,7 @@
    "magnitude": 0.45,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -50,6 +52,7 @@
    "magnitude": 0.77,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -69,6 +72,7 @@
    "magnitude": 1.5,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -88,6 +92,7 @@
    "magnitude": 0.61,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -107,6 +112,7 @@
    "magnitude": 3.05,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -126,6 +132,7 @@
    "magnitude": 1.85,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -143,6 +150,7 @@
    "magnitude": 3.99,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -160,6 +168,7 @@
    "magnitude": 2.85,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -179,6 +188,7 @@
    "magnitude": 0.87,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -196,6 +206,7 @@
    "magnitude": 2.45,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -213,6 +224,7 @@
    "magnitude": 3.23,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -230,6 +242,7 @@
    "magnitude": 2.83,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -247,6 +260,7 @@
    "magnitude": 2.01,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -264,6 +278,7 @@
    "magnitude": 2.09,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -281,6 +296,7 @@
    "magnitude": 1.93,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -298,6 +314,7 @@
    "magnitude": 1.76,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -315,6 +332,7 @@
    "magnitude": 2.1,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -332,6 +350,7 @@
    "magnitude": 1.73,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -349,6 +368,7 @@
    "magnitude": 1.69,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -366,6 +386,7 @@
    "magnitude": 1.74,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -383,6 +404,7 @@
    "magnitude": 1.99,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -400,6 +422,7 @@
    "magnitude": 2.22,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -419,6 +442,7 @@
    "magnitude": 2.07,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -436,6 +460,7 @@
    "magnitude": 3.71,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -455,6 +480,7 @@
    "magnitude": 0.76,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -472,6 +498,7 @@
    "magnitude": 2.4,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -491,6 +518,7 @@
    "magnitude": 1.06,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -508,6 +536,7 @@
    "magnitude": -0.05,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -525,6 +554,7 @@
    "magnitude": 4.27,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -542,6 +572,7 @@
    "magnitude": 3.96,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -559,6 +590,7 @@
    "magnitude": 2.58,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -576,6 +608,7 @@
    "magnitude": 3.62,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -593,6 +626,7 @@
    "magnitude": 1.91,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -610,6 +644,7 @@
    "magnitude": 1.86,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -627,6 +662,7 @@
    "magnitude": 1.64,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -646,6 +682,7 @@
    "magnitude": 0.45,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -663,6 +700,7 @@
    "magnitude": -0.62,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -680,6 +718,7 @@
    "magnitude": 0.08,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -697,6 +736,7 @@
    "magnitude": 2.28,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -714,6 +754,7 @@
    "magnitude": 1.58,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -731,6 +772,7 @@
    "magnitude": 2.76,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -748,6 +790,7 @@
    "magnitude": 1.25,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -765,6 +808,7 @@
    "magnitude": 2.14,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -782,6 +826,7 @@
    "magnitude": 2.04,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -799,6 +844,7 @@
    "magnitude": 1.81,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -816,6 +862,7 @@
    "magnitude": 3.72,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -833,6 +880,7 @@
    "magnitude": 1.65,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -852,6 +900,7 @@
    "magnitude": 2.24,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -869,6 +918,7 @@
    "magnitude": 2.38,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -888,6 +938,7 @@
    "magnitude": 1.17,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -905,6 +956,7 @@
    "magnitude": 1.59,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -924,6 +976,7 @@
    "magnitude": 2.58,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -941,6 +994,7 @@
    "magnitude": 2.01,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -958,6 +1012,7 @@
    "magnitude": 2.35,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -975,6 +1030,7 @@
    "magnitude": 1.79,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -992,6 +1048,7 @@
    "magnitude": 2.07,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1009,6 +1066,7 @@
    "magnitude": 3.87,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1026,6 +1084,7 @@
    "magnitude": 2.49,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1043,6 +1102,7 @@
    "magnitude": 3.32,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1060,6 +1120,7 @@
    "magnitude": 1.9,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1077,6 +1138,7 @@
    "magnitude": 2.54,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1094,6 +1156,7 @@
    "magnitude": 2.06,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1111,6 +1174,7 @@
    "magnitude": 2.34,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1128,6 +1192,7 @@
    "magnitude": 4.14,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1145,6 +1210,7 @@
    "magnitude": 1.67,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1162,6 +1228,7 @@
    "magnitude": 1.25,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1179,6 +1246,7 @@
    "magnitude": 3.02,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1196,6 +1264,7 @@
    "magnitude": 2.25,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1213,6 +1282,7 @@
    "magnitude": 2.07,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1230,6 +1300,7 @@
    "magnitude": 1.79,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1247,6 +1318,7 @@
    "magnitude": 1.98,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1264,6 +1336,7 @@
    "magnitude": 2.23,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1281,6 +1354,7 @@
    "magnitude": 2.21,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1298,6 +1372,7 @@
    "magnitude": 2.81,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1315,6 +1390,7 @@
    "magnitude": 2.05,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1332,6 +1408,7 @@
    "magnitude": 1.94,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1349,6 +1426,7 @@
    "magnitude": 2.41,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1368,6 +1446,7 @@
    "magnitude": 1.97,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1385,6 +1464,7 @@
    "magnitude": 1.16,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1402,6 +1482,7 @@
    "magnitude": 0.4,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1419,6 +1500,7 @@
    "magnitude": 2.78,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1436,6 +1518,7 @@
    "magnitude": 2.08,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1455,6 +1538,7 @@
    "magnitude": 1.36,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1472,6 +1556,7 @@
    "magnitude": 0.18,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1489,6 +1574,7 @@
    "magnitude": -0.01,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1506,6 +1592,7 @@
    "magnitude": 3.96,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1523,6 +1610,7 @@
    "magnitude": 2.43,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1540,6 +1628,7 @@
    "magnitude": 2.95,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1557,6 +1646,7 @@
    "magnitude": 2.23,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1574,6 +1664,7 @@
    "magnitude": 2.07,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1591,6 +1682,7 @@
    "magnitude": 2.44,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1608,6 +1700,7 @@
    "magnitude": 2.24,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1625,6 +1718,7 @@
    "magnitude": 1.62,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1642,6 +1736,7 @@
    "magnitude": 3.52,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1659,6 +1754,7 @@
    "magnitude": -1.44,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1678,6 +1774,7 @@
    "magnitude": 0.98,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1695,6 +1792,7 @@
    "magnitude": 2.23,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1712,6 +1810,7 @@
    "magnitude": 3.25,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1729,6 +1828,7 @@
    "magnitude": 2.72,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1746,6 +1846,7 @@
    "magnitude": 4.3,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1763,6 +1864,7 @@
    "magnitude": 3.67,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1780,6 +1882,7 @@
    "magnitude": 2.63,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1799,6 +1902,7 @@
    "magnitude": 0.03,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1816,6 +1920,7 @@
    "magnitude": 2.85,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1833,6 +1938,7 @@
    "magnitude": 1.83,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1850,6 +1956,7 @@
    "magnitude": 2.97,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"
@@ -1867,6 +1974,7 @@
    "magnitude": 2.75,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": null,
    "source": "Hipparcos"

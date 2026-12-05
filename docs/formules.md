@@ -40,6 +40,23 @@ Trainée = v × t / É ; alerte au-delà de 1 px, échec au-delà de 2 px. Si l'
 
 Positions apparentes, lever/coucher, culmination, phase et éclairement lunaires : astronomy-engine (réfraction standard). Seuils : altitude ≥ 30° conseillée, 20–30° limite, < 20° échec, sous l'horizon ou jamais visible = bloquant. Ciel profond : Soleil sous −18° (OK), −12° à −18° (limite), au-dessus de −12° (échec). Lune levée à moins de 30° : échec si éclairée à plus de 25 % ; Lune éclairée à plus de 50 % : limite (sauf filtre bande étroite).
 
+## Fenêtre d'observation et planification
+
+La nuit « du soir au lendemain » est échantillonnée toutes les 5 minutes de midi à midi (heure locale du lieu). Pour chaque échantillon : heure sidérale locale, hauteur du Soleil et position de la Lune (astronomy-engine). Les objets fixes utilisent leur position apparente au milieu de la nuit et l'angle horaire H = TSL − α : h = asin(sin φ sin δ + cos φ cos δ cos H), réfraction de Sæmundsson ajoutée (écart < 0,2° avec astronomy-engine, testé).
+
+- Instant **utile** : Soleil < −18° (−6° pour la Lune et les planètes) et h ≥ max(30°, horizon local(Az)). L'horizon local est interpolé linéairement entre 8 directions.
+- **Lune gênante** : levée et (séparation < 30° avec éclairement > 25 %, ou éclairement > 50 % sans filtre bande étroite).
+- Critère **Fenêtre** : ≥ 2 h utiles = OK, 0 < durée < 2 h = limite, aucune = échec (groupé avec « Altitude » pour le verdict).
+- **Score « Ce soir »** : durée sans Lune min(1, h/4) × 50 + cadrage (25 si 15–80 % du champ, dégressif sinon ; 12,5 si inconnu) + accessibilité (objets étendus : 25 si BS − SQM ≤ 3, 0 au-delà de 5,5, linéaire entre ; étoiles : 25).
+
+## Exposition
+
+- Flux par pixel d'une surface de brillance m (mag/″²) : Φ = Φ₀ × Δλ × 10^(−0,4 m) × A × τ × QE × f_Bayer × É², avec Φ₀ = 1,005·10⁸ ph/s/m²/nm (V = 0, spectre supposé plat), Δλ = 300 nm sans filtre (bande passante du filtre antipollution sinon), τ = 0,85, QE = 0,6, f_Bayer = 1/3 (capteur couleur), A = π(D/2)²(1 − obstruction²).
+- **Pose unitaire optimale** (critère de Glover) : t_opt = 10 × RN² / fond — le bruit de lecture n'ajoute alors que ~5 % de bruit. Plafonnée par la pose maximale permise par le suivi.
+- **Intégration** : T = RSB² × (S + fond + D + RN²/t) / S², RSB visé 5 par pixel à la brillance de surface moyenne (réglable). Non estimée en bande étroite.
+- Valeurs supposées si non documentées : RN = 3 e⁻, courant d'obscurité 0,1 e⁻/s/px (non refroidi) ou 0,002 (refroidi). Elles sont signalées dans les hypothèses.
+- Cas de référence (tests) : D = 100 mm, É = 2 ″/px, mono, 300 nm, m = 21 → Φ = 1,005e8 × 300 × 10^−8,4 × π·0,05² × 0,85 × 0,6 × 4 ≈ 1,92 e⁻/s/px.
+
 ## Verdict
 
 « Non recommandé » si un critère est bloquant ou si au moins deux échouent ; « Faisable avec précautions » si un échoue ou est limite ; sinon « Faisable ». Pose maximale et trainée forment un seul groupe (même cause).

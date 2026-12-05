@@ -124,3 +124,21 @@ test('performance : un calcul de faisabilité complet en moins de 300 ms', () =>
   const ms = (performance.now() - t0) / 10;
   assert.ok(ms < 300, `${ms} ms`);
 });
+
+test('fenêtre et exposition avec une nuit préparée ; horizon local qui masque la cible', async () => {
+  const { preparerNuit } = await import('../js/calc/planning.js');
+  const lieu = { ...LYON, fuseau: 'Europe/Paris' };
+  const config = { camera: eq('zwo-asi2600mc-pro'), optique: eq('william-optics-redcat-51'), monture: eq('skywatcher-heq5-pro') };
+  const nuit = preparerNuit(lieu, '2026-09-10');
+  const date = heureLocaleVersUtc('2026-09-10', '23:30', 'Europe/Paris');
+  const r = evaluerFaisabilite({ config, cible: cible('m31'), lieu, date, nuit, options: { poseS: 120, bortle: 4 } });
+  assert.equal(crit(r, 'fenetre').statut, 'ok');
+  const ex = crit(r, 'exposition');
+  assert.equal(ex.statut, 'info');
+  assert.ok(ex.valeurs.heures > 0);
+  // Horizon de 70° vers l'est : M31 (az ≈ 70° à 23 h 30) est masquée
+  const masque = { ...lieu, horizon: [70, 70, 70, 70, 0, 0, 0, 70] };
+  const r2 = evaluerFaisabilite({ config, cible: cible('m31'), lieu: masque, date, nuit, options: { poseS: 120, bortle: 4 } });
+  assert.equal(crit(r2, 'altitude').statut, 'echec');
+  assert.equal(crit(r2, 'altitude').suggestion.code, 'masque_horizon');
+});

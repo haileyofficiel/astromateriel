@@ -103,6 +103,12 @@
           },
           "source": {
             "type": "string"
+          },
+          "angle_position_deg": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         },
         "if": {

@@ -5,6 +5,9 @@
 import * as O from './optics.js';
 import * as S from './astro.js';
 import { optiqueEffective } from './compat.js';
+import { fenetreObservation } from './planning.js';
+import { estimerExposition } from './exposure.js';
+import { hauteurHorizon } from './geo.js';
 
 export const OPTIONS_DEFAUT = {
   poseS: 120,           // pose unitaire souhaitée
@@ -14,6 +17,7 @@ export const OPTIONS_DEFAUT = {
   epArcsec: 25,         // erreur périodique supposée si non documentée (± ″)
   periodeS: 600,        // période de la vis sans fin supposée si non documentée (s)
   rmsGuidage: 1.0,      // erreur de guidage RMS supposée (″)
+  snrCible: 5,          // RSB visé pour l'estimation d'intégration
 };
 
 /** Seuils utilisés par les critères (exportés pour l'affichage et les tests). */
@@ -26,6 +30,7 @@ export const SEUILS = {
   bsOk: 3, bsMax: 5.5, gainBandeEtroite: 2,
   cadrageMax: 0.9, cadrageMin: 0.1, remplissageCible: 0.5,
   disquePlanetaireMinPx: 30,
+  fenetreOk: 2,
 };
 
 const TYPES_ETENDUS = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire'];
@@ -41,7 +46,7 @@ export function modeSuivi(config, guidageActif) {
   return 'suivi';
 }
 
-export function evaluerFaisabilite({ config, cible, lieu, date, options = {} }) {
+export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nuit = null }) {
   const o = { ...OPTIONS_DEFAUT, ...options };
   const sqm = o.sqm ?? O.BORTLE_SQM[o.bortle];
   const criteres = [];
@@ -127,9 +132,14 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {} }) 
   {
     let statut = 'ok';
     let suggestion = null;
+    let masque = null;
     if (vis.jamaisVisible || pos.alt < 0) {
       statut = 'bloquant';
       suggestion = vis.jamaisVisible ? { code: 'jamais_visible' } : { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
+    } else if (lieu.horizon && pos.alt < hauteurHorizon(lieu.horizon, pos.az)) {
+      statut = 'echec';
+      masque = hauteurHorizon(lieu.horizon, pos.az);
+      suggestion = { code: 'masque_horizon', params: { hauteur: masque } };
     } else if (pos.alt < SEUILS.altitudeMin) {
       statut = 'echec';
       suggestion = { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
@@ -137,9 +147,28 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {} }) 
       statut = 'limite';
       if (vis.altitudeCulmination > pos.alt + 5) suggestion = { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
     }
-    add({ id: 'altitude', statut, valeurs: { alt: pos.alt, az: pos.az, lever: vis.lever, coucher: vis.coucher, culmination: vis.culmination,
+    add({ id: 'altitude', groupe: 'visibilite', statut, valeurs: { masque, alt: pos.alt, az: pos.az, lever: vis.lever, coucher: vis.coucher, culmination: vis.culmination,
       altCulmination: vis.altitudeCulmination, circumpolaire: vis.circumpolaire, jamaisVisible: vis.jamaisVisible, min: SEUILS.altitudeMin, okDes: SEUILS.altitudeOk },
     formule: 'h = asin(sin φ sin δ + cos φ cos δ cos H)', hypotheses: [{ code: 'refraction' }], suggestion });
+  }
+
+  // Fenêtre d'observation de la nuit (si la nuit a été préparée par l'appelant)
+  let fenetre = null;
+  if (nuit) {
+    fenetre = fenetreObservation(cible, nuit, { horizon: lieu.horizon, altitudeMin: SEUILS.altitudeOk, bandeEtroite });
+    let statut = 'ok';
+    if (fenetre.heures === 0) statut = 'echec';
+    else if (fenetre.heures < SEUILS.fenetreOk) statut = 'limite';
+    const dedans = fenetre.intervalles.some((i) => date >= i.debut && date <= i.fin);
+    let suggestion = null;
+    if (fenetre.heures > 0 && !dedans) {
+      const meilleur = fenetre.intervallesSansLune[0] || fenetre.intervalles[0];
+      suggestion = { code: 'meilleure_fenetre', params: { debut: meilleur.debut, fin: meilleur.fin, culmination: fenetre.meilleurInstant } };
+    }
+    add({ id: 'fenetre', groupe: 'visibilite', statut, valeurs: { heures: fenetre.heures, heuresSansLune: fenetre.heuresSansLune,
+      intervalles: fenetre.intervalles, intervallesSansLune: fenetre.intervallesSansLune, altMax: fenetre.altMax, ok: SEUILS.fenetreOk,
+      altMin: SEUILS.altitudeOk, horizon: Boolean(lieu.horizon && lieu.horizon.some((x) => +x > 0)) },
+    formule: null, hypotheses: [{ code: 'fenetre_conditions', params: { altMin: SEUILS.altitudeOk } }], suggestion });
   }
 
   // Obscurité du ciel (hauteur du Soleil)
@@ -276,7 +305,31 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {} }) 
     }
   }
 
-  return { verdict: verdict(criteres), criteres, contexte: { opt, ech, fov, pos, dec, sqm, options: o, typeCible, magnitude, taille } };
+  // 7. Exposition : pose unitaire optimale et intégration totale (objets étendus)
+  let expo = null;
+  if (opt && cam && etendu) {
+    expo = estimerExposition({ config, cible: { ...cible, magnitude, taille_apparente_arcmin: taille }, sqm, options: { tMax: tMaxSuiviGlobal(criteres), snrCible: o.snrCible, poseS: o.poseS } });
+    if (expo) {
+      const nuits = expo.heures && fenetre && fenetre.heuresSansLune > 0 ? Math.ceil(expo.heures / fenetre.heuresSansLune) : null;
+      let suggestion = null;
+      if (o.poseS < expo.tConseille / 3) suggestion = { code: 'pose_trop_courte', params: { t: expo.tConseille } };
+      else if (nuits && nuits > 1) suggestion = { code: 'plusieurs_nuits', params: { nuits } };
+      add({ id: 'exposition', statut: 'info', alerte: Boolean(suggestion), valeurs: { ...expo, nuits, poseS: o.poseS, heuresDispo: fenetre ? fenetre.heuresSansLune : null },
+        formule: `${FORMULE_POSE_OPT} ; ${FORMULE_INTEGRATION}`,
+        hypotheses: [...expo.hypotheses, { code: 'modele_expo', params: { snr: expo.snr } }], suggestion });
+    }
+  }
+
+  return { verdict: verdict(criteres), criteres, contexte: { fenetre, expo, opt, ech, fov, pos, dec, sqm, options: o, typeCible, magnitude, taille } };
+}
+
+export const FORMULE_POSE_OPT = 't_opt = 10 × RN² / fond';
+export const FORMULE_INTEGRATION = 'T = RSB² × (S + fond + D + RN²/t) / S²';
+
+/** Pose maximale (1 px) retenue par le critère « pose », pour plafonner la pose conseillée. */
+function tMaxSuiviGlobal(criteres) {
+  const c = criteres.find((x) => x.id === 'pose');
+  return c && Number.isFinite(c.valeurs.tMax) ? c.valeurs.tMax : null;
 }
 
 /**

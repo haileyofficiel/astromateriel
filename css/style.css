@@ -19,6 +19,14 @@
   --chart-target: #ffd479;
   --chart-moon: #b9c4dd;
   --chart-night: rgba(80, 110, 200, 0.18);
+  --chart-twilight: rgba(80, 110, 200, 0.08);
+  --chart-window: #3f9e6b;
+  --chart-window-dark: #6fdc9a;
+  --chart-horizon: #c77d4a;
+  --sky: #05070f;
+  --sensor: #ff6b6b;
+  --sensor-2: #62d2a2;
+  --dso: #7aa2ff;
   color-scheme: dark;
 }
 
@@ -42,6 +50,14 @@
   --chart-target: #ff4d4d;
   --chart-moon: #992626;
   --chart-night: rgba(120, 0, 0, 0.35);
+  --chart-twilight: rgba(120, 0, 0, 0.15);
+  --chart-window: #801a1a;
+  --chart-window-dark: #ff4d4d;
+  --chart-horizon: #b30000;
+  --sky: #000;
+  --sensor: #ff3333;
+  --sensor-2: #cc2222;
+  --dso: #992626;
   color-scheme: dark;
 }
 [data-theme="rouge"] img { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(6) brightness(0.6); }
@@ -65,6 +81,14 @@
   --chart-target: #b36b00;
   --chart-moon: #6b7591;
   --chart-night: rgba(40, 60, 140, 0.12);
+  --chart-twilight: rgba(40, 60, 140, 0.05);
+  --chart-window: #7cc29a;
+  --chart-window-dark: #17703c;
+  --chart-horizon: #9a4d16;
+  --sky: #0b1020;
+  --sensor: #ff6b6b;
+  --sensor-2: #62d2a2;
+  --dso: #7aa2ff;
   color-scheme: light;
 }
 
@@ -217,4 +241,88 @@ dialog .actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: f
 .prose code { background: var(--surface-2); padding: .05rem .3rem; border-radius: .25rem; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .noscript { padding: 1rem; }
+
+/* Boutons-liens, cases à cocher en ligne, détails */
+a.button { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: .4rem;
+  background: var(--surface-2); color: var(--text); text-decoration: none; font-size: .95rem; }
+a.button:hover, button:hover:not(:disabled) { border-color: var(--accent); }
+label.check { display: inline-flex; gap: .4rem; align-items: center; font-size: .9rem; min-height: 2.5rem; }
+details > summary { cursor: pointer; color: var(--link); padding: .3rem 0; }
+details.options { margin: .5rem 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin-bottom: .5rem; }
+.stats + .row { margin-top: .5rem; }
+button.possede.on { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+/* Lieu d'observation */
+.lieu h3 { margin-top: 0; }
+.lieu > * + * { margin-top: .6rem; }
+.lieu-resume { font-size: .9rem; background: var(--surface-2); border-radius: .5rem; padding: .5rem .7rem; margin: .6rem 0; overflow-wrap: anywhere; }
+.horizon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .5rem 0; }
+@media (max-width: 520px) { .horizon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Graphique : compléments */
+.chart .twilight { fill: var(--chart-twilight); }
+.chart .window { fill: var(--chart-window); }
+.chart .window-dark { fill: var(--chart-window-dark); }
+.chart .horizon-line { stroke: var(--chart-horizon); fill: none; stroke-width: 2; }
+.legend .l-twilight::before { height: .8rem; background: var(--chart-twilight); border: 1px solid var(--border); }
+.legend .l-window { color: var(--chart-window-dark); }
+.legend .l-horizon { color: var(--chart-horizon); }
+
+/* Planification « Ce soir » */
+table.planif td, table.planif th { vertical-align: middle; }
+table.planif th[scope="row"] a { font-weight: 700; }
+table.planif .muted { font-size: .8rem; font-weight: 400; }
+table.planif td.actions { white-space: nowrap; }
+table.planif td.actions > * + * { margin-left: .3rem; }
+caption { text-align: left; padding: .3rem .5rem; font-size: .85rem; }
+.score { display: inline-block; width: 3.5rem; height: .55rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; vertical-align: middle; }
+.score > span { display: block; height: 100%; background: var(--accent); }
+.tl { position: relative; width: 9rem; height: .9rem; background: var(--chart-twilight); border: 1px solid var(--border); border-radius: .2rem; }
+.tl > span { position: absolute; top: 0; bottom: 0; }
+.tl .tl-nuit { background: var(--chart-night); }
+.tl .tl-utile { background: var(--chart-window); top: 20%; bottom: 20%; }
+.tl .tl-sombre { background: var(--chart-window-dark); top: 20%; bottom: 20%; }
+.tl .tl-best { width: 2px; background: var(--chart-target); }
+
+/* Cadrage */
+.cadrage-svg svg { width: 100%; height: auto; border-radius: .4rem; display: block; }
+svg.cadrage .ciel { fill: var(--sky); }
+svg.cadrage .etoile { fill: #fff; }
+[data-theme="rouge"] svg.cadrage .etoile { fill: #ff4d4d; }
+svg.cadrage .label { fill: #cfd6ea; font-size: 11px; font-family: system-ui, sans-serif; }
+[data-theme="rouge"] svg.cadrage .label { fill: #cc3333; }
+svg.cadrage .cible-label { fill: var(--chart-target); font-weight: 700; }
+svg.cadrage .cible { fill: none; stroke: var(--chart-target); stroke-width: 2; }
+svg.cadrage .dso { fill: none; stroke: var(--dso); stroke-width: 1.2; }
+svg.cadrage .capteur { fill: color-mix(in srgb, var(--sensor) 8%, transparent); stroke: var(--sensor); stroke-width: 2; }
+svg.cadrage .capteur2 { fill: none; stroke: var(--sensor-2); stroke-width: 2; stroke-dasharray: 6 4; }
+svg.cadrage .repere { fill: var(--sensor); }
+svg.cadrage .panneau { fill: var(--sensor); font-weight: 700; }
+svg.cadrage .lune-echelle { fill: none; stroke: #aab; stroke-dasharray: 3 3; }
+svg.cadrage .echelle { stroke: #cfd6ea; stroke-width: 2; }
+svg.cadrage .boussole { font-weight: 700; }
+input[type="range"] { padding: 0; min-height: 2rem; accent-color: var(--accent); }
+.row > input[type="range"] { flex: 1 1 10rem; }
+
+/* Météo */
+.meteo-resume { font-size: 1rem; }
+.meteo-resume.q-degage strong { color: var(--ok); }
+.meteo-resume.q-partiel strong { color: var(--warn); }
+.meteo-resume.q-nuageux strong, .meteo-resume.q-couvert strong { color: var(--fail); }
+table.meteo td, table.meteo th { white-space: nowrap; padding: .3rem .45rem; }
+table.meteo td.nuage { font-weight: 700; }
+td.nuage.n0 { color: var(--ok); } td.nuage.n1 { color: var(--ok); } td.nuage.n2 { color: var(--warn); } td.nuage.n3, td.nuage.n4 { color: var(--fail); }
+
+/* Mon matériel */
+.inventaire li { grid-template-columns: 1fr auto; align-items: center; }
+.grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .6rem; }
+.materiel-form .grid-form .field > span:first-child::before { content: none; }
+@media (max-width: 600px) {
+  .inventaire li { grid-template-columns: 1fr; }
+  main { padding: .6rem; }
+  .panel { padding: .75rem; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.planif-haut { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .planif-haut { grid-template-columns: 1fr; } }

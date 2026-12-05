@@ -1,5 +1,6 @@
 // Traductions FR / EN. Les messages paramétrés sont des fonctions (p, u) où
 // u fournit les utilitaires de formatage (u.n = nombre, u.h = heure locale du lieu).
+import { FR as FR_VUES, EN as EN_VUES } from './i18n-vues.js';
 
 const fr = {
   app_titre: 'AstroMatériel',
@@ -339,6 +340,8 @@ export const SENS_MEILLEUR = {
   'capteur.largeur_mm': 1, 'capteur.hauteur_mm': 1, ouverture_max: -1, rapport_f: -1, hauteur_max_cm: 1,
 };
 
+Object.assign(fr, FR_VUES);
+Object.assign(en, EN_VUES);
 const DICT = { fr, en };
 let langue = 'fr';
 

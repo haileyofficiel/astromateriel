@@ -23,6 +23,7 @@
     8.0,
     4.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Tau",
    "source": "OpenNGC"
@@ -44,6 +45,7 @@
     8.4,
     8.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aqr",
    "source": "OpenNGC"
@@ -65,6 +67,7 @@
     16.2,
     16.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -86,6 +89,7 @@
     28.2,
     28.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
    "source": "OpenNGC"
@@ -107,6 +111,7 @@
     15.0,
     15.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Se1",
    "source": "OpenNGC"
@@ -130,6 +135,7 @@
     15.6,
     15.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
    "source": "OpenNGC"
@@ -153,6 +159,7 @@
     22.2,
     22.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
    "source": "OpenNGC"
@@ -177,6 +184,7 @@
     45.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -198,6 +206,7 @@
     6.9,
     6.9
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -219,6 +228,7 @@
     9.3,
     9.3
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -243,6 +253,7 @@
     9.0,
     9.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sct",
    "source": "OpenNGC"
@@ -264,6 +275,7 @@
     11.1,
     11.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -287,6 +299,7 @@
     16.5,
     16.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Her",
    "source": "OpenNGC"
@@ -308,6 +321,7 @@
     9.9,
     9.9
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -329,6 +343,7 @@
     11.1,
     11.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Peg",
    "source": "OpenNGC"
@@ -352,6 +367,7 @@
     120.0,
     25.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Se2",
    "source": "OpenNGC"
@@ -378,6 +394,7 @@
     12.6,
     12.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -399,6 +416,7 @@
     6.0,
     6.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -420,6 +438,7 @@
     7.5,
     7.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -443,6 +462,7 @@
     28.0,
     28.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -464,6 +484,7 @@
     6.0,
     6.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -485,6 +506,7 @@
     12.6,
     12.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -506,6 +528,7 @@
     16.8,
     16.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -529,6 +552,7 @@
     120.0,
     60.0
    ],
+   "angle_position_deg": 90,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -550,6 +574,7 @@
     14.1,
     14.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -571,6 +596,7 @@
     6.0,
     6.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sct",
    "source": "OpenNGC"
@@ -594,6 +620,7 @@
     6.7,
     6.7
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Vul",
    "source": "OpenNGC"
@@ -615,6 +642,7 @@
     5.1,
     5.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -636,6 +664,7 @@
     3.6,
     3.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -657,6 +686,7 @@
     9.0,
     9.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cap",
    "source": "OpenNGC"
@@ -680,6 +710,7 @@
     177.83,
     69.66
    ],
+   "angle_position_deg": 35,
    "brillance_surface": 23.63,
    "constellation": "And",
    "source": "OpenNGC"
@@ -701,6 +732,7 @@
     7.74,
     4.86
    ],
+   "angle_position_deg": 170,
    "brillance_surface": 22.17,
    "constellation": "And",
    "source": "OpenNGC"
@@ -725,6 +757,7 @@
     62.09,
     36.73
    ],
+   "angle_position_deg": 23,
    "brillance_surface": 23.61,
    "constellation": "Tri",
    "source": "OpenNGC"
@@ -746,6 +779,7 @@
     22.5,
     22.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -767,6 +801,7 @@
     24.0,
     24.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Gem",
    "source": "OpenNGC"
@@ -788,6 +823,7 @@
     7.2,
     7.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
    "source": "OpenNGC"
@@ -809,6 +845,7 @@
     11.4,
     11.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
    "source": "OpenNGC"
@@ -830,6 +867,7 @@
     9.6,
     9.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
    "source": "OpenNGC"
@@ -851,6 +889,7 @@
     19.5,
     19.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -867,6 +906,7 @@
    "magnitude": 8.0,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -888,6 +928,7 @@
     12.0,
     12.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "CMa",
    "source": "OpenNGC"
@@ -912,6 +953,7 @@
     90.0,
     60.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -935,6 +977,7 @@
     20.0,
     15.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -959,6 +1002,7 @@
     108.6,
     108.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cnc",
    "source": "OpenNGC"
@@ -982,6 +1026,7 @@
     150.0,
     150.0
    ],
+   "angle_position_deg": 90,
    "brillance_surface": null,
    "constellation": "Tau",
    "source": "OpenNGC"
@@ -1003,6 +1048,7 @@
     21.0,
     21.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Pup",
    "source": "OpenNGC"
@@ -1025,6 +1071,7 @@
     19.8,
     19.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Pup",
    "source": "OpenNGC"
@@ -1046,6 +1093,7 @@
     28.2,
     28.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Hya",
    "source": "OpenNGC"
@@ -1067,6 +1115,7 @@
     10.21,
     8.38
    ],
+   "angle_position_deg": 156,
    "brillance_surface": 23.25,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1088,6 +1137,7 @@
     14.1,
     14.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
    "source": "OpenNGC"
@@ -1111,6 +1161,7 @@
     13.71,
     11.67
    ],
+   "angle_position_deg": 163,
    "brillance_surface": 22.9,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -1132,6 +1183,7 @@
     9.9,
     9.9
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -1153,6 +1205,7 @@
     9.0,
     9.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -1174,6 +1227,7 @@
     5.1,
     5.1
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -1195,6 +1249,7 @@
     12.0,
     12.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -1216,6 +1271,7 @@
     5.8,
     5.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Lyr",
    "source": "OpenNGC"
@@ -1239,6 +1295,7 @@
     1.27,
     1.27
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Lyr",
    "source": "OpenNGC"
@@ -1260,6 +1317,7 @@
     5.01,
     3.84
    ],
+   "angle_position_deg": 90,
    "brillance_surface": 22.49,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1281,6 +1339,7 @@
     4.55,
     3.21
    ],
+   "angle_position_deg": 165,
    "brillance_surface": 22.71,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1302,6 +1361,7 @@
     6.78,
     5.45
    ],
+   "angle_position_deg": 105,
    "brillance_surface": 22.81,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1323,6 +1383,7 @@
     6.89,
     6.56
    ],
+   "angle_position_deg": 20,
    "brillance_surface": 23.05,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1344,6 +1405,7 @@
     7.8,
     7.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -1367,6 +1429,7 @@
     11.83,
     7.16
    ],
+   "angle_position_deg": 103,
    "brillance_surface": 23.04,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -1391,6 +1454,7 @@
     10.52,
     5.33
    ],
+   "angle_position_deg": 114,
    "brillance_surface": 22.68,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -1412,6 +1476,7 @@
     7.64,
     1.97
    ],
+   "angle_position_deg": 173,
    "brillance_surface": 22.73,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -1433,6 +1498,7 @@
     10.28,
     4.61
    ],
+   "angle_position_deg": 168,
    "brillance_surface": 22.96,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -1454,6 +1520,7 @@
     33.0,
     33.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cnc",
    "source": "OpenNGC"
@@ -1475,6 +1542,7 @@
     6.6,
     6.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Hya",
    "source": "OpenNGC"
@@ -1497,6 +1565,7 @@
     5.7,
     5.7
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -1518,6 +1587,7 @@
     6.6,
     6.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -1540,6 +1610,7 @@
     6.9,
     6.9
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sge",
    "source": "OpenNGC"
@@ -1561,6 +1632,7 @@
     4.5,
     4.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aqr",
    "source": "OpenNGC"
@@ -1579,6 +1651,7 @@
    "magnitude": 8.9,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": null,
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aqr",
    "source": "OpenNGC"
@@ -1600,6 +1673,7 @@
     9.89,
     9.33
    ],
+   "angle_position_deg": 87,
    "brillance_surface": 23.37,
    "constellation": "Psc",
    "source": "OpenNGC"
@@ -1621,6 +1695,7 @@
     3.6,
     3.6
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
    "source": "OpenNGC"
@@ -1647,6 +1722,7 @@
     1.12,
     1.12
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -1668,6 +1744,7 @@
     6.11,
     5.61
    ],
+   "angle_position_deg": 12,
    "brillance_surface": 22.35,
    "constellation": "Cet",
    "source": "OpenNGC"
@@ -1689,6 +1766,7 @@
     4.5,
     4.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -1710,6 +1788,7 @@
     7.2,
     7.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Lep",
    "source": "OpenNGC"
@@ -1731,6 +1810,7 @@
     5.7,
     5.7
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
    "source": "OpenNGC"
@@ -1754,6 +1834,7 @@
     21.63,
     11.25
    ],
+   "angle_position_deg": 157,
    "brillance_surface": 22.78,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -1777,6 +1858,7 @@
     10.99,
     5.11
    ],
+   "angle_position_deg": 66,
    "brillance_surface": 22.22,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -1800,6 +1882,7 @@
     13.61,
     13.21
    ],
+   "angle_position_deg": 45,
    "brillance_surface": 22.2,
    "constellation": "Hya",
    "source": "OpenNGC"
@@ -1821,6 +1904,7 @@
     7.41,
     6.44
    ],
+   "angle_position_deg": 133,
    "brillance_surface": 23.23,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1842,6 +1926,7 @@
     6.95,
     5.35
    ],
+   "angle_position_deg": 12,
    "brillance_surface": 22.87,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -1863,6 +1948,7 @@
     11.53,
     8.43
    ],
+   "angle_position_deg": 128,
    "brillance_surface": 23.9,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1886,6 +1972,7 @@
     7.11,
     6.67
    ],
+   "angle_position_deg": 153,
    "brillance_surface": 22.79,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1907,6 +1994,7 @@
     8.65,
     4.38
    ],
+   "angle_position_deg": 138,
    "brillance_surface": 23.17,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -1928,6 +2016,7 @@
     8.13,
     8.0
    ],
+   "angle_position_deg": 150,
    "brillance_surface": 24.11,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1949,6 +2038,7 @@
     9.12,
     3.82
    ],
+   "angle_position_deg": 22,
    "brillance_surface": 23.16,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -1970,6 +2060,7 @@
     5.55,
     4.52
    ],
+   "angle_position_deg": 150,
    "brillance_surface": 23.24,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -1991,6 +2082,7 @@
     14.4,
     14.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Her",
    "source": "OpenNGC"
@@ -2012,6 +2104,7 @@
     15.0,
     15.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Pup",
    "source": "OpenNGC"
@@ -2033,6 +2126,7 @@
     7.74,
     6.68
    ],
+   "angle_position_deg": 105,
    "brillance_surface": 21.79,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -2054,6 +2148,7 @@
     7.23,
     4.45
    ],
+   "angle_position_deg": 11,
    "brillance_surface": 23.26,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -2075,6 +2170,7 @@
     8.26,
     5.51
    ],
+   "angle_position_deg": 5,
    "brillance_surface": 23.14,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -2098,6 +2194,7 @@
     3.58,
     3.58
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -2119,6 +2216,7 @@
     11.04,
     2.66
    ],
+   "angle_position_deg": 152,
    "brillance_surface": 23.89,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -2143,6 +2241,7 @@
     5.04,
     4.74
    ],
+   "angle_position_deg": 23,
    "brillance_surface": 22.6,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -2164,6 +2263,7 @@
     6.1,
     5.62
    ],
+   "angle_position_deg": 108,
    "brillance_surface": 22.61,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -2185,6 +2285,7 @@
     23.99,
     23.07
    ],
+   "angle_position_deg": 28,
    "brillance_surface": 23.97,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -2206,6 +2307,7 @@
     4.5,
     4.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -2229,6 +2331,7 @@
     8.45,
     4.91
    ],
+   "angle_position_deg": 90,
    "brillance_surface": 22.26,
    "constellation": "Vir",
    "source": "OpenNGC"
@@ -2250,6 +2353,7 @@
     4.89,
     4.25
    ],
+   "angle_position_deg": 71,
    "brillance_surface": 22.54,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -2271,6 +2375,7 @@
     16.98,
     7.24
    ],
+   "angle_position_deg": 150,
    "brillance_surface": 23.36,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -2292,6 +2397,7 @@
     7.8,
     7.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Oph",
    "source": "OpenNGC"
@@ -2313,6 +2419,7 @@
     3.98,
     1.66
    ],
+   "angle_position_deg": 79,
    "brillance_surface": 21.7,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -2334,6 +2441,7 @@
     8.07,
     5.64
    ],
+   "angle_position_deg": 78,
    "brillance_surface": 23.45,
    "constellation": "UMa",
    "source": "OpenNGC"
@@ -2355,6 +2463,7 @@
     16.22,
     9.59
    ],
+   "angle_position_deg": 170,
    "brillance_surface": 23.78,
    "constellation": "And",
    "source": "OpenNGC"
@@ -2374,6 +2483,7 @@
     14.0,
     4.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cep",
    "source": "OpenNGC"
@@ -2393,6 +2503,7 @@
     60.0,
     60.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -2412,6 +2523,7 @@
     40.0,
     10.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -2435,6 +2547,7 @@
     48.0,
     48.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Car",
    "source": "OpenNGC"
@@ -2456,6 +2569,7 @@
     19.77,
     18.79
    ],
+   "angle_position_deg": 0,
    "brillance_surface": 24.85,
    "constellation": "Cam",
    "source": "OpenNGC"
@@ -2479,6 +2593,7 @@
     50.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
    "source": "OpenNGC"
@@ -2498,6 +2613,7 @@
     40.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
    "source": "OpenNGC"
@@ -2520,6 +2636,7 @@
     90.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -2541,6 +2658,7 @@
     50.0,
     40.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Gem",
    "source": "OpenNGC"
@@ -2560,6 +2678,7 @@
     60.0,
     40.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
    "source": "OpenNGC"
@@ -2581,6 +2700,7 @@
     60.0,
     50.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -2604,6 +2724,7 @@
     31.8,
     31.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Tuc",
    "source": "OpenNGC"
@@ -2623,6 +2744,7 @@
     19.5,
     19.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -2644,6 +2766,7 @@
     160.0,
     40.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -2667,6 +2790,7 @@
     180.0,
     60.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Eri",
    "source": "OpenNGC"
@@ -2688,6 +2812,7 @@
     10.2,
     10.2
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -2707,6 +2832,7 @@
     30.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
    "source": "OpenNGC"
@@ -2728,6 +2854,7 @@
     80.0,
     50.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
    "source": "OpenNGC"
@@ -2750,6 +2877,7 @@
     9.3,
     9.3
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
    "source": "OpenNGC"
@@ -2771,6 +2899,7 @@
     11.4,
     11.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
    "source": "OpenNGC"
@@ -2790,6 +2919,7 @@
     10.0,
     5.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "CMa",
    "source": "OpenNGC"
@@ -2813,6 +2943,7 @@
     0.86,
     0.86
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Gem",
    "source": "OpenNGC"
@@ -2834,6 +2965,7 @@
     19.95,
     10.07
    ],
+   "angle_position_deg": 126,
    "brillance_surface": 23.48,
    "constellation": "Cam",
    "source": "OpenNGC"
@@ -2858,6 +2990,7 @@
     26.79,
     4.58
    ],
+   "angle_position_deg": 53,
    "brillance_surface": 22.42,
    "constellation": "Scl",
    "source": "OpenNGC"
@@ -2879,6 +3012,7 @@
     35.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -2900,6 +3034,7 @@
     19.41,
     13.06
    ],
+   "angle_position_deg": 114,
    "brillance_surface": 23.59,
    "constellation": "Scl",
    "source": "OpenNGC"
@@ -2924,6 +3059,7 @@
     120.0,
     120.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Car",
    "source": "OpenNGC"
@@ -2943,6 +3079,7 @@
     11.04,
     3.44
    ],
+   "angle_position_deg": 104,
    "brillance_surface": 23.13,
    "constellation": "Leo",
    "source": "OpenNGC"
@@ -2966,6 +3103,7 @@
     16.75,
     2.89
    ],
+   "angle_position_deg": 135,
    "brillance_surface": 23.75,
    "constellation": "Com",
    "source": "OpenNGC"
@@ -2989,6 +3127,7 @@
     7.8,
     7.8
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -3012,6 +3151,7 @@
     14.45,
     2.2
    ],
+   "angle_position_deg": 86,
    "brillance_surface": 22.44,
    "constellation": "CVn",
    "source": "OpenNGC"
@@ -3035,6 +3175,7 @@
     25.88,
     19.77
    ],
+   "angle_position_deg": 33,
    "brillance_surface": 23.59,
    "constellation": "Cen",
    "source": "OpenNGC"
@@ -3058,6 +3199,7 @@
     27.0,
     27.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cen",
    "source": "OpenNGC"
@@ -3079,6 +3221,7 @@
     29.85,
     3.05
    ],
+   "angle_position_deg": 101,
    "brillance_surface": 22.52,
    "constellation": "Scl",
    "source": "OpenNGC"
@@ -3100,6 +3243,7 @@
     11.3,
     1.75
    ],
+   "angle_position_deg": 156,
    "brillance_surface": 23.6,
    "constellation": "Dra",
    "source": "OpenNGC"
@@ -3121,6 +3265,7 @@
     20.0,
     12.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ara",
    "source": "OpenNGC"
@@ -3144,6 +3289,7 @@
     0.9,
     0.9
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Dra",
    "source": "OpenNGC"
@@ -3165,6 +3311,7 @@
     6.0,
     6.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -3188,6 +3335,7 @@
     0.42,
     0.42
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3211,6 +3359,7 @@
     20.0,
     10.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3230,6 +3379,7 @@
     3.0,
     3.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3253,6 +3403,7 @@
     11.4,
     10.84
    ],
+   "angle_position_deg": 52,
    "brillance_surface": 23.73,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3278,6 +3429,7 @@
     210.0,
     160.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3302,6 +3454,7 @@
     60.0,
     8.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3325,6 +3478,7 @@
     120.0,
     30.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
    "source": "OpenNGC"
@@ -3348,6 +3502,7 @@
     10.0,
     8.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cep",
    "source": "OpenNGC"
@@ -3371,6 +3526,7 @@
     16.33,
     16.33
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aqr",
    "source": "OpenNGC"
@@ -3392,6 +3548,7 @@
     9.27,
     3.76
    ],
+   "angle_position_deg": 170,
    "brillance_surface": 23.08,
    "constellation": "Peg",
    "source": "OpenNGC"
@@ -3413,6 +3570,7 @@
     39.0,
     39.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "And",
    "source": "OpenNGC"
@@ -3436,6 +3594,7 @@
     15.0,
     8.0
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -3455,6 +3614,7 @@
     14.4,
     14.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
    "source": "OpenNGC"
@@ -3476,6 +3636,7 @@
     14.4,
     14.4
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -3497,6 +3658,7 @@
     10.5,
     10.5
    ],
+   "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
    "source": "OpenNGC"
@@ -3518,6 +3680,7 @@
     13.03,
     3.03
    ],
+   "angle_position_deg": 22,
    "brillance_surface": 24.17,
    "constellation": "And",
    "source": "OpenNGC"

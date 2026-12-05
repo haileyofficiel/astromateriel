@@ -35,7 +35,7 @@ def display_name(name):
 
 con = sqlite3.connect(db_path)
 con.row_factory = sqlite3.Row
-cols = "name,type,ra,dec,const,majax,minax,bmag,vmag,sbrightn,messier,ngc,ic,commonnames,identifiers"
+cols = "name,type,ra,dec,const,majax,minax,pa,bmag,vmag,sbrightn,messier,ngc,ic,commonnames,identifiers"
 rows = list(con.execute(f"SELECT {cols} FROM objects WHERE messier IS NOT NULL AND messier != ''"))
 for n in EXTRA:
     r = con.execute(f"SELECT {cols} FROM objects WHERE name = ?", (n,)).fetchone()
@@ -93,6 +93,7 @@ for r in rows:
         "magnitude": mag,
         "bande_magnitude": "V" if r["vmag"] is not None else ("B" if r["bmag"] is not None else None),
         "taille_apparente_arcmin": [r["majax"], r["minax"] if r["minax"] is not None else r["majax"]] if r["majax"] else None,
+        "angle_position_deg": r["pa"],
         "brillance_surface": r["sbrightn"],
         "constellation": r["const"],
         "source": "OpenNGC",
@@ -127,7 +128,7 @@ for line in db.strip().splitlines():
     s = {"id": name.lower().replace(" ", "-"), "nom": name, "noms_communs": [], "alias": [], "type": "etoile",
          "sous_type": None, "type_spectral": spectral, "ascension_droite_h": round(ra_h, 6),
          "declinaison_deg": round(dec, 5), "magnitude": mag, "bande_magnitude": "V",
-         "taille_apparente_arcmin": None, "brillance_surface": None, "constellation": None, "source": "Hipparcos"}
+         "taille_apparente_arcmin": None, "angle_position_deg": None, "brillance_surface": None, "constellation": None, "source": "Hipparcos"}
     coords[k] = s
     stars.append(s)
 FR = {"Vega": "Véga", "Betelgeuse": "Bételgeuse", "Polaris": "Étoile polaire", "Sirius": "Sirius",

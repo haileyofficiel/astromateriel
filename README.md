@@ -5,15 +5,24 @@ Comparateur de matériel d'astrophotographie qui répond à une question concrè
 
 Application statique (HTML + JavaScript modules, sans étape de build). Tous les calculs sont faits dans le navigateur.
 
-## Fonctionnalités (V1)
+## Fonctionnalités
 
 | Onglet | Contenu |
 |---|---|
+| **Ce soir** (accueil) | Classement des ~280 cibles du catalogue pour une nuit, un lieu et une configuration : durée observable sans Lune gênante, frise de la nuit, meilleur moment et hauteur, remplissage du champ, intégration conseillée et nombre de nuits. Score sur 100 détaillé (durée / cadrage / accessibilité), filtres par type, durée minimale, « tient dans le champ », recherche et tri. Un clic ouvre la faisabilité au meilleur moment. |
+| **Cadrage** | Champ du capteur dessiné sur le ciel (projection gnomonique, nord en haut, est à gauche) avec les objets voisins (OpenNGC, orientations comprises) et les étoiles brillantes ; rotation de la caméra, mosaïque cols × rangées avec recouvrement (calcul automatique), comparaison avec une configuration sauvegardée, Lune à l'échelle, export SVG. |
+| **Mon matériel** | Inventaire (« J'ai » dans le catalogue), équipements personnels absents du catalogue (caméra, télescope, objectif, monture), filtre « mon matériel uniquement » dans la configuration, export / import JSON de toutes les données locales. |
 | **Catalogue** | 75 équipements sur 9 types (caméras, télescopes, réducteurs/correcteurs, objectifs, montures, trépieds, têtes, guidage, filtres). Recherche texte, filtres (type, marque, format de capteur, ouverture, poids, gamme de prix), fiche détaillée avec source, statut et date de vérification, lien vers le site du constructeur. |
 | **Comparer** | Tableau côte à côte de 2 à 4 éléments, lignes différentes surlignées, valeur la plus favorable marquée ★, filtre « différences seulement ». |
 | **Configuration** | Constructeur pas à pas (caméra → optique → réducteur → monture → trépied → tête → guidage → filtres). Vérifications automatiques : filetage / baïonnette et bagues nécessaires, tirage (backfocus) et entretoises, cercle image vs capteur, vignetage du filetage, charge vs capacité (marge 50 %), trépied et tête, échantillonnage du guidage. Sauvegarde locale et lien de partage. |
-| **Faisabilité** | Cible (nom, alias, nom commun ou coordonnées), lieu, date/heure locale, hypothèses (pose, seeing, Bortle, guidage, erreur périodique). Critères : champ, échantillonnage, cadrage, altitude / lever / culmination / coucher, obscurité du ciel, Lune (phase, séparation), pose maximale et trainée (trépied fixe NPF, suivi non guidé, rotation de champ alt-az, guidage), magnitude limite, saturation, brillance de surface, échantillonnage planétaire, sécurité solaire. Verdict *Faisable / Faisable avec précautions / Non recommandé*, avec formule, hypothèses et suggestion pour chaque critère, et courbe d'altitude de la nuit. |
+| **Faisabilité** | Cible (nom, alias, nom commun ou coordonnées), lieu, date/heure locale (bouton « Maintenant »), synthèse de la nuit (nuit noire, Lune, fenêtre utile, meilleur moment, pose optimale, intégration), fenêtre d'observation tenant compte de l'horizon local, estimation d'exposition (pose unitaire optimale, intégration pour un RSB visé, stockage), hypothèses (pose, seeing, Bortle, guidage, erreur périodique). Critères : champ, échantillonnage, cadrage, altitude / lever / culmination / coucher, obscurité du ciel, Lune (phase, séparation), pose maximale et trainée (trépied fixe NPF, suivi non guidé, rotation de champ alt-az, guidage), magnitude limite, saturation, brillance de surface, échantillonnage planétaire, sécurité solaire. Verdict *Faisable / Faisable avec précautions / Non recommandé*, avec formule, hypothèses et suggestion pour chaque critère, et courbe d'altitude de la nuit. |
 | **Sources & formules** | Licences des catalogues, statuts des données, formules et paramètres de calibration, règle du verdict, mentions légales. |
+
+**Lieu d'observation** (partagé par toutes les vues) : liste de villes et d'observatoires, **position GPS de l'appareil** (« 📍 Ma position »), **saisie libre de coordonnées** (décimales, `45,764 ; 4,8357`, DMS `45°45'50"N 4°50'08"E`, liens Google Maps / OpenStreetMap, `geo:`), altitude, fuseau horaire IANA (avec alerte s'il ne correspond pas à la longitude), classe de Bortle, **profil d'horizon local** en 8 directions, sites favoris.
+
+**Météo** à la demande (Open-Meteo, sans clé) : nuages bas / moyens / hauts, température, point de rosée (risque de buée), humidité et vent pour les heures de la nuit. Rien n'est envoyé tant que l'on n'a pas cliqué ; les coordonnées sont arrondies à 0,01°.
+
+**Hors ligne** : application web installable (manifeste + service worker) ; après une première visite, tout fonctionne sans réseau sur le terrain, sauf la météo.
 
 Accessibilité : navigation au clavier, lien d'évitement, contrastes, `aria-live` sur les résultats ; thèmes **sombre**, **vision nocturne (rouge)** et **clair** ; interface **français / anglais** ; mise en page adaptée au téléphone.
 
@@ -37,7 +46,7 @@ Le workflow `.github/workflows/pages.yml` valide les données, lance les tests p
 2. Sur un dépôt **privé**, GitHub Pages nécessite un abonnement GitHub Pro, Team ou Enterprise ; sinon, rendre le dépôt public.
 3. Relancer le workflow (*Actions → Publication GitHub Pages → Run workflow*). L'adresse est de la forme `https://<utilisateur>.github.io/astromateriel/`.
 
-Seuls `index.html`, `css/`, `js/`, `data/` et `LICENSE` sont publiés. Tous les chemins sont relatifs : le site fonctionne dans le sous-dossier `/astromateriel/`.
+Seuls `index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, `css/`, `js/`, `data/` et `LICENSE` sont publiés. Après toute modification d'un fichier servi, incrémentez `VERSION` dans `sw.js` (un test vérifie que chaque fichier est bien pré-caché). Tous les chemins sont relatifs : le site fonctionne dans le sous-dossier `/astromateriel/`.
 
 ```bash
 npm run check
@@ -53,6 +62,11 @@ index.html, css/, js/
   js/calc/astro.js        éphémérides (astronomy-engine), fuseaux horaires
   js/calc/compat.js       vérifications de configuration
   js/calc/feasibility.js  critères de faisabilité et verdict
+  js/calc/planning.js     nuit échantillonnée, fenêtres d'observation, classement « Ce soir »
+  js/calc/exposure.js     pose unitaire optimale, RSB, intégration totale
+  js/calc/geo.js          lecture de coordonnées GPS, DMS, horizon local
+  js/ui/*.js              vues (core, lieu, cesoir, faisabilite, cadrage, equipement, materiel, meteo)
+  sw.js, manifest.webmanifest, icons/   application installable et hors ligne
   js/vendor/astronomy.js  astronomy-engine 2.1.19 (MIT, Don Cross)
 data/equipment/*.json     catalogue de matériel (un fichier par type)
 data/targets/*.json       cibles : Système solaire, étoiles brillantes, Messier/NGC/IC

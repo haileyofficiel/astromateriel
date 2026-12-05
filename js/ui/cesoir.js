@@ -1,0 +1,137 @@
+// Vue « Ce soir » : classement de toutes les cibles du catalogue pour une nuit, un lieu et une configuration.
+import { t, n } from '../i18n.js';
+import { normaliser } from '../data.js';
+import { preparerNuit, planifierNuit } from '../calc/planning.js';
+import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat, dateLocaleISO } from './core.js';
+import { panneauLieu, lieuCourant } from './lieu.js';
+import { panneauMeteo } from './meteo.js';
+import { dateLocale, heureLocale, phaseNom } from './faisabilite.js';
+
+const TYPES_PLANIF = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire', 'planete', 'lune', 'etoile'];
+const TRIS = ['score', 'fenetre', 'altitude', 'culmination', 'nom'];
+
+let cache = null;
+
+export function vueCeSoir(main) {
+  const p = state.planif;
+  if (!p.date) p.date = dateLocaleISO();
+  const resultat = h('div', { 'aria-live': 'polite' });
+
+  const calculer = () => {
+    const lieu = lieuCourant();
+    const objs = configObjets();
+    const cle = JSON.stringify([p.date, lieu.lat, lieu.lon, lieu.fuseau, lieu.bortle, lieu.horizon, state.config]);
+    const t0 = performance.now();
+    if (!cache || cache.cle !== cle) {
+      const nuit = preparerNuit(lieu, p.date);
+      const liste = planifierNuit({ cibles: state.data.cibles, config: objs, nuit, options: { bortle: lieu.bortle, horizon: lieu.horizon } });
+      cache = { cle, nuit, liste };
+    }
+    const ms = Math.round(performance.now() - t0);
+    const { nuit, liste } = cache;
+    const u = utilsHeure(lieu.fuseau);
+    const q = normaliser(p.q || '');
+    let lignes = liste.filter((x) => p.types.includes(x.typeCible)
+      && x.fenetre.heures >= (+p.heuresMin || 0)
+      && (!p.champSeul || x.remplissage === null || x.remplissage <= 1)
+      && (!q || [x.cible.nom, ...(x.cible.alias || []), ...(x.cible.noms_communs || [])].some((s) => normaliser(s).includes(q))));
+    const tri = p.tri || 'score';
+    const cmp = {
+      score: () => 0,
+      fenetre: (a, b) => b.fenetre.heuresSansLune - a.fenetre.heuresSansLune,
+      altitude: (a, b) => b.fenetre.altMax - a.fenetre.altMax,
+      culmination: (a, b) => (a.fenetre.meilleurInstant?.getTime() ?? Infinity) - (b.fenetre.meilleurInstant?.getTime() ?? Infinity),
+      nom: (a, b) => a.cible.nom.localeCompare(b.cible.nom, undefined, { numeric: true }),
+    }[tri];
+    if (tri !== 'score') lignes = [...lignes].sort(cmp);
+    const total = lignes.length;
+    lignes = lignes.slice(0, +p.limite || 40);
+
+    // Échelle de temps de la frise : du coucher au lever du Soleil (crépuscule civil)
+    const sombres = nuit.echantillons.filter((e) => e.soleil < -6);
+    const t0f = (sombres[0] || nuit.echantillons[0]).t.getTime();
+    const t1f = (sombres[sombres.length - 1] || nuit.echantillons[nuit.echantillons.length - 1]).t.getTime();
+    const pct = (d) => Math.max(0, Math.min(100, ((d.getTime() - t0f) / (t1f - t0f)) * 100));
+    const frise = (f) => h('div', { class: 'tl', 'aria-hidden': 'true' },
+      nuit.nuitAstro ? h('span', { class: 'tl-nuit', style: `left:${pct(nuit.nuitAstro.debut)}%;width:${pct(nuit.nuitAstro.fin) - pct(nuit.nuitAstro.debut)}%` }) : null,
+      f.intervalles.map((i) => h('span', { class: 'tl-utile', style: `left:${pct(i.debut)}%;width:${Math.max(0.8, pct(i.fin) - pct(i.debut))}%` })),
+      f.intervallesSansLune.map((i) => h('span', { class: 'tl-sombre', style: `left:${pct(i.debut)}%;width:${Math.max(0.8, pct(i.fin) - pct(i.debut))}%` })),
+      f.meilleurInstant ? h('span', { class: 'tl-best', style: `left:${pct(f.meilleurInstant)}%` }) : null);
+
+    const lienFaisa = (x) => {
+      const d = x.fenetre.meilleurInstant || nuit.milieu;
+      return `#/faisabilite?cible=${encodeURIComponent(x.cible.id)}&date=${dateLocale(d, lieu.fuseau)}&heure=${heureLocale(d, lieu.fuseau)}`;
+    };
+    const objsComplets = objs.camera && objs.optique;
+
+    remplir(resultat,
+      h('section', { class: 'panel' },
+        h('div', { class: 'stats' },
+          stat(t('nuit_astro'), nuit.nuitAstro ? `${u.h(nuit.nuitAstro.debut)} → ${u.h(nuit.nuitAstro.fin)}` : t('pas_de_nuit'), nuit.nuitAstro ? `${n(nuit.nuitAstro.heures, 1)} h` : null),
+          stat(t('lune'), `${n(nuit.luneFraction * 100, 0)} %`, t(`phase_${phaseNom(nuit.lunePhase)}`)),
+          stat(t('fond_ciel'), `Bortle ${lieu.bortle}`, lieu.nom),
+          stat(t('cibles_accessibles'), String(total), t('temps_calcul', { ms })))),
+      !objsComplets ? h('p', { class: 'panel' }, t('planif_sans_config'), ' ', h('a', { href: '#/config' }, t('nav_config'))) : null,
+      lignes.length ? h('div', { class: 'table-wrap' }, h('table', { class: 'planif' },
+        h('caption', { class: 'muted' }, t('planif_legende')),
+        h('thead', {}, h('tr', {}, ['#', t('cible'), t('score'), t('fenetre_utile'), t('frise'), t('meilleur_moment'), t('remplissage'), t('integration_conseillee'), ''].map((x) => h('th', { scope: 'col' }, x)))),
+        h('tbody', {}, lignes.map((x, i) => {
+          const f = x.fenetre;
+          const premier = f.intervallesSansLune[0] || f.intervalles[0];
+          const c = x.composantes;
+          return h('tr', {},
+            h('td', {}, String(i + 1)),
+            h('th', { scope: 'row' }, h('a', { href: lienFaisa(x) }, x.cible.nom),
+              x.cible.noms_communs && x.cible.noms_communs.length ? h('div', { class: 'muted' }, x.cible.noms_communs[0]) : null,
+              h('div', { class: 'muted' }, `${t(`cible_type_${x.typeCible}`)}${x.magnitude != null ? ` · mag ${n(x.magnitude, 1)}` : ''}${x.cible.constellation ? ` · ${x.cible.constellation}` : ''}`)),
+            h('td', { title: t('score_detail', { d: n(c.duree, 0), c: n(c.cadrage, 0), a: n(c.acces, 0) }) },
+              h('div', { class: 'score' }, h('span', { style: `width:${x.score}%` })), ` ${x.score}`),
+            h('td', {}, `${n(f.heuresSansLune, 1)} h`, f.heures > f.heuresSansLune + 0.05 ? h('div', { class: 'muted' }, `(${n(f.heures, 1)} h ${t('avec_lune')})`) : null,
+              premier ? h('div', { class: 'muted' }, `${u.h(premier.debut)} → ${u.h(premier.fin)}`) : null),
+            h('td', {}, frise(f)),
+            h('td', {}, f.meilleurInstant ? `${u.h(f.meilleurInstant)} · ${n(f.altMax, 0)}°` : `— (${n(f.altMax, 0)}°)`),
+            h('td', {}, x.remplissage != null ? `${n(x.remplissage * 100, 0)} %` : '—', x.remplissage > 1 ? h('div', { class: 's-limite' }, t('mosaique')) : null),
+            h('td', {}, x.expo && x.expo.heures ? [`${n(x.expo.heures, 1)} h`, h('div', { class: 'muted' }, `${n(x.expo.tConseille, 0)} s/pose${f.heuresSansLune > 0 && x.expo.heures > f.heuresSansLune ? ` · ${Math.ceil(x.expo.heures / f.heuresSansLune)} ${t('nuits')}` : ''}`)] : '—'),
+            h('td', { class: 'actions' },
+              h('a', { class: 'button', href: lienFaisa(x) }, t('verifier')),
+              h('a', { class: 'button', href: `#/cadrage?cible=${encodeURIComponent(x.cible.id)}` }, t('cadrer'))));
+        })))) : h('p', { class: 'panel' }, t('planif_aucune')),
+      total > lignes.length ? h('p', {}, h('button', { type: 'button', onclick: () => { p.limite = (+p.limite || 40) + 40; enregistrer(); calculer(); } }, t('afficher_plus', { n: total - lignes.length }))) : null,
+      panneauMeteo(lieu, nuit),
+    );
+  };
+
+  const majP = (cle, conv = (v) => v) => (ev) => { p[cle] = conv(ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value); p.limite = 40; enregistrer(); calculer(); };
+  const champ = (label, el, attrs = {}) => h('label', { class: 'field', ...attrs }, h('span', {}, label), el);
+  const objs = configObjets();
+  const descConfig = [objs.camera, objs.optique, objs.reducteur, objs.monture, ...objs.filtres].filter(Boolean).map(nomComplet).join(' + ') || t('config_incomplete_court');
+
+  remplir(main,
+    h('h2', {}, t('cesoir_titre')),
+    h('p', { class: 'muted' }, t('cesoir_intro')),
+    h('div', { class: 'layout-2 planif-haut' },
+        h('form', { class: 'panel', onsubmit: (ev) => ev.preventDefault() },
+          h('div', { class: 'row' },
+            champ(t('date_soir'), h('input', { type: 'date', value: p.date, onchange: majP('date') })),
+            h('button', { type: 'button', onclick: () => { p.date = dateLocaleISO(); enregistrer(); vueCeSoir(main); } }, t('ce_soir'))),
+          h('p', {}, h('strong', {}, `${t('configuration')} : `), descConfig, ' — ', h('a', { href: '#/config' }, t('modifier'))),
+          state.configsSauvees.length ? champ(t('configs_sauvees'), h('select', { onchange: (ev) => {
+            const sv = state.configsSauvees[+ev.target.value];
+            if (sv) { state.config = { ...CONFIG_VIDE, ...sv.config }; enregistrer(); vueCeSoir(main); }
+          } }, h('option', { value: '' }, t('config_courante')), state.configsSauvees.map((sv, i) => h('option', { value: i }, sv.nom)))) : null,
+          h('fieldset', { class: 'field' }, h('legend', {}, t('types_cibles')),
+            h('div', { class: 'filtres-list' }, TYPES_PLANIF.map((ty) => h('label', {},
+              h('input', { type: 'checkbox', checked: p.types.includes(ty), onchange: (ev) => {
+                p.types = ev.target.checked ? [...p.types, ty] : p.types.filter((x) => x !== ty);
+                p.limite = 40; enregistrer(); calculer();
+              } }), ` ${t(`cible_type_${ty}`)}`)))),
+          h('div', { class: 'row' },
+            champ(t('heures_min'), h('input', { type: 'number', min: 0, max: 12, step: 0.5, value: p.heuresMin, inputmode: 'decimal', onchange: majP('heuresMin', Number) })),
+            champ(t('trier_par'), h('select', { onchange: majP('tri') }, TRIS.map((x) => h('option', { value: x, selected: (p.tri || 'score') === x }, t(`tri_${x}`))))),
+            champ(t('recherche'), h('input', { type: 'search', value: p.q, placeholder: 'M31, Orion…', oninput: majP('q') }))),
+          h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.champSeul, onchange: majP('champSeul') }), ` ${t('tient_champ')}`)),
+        panneauLieu(() => calculer())),
+    h('section', { 'aria-label': t('cesoir_titre') }, resultat),
+  );
+  calculer();
+}
