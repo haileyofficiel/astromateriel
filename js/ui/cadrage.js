@@ -8,8 +8,12 @@ import * as Astro from '../calc/astro.js';
 import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, toast } from './core.js';
 import { lieuCourant } from './lieu.js';
 import { s } from './faisabilite.js';
+import { RELEVES, urlImageCiel, releveAdapte, coinsPanneaux, lienAladin, ouvrirAladin } from './ciel.js';
 
 const RAD = Math.PI / 180;
+const FOND_DEFAUT = RELEVES[0].id;
+let derniereUrl = null; // dernière image du ciel affichée (évite de recharger pendant une rotation)
+let minuterie = null;
 
 /** Projection gnomonique (degrés) autour de (ra0 h, dec0 °) ; x positif vers l'ouest (est à gauche), y vers le nord. */
 export function projeter(raH, decDeg, ra0H, dec0Deg) {
@@ -57,6 +61,11 @@ export function vueCadrage(main, params = new URLSearchParams()) {
   const cible = state.data.cibles.find((x) => x.id === cd.cibleId) || state.data.cibles.find((x) => x.id === 'm31');
   const dessin = h('div', { class: 'cadrage-svg' });
   const infos = h('div', { 'aria-live': 'polite' });
+  const etatImage = h('p', { class: 'muted credit-ciel', 'aria-live': 'polite' });
+  const zoneAladin = h('div', { class: 'aladin', hidden: true });
+  if (cd.fond === undefined) cd.fond = FOND_DEFAUT;
+  if (cd.objets === undefined) cd.objets = true;
+  let dernierRendu = null;
 
   const rendre = () => {
     const objs = configObjets();
@@ -77,6 +86,24 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t('cadrage_titre'), class: 'cadrage', xmlns: 'http://www.w3.org/2000/svg' });
     svg.append(s('rect', { x: 0, y: 0, width: W, height: H, class: 'ciel' }));
 
+    // Image réelle du ciel (relevé HiPS via hips2fits) : carré de côté W centré, même projection gnomonique
+    const fovImage = W / echelle;
+    const hips = cd.fond ? releveAdapte(cd.fond, fovImage) : null;
+    if (hips) {
+      svg.classList.add('avec-image');
+      const url = urlImageCiel({ raH: pos.ra, decDeg: pos.dec, fovDeg: fovImage, taillePx: 1024, hips });
+      const img = s('image', { x: 0, y: (H - W) / 2, width: W, height: W, preserveAspectRatio: 'none', class: 'fond-ciel' });
+      const nomReleve = (RELEVES.find((r) => r.id === hips) || { nom: hips }).nom;
+      img.addEventListener('load', () => { derniereUrl = url; etatImage.textContent = t('image_credit', { releve: nomReleve }); });
+      img.addEventListener('error', () => { etatImage.textContent = t('image_indisponible'); });
+      const charger = () => { img.setAttribute('href', url); etatImage.textContent = url === derniereUrl ? t('image_credit', { releve: nomReleve }) : `⏳ ${t('image_chargement', { releve: nomReleve })}`; };
+      clearTimeout(minuterie);
+      if (url === derniereUrl) charger(); else minuterie = setTimeout(charger, 350);
+      svg.append(img);
+    } else {
+      etatImage.textContent = '';
+    }
+
     // Objets du catalogue dans le champ dessiné (étoiles et ciel profond)
     const rayon = (etendue / 2) * Math.SQRT2;
     const voisins = [];
@@ -86,7 +113,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
       if (!p || Math.abs(p.x) > rayon || Math.abs(p.y) > rayon) continue;
       voisins.push({ c, p });
     }
-    for (const { c, p } of voisins) {
+    for (const { c, p } of (cd.objets || !hips ? voisins : voisins.filter((v) => v.c.id === cible.id))) {
       if (c.type === 'etoile') {
         const r = Math.max(1.5, 6 - (c.magnitude ?? 5));
         svg.append(s('circle', { cx: X(p.x), cy: Y(p.y), r, class: 'etoile' }));
@@ -133,6 +160,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     svg.append(s('line', { x1: W - 20 - pasEchelle * echelle, x2: W - 20, y1: H - 18, y2: H - 18, class: 'echelle' }));
     svg.append(s('text', { x: W - 20 - pasEchelle * echelle, y: H - 24, class: 'label' }, pasEchelle >= 1 ? `${pasEchelle}°` : `${Math.round(pasEchelle * 60)}′`));
     remplir(dessin, svg);
+    dernierRendu = { pos, fov, cols, rows, ov, rot, fov2, etendue, hips: hips || FOND_DEFAUT };
 
     // Informations
     const remplissage = fov && pos.taille && pos.taille[0] ? Math.max(pos.taille[0] / 60 / mos.l, (pos.taille[1] || pos.taille[0]) / 60 / mos.h) : null;
@@ -178,6 +206,27 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     toast(t('svg_telecharge'));
   };
 
+  const explorer = async (btn) => {
+    if (!dernierRendu) return;
+    const r = dernierRendu;
+    btn.disabled = true;
+    zoneAladin.hidden = false;
+    remplir(zoneAladin, h('p', { class: 'muted' }, `⏳ ${t('aladin_chargement')}`));
+    const div = h('div', { class: 'aladin-vue' });
+    try {
+      const champs = [];
+      if (r.fov) champs.push({ couleur: '#ff6b6b', coins: coinsPanneaux({ fov: r.fov, cols: r.cols, rows: r.rows, recouvrement: r.ov, rotation: r.rot, ra0H: r.pos.ra, dec0Deg: r.pos.dec }) });
+      if (r.fov2) champs.push({ couleur: '#62d2a2', coins: coinsPanneaux({ fov: r.fov2, rotation: r.rot, ra0H: r.pos.ra, dec0Deg: r.pos.dec }) });
+      remplir(zoneAladin, div, h('p', { class: 'muted' }, t('aladin_credit')));
+      await ouvrirAladin(div, { raH: r.pos.ra, decDeg: r.pos.dec, fovDeg: Math.min(180, r.etendue), hips: r.hips, champs });
+      div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) {
+      remplir(zoneAladin, h('p', { class: 's-echec' }, `${t('aladin_erreur')} ${err.message || err}`));
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
   const objs = configObjets();
   remplir(main,
     h('h2', {}, t('cadrage_titre')),
@@ -194,12 +243,19 @@ export function vueCadrage(main, params = new URLSearchParams()) {
         champ(t('zoom'), h('input', { type: 'range', min: 0.6, max: 4, step: 0.05, value: cd.zoom || 1.25, oninput: maj('zoom') })),
         state.configsSauvees.length ? champ(t('comparer_config'), h('select', { onchange: maj('comparerId') }, h('option', { value: '' }, t('aucun')),
           state.configsSauvees.map((sv, i) => h('option', { value: i, selected: String(cd.comparerId) === String(i) }, sv.nom)))) : null,
+        champ(t('fond_ciel_image'), h('select', { onchange: maj('fond') }, h('option', { value: '', selected: !cd.fond }, t('fond_schema')),
+          RELEVES.map((r) => h('option', { value: r.id, selected: cd.fond === r.id }, `${r.nom} — ${r.note}`)))),
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: cd.objets, onchange: maj('objets') }), ` ${t('afficher_objets')}`),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: cd.lune, onchange: maj('lune') }), ` ${t('lune_echelle')}`),
         h('div', { class: 'row' },
           h('button', { type: 'button', onclick: () => { Object.assign(cd, { rotation: 0, cols: 1, rows: 1, zoom: 1.25 }); enregistrer(); vueCadrage(main); } }, t('reinitialiser')),
           h('button', { type: 'button', onclick: telecharger }, t('telecharger_svg')),
           h('a', { class: 'button', href: `#/faisabilite?cible=${encodeURIComponent(cible.id)}` }, t('nav_faisabilite')))),
-      h('section', { class: 'panel' }, dessin, infos)),
+      h('section', { class: 'panel' }, dessin, etatImage,
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, `🔭 ${t('explorer_aladin')}`),
+          h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, `${t('ouvrir_aladin')} ↗`)),
+        zoneAladin, infos)),
   );
   rendre();
 }

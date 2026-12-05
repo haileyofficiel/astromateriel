@@ -8,6 +8,8 @@ import * as Astro from '../calc/astro.js';
 import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat } from './core.js';
 import { panneauLieu, lieuCourant } from './lieu.js';
 import { panneauMeteo } from './meteo.js';
+import { urlImageCiel, RELEVES } from './ciel.js';
+import { champConfig } from './cadrage.js';
 
 /** Date (AAAA-MM-JJ) du soir de la nuit qui contient la date/heure locale donnée : avant midi, c'est la veille. */
 export function dateDuSoir(dateStr, heureStr) {
@@ -183,6 +185,7 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
           meilleur ? stat(t('meilleur_moment'), u.h(meilleur), `${n(fen.altMax, 0)}°`) : null,
           expo && expo.heures ? stat(t('integration_conseillee'), `${n(expo.heures, 1)} h`, `${expo.nbPoses} × ${n(expo.tPose, 0)} s`) : null,
           expo ? stat(t('pose_optimale'), `${n(expo.tConseille, 0)} s`, expo.tPlafond && expo.tPlafond < expo.tOpt ? t('plafonnee_suivi') : null) : null),
+        apercuReel(cible, objs),
         h('div', { class: 'row' },
           meilleur ? h('button', { type: 'button', onclick: () => allerA(meilleur) }, `⏱ ${t('aller_meilleur_moment', { h: u.h(meilleur) })}`) : null,
           expo && Math.abs((+f.poseS || 0) - Math.round(expo.tConseille)) > 1 ? h('button', { type: 'button', onclick: () => { f.poseS = Math.round(expo.tConseille); enregistrer(); vueFaisabilite(main); } },
@@ -278,6 +281,27 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
       h('section', { 'aria-label': t('verifier') }, resultat)),
   );
   calculer();
+}
+
+/** Aperçu photographique de la cible (relevé DSS2), avec le champ du capteur si la configuration est complète. */
+function apercuReel(cible, objs) {
+  if (cible.corps || cible.ascension_droite_h == null) return null;
+  const taille = cible.taille_apparente_arcmin && cible.taille_apparente_arcmin[0] ? cible.taille_apparente_arcmin[0] / 60 : 0;
+  const fovCapteur = champConfig(objs);
+  const fovDeg = Math.min(30, Math.max(taille * 1.8, fovCapteur ? Math.hypot(fovCapteur.l, fovCapteur.h) * 1.15 : 0, 0.25));
+  const releve = state.cadrage.fond || RELEVES[0].id;
+  const img = h('img', { src: urlImageCiel({ raH: cible.ascension_droite_h, decDeg: cible.declinaison_deg, fovDeg, taillePx: 600, hips: releve }),
+    alt: `${t('apercu_reel')} : ${cible.nom}`, loading: 'lazy', width: 360, height: 360, referrerpolicy: 'no-referrer' });
+  const fig = h('figure', { class: 'apercu-reel' });
+  const cadre = h('div', { style: 'position:relative;max-width:360px' }, img);
+  if (fovCapteur) {
+    const pctL = (fovCapteur.l / fovDeg) * 100; const pctH = (fovCapteur.h / fovDeg) * 100;
+    cadre.append(h('span', { class: 'apercu-capteur', style: `width:${pctL}%;height:${pctH}%;left:${50 - pctL / 2}%;top:${50 - pctH / 2}%` }));
+  }
+  img.addEventListener('error', () => fig.remove());
+  remplir(fig, h('a', { href: `#/cadrage?cible=${encodeURIComponent(cible.id)}`, title: t('voir_cadrage') }, cadre),
+    h('figcaption', {}, `${t('apercu_reel')} — ${(RELEVES.find((r) => r.id === releve) || RELEVES[0]).nom} (CDS) · ${n(fovDeg, 2)}°${fovCapteur ? ` · ${t('cadre_rouge')}` : ''}`));
+  return fig;
 }
 
 export function phaseNom(angle) {

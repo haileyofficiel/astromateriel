@@ -326,3 +326,13 @@ td.nuage.n0 { color: var(--ok); } td.nuage.n1 { color: var(--ok); } td.nuage.n2 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .planif-haut { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 900px) { .planif-haut { grid-template-columns: 1fr; } }
+svg.cadrage.avec-image .etoile { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1; }
+svg.cadrage.avec-image .capteur { fill: none; }
+svg.cadrage.avec-image .label { paint-order: stroke; stroke: rgba(0, 0, 0, .75); stroke-width: 3px; }
+.credit-ciel { font-size: .8rem; margin: .4rem 0; }
+.aladin-vue { width: 100%; height: min(70vh, 520px); border-radius: .4rem; overflow: hidden; margin-top: .6rem; }
+.apercu-reel { margin: 0; }
+.apercu-reel img { width: 100%; max-width: 360px; aspect-ratio: 1; display: block; border-radius: .4rem; background: var(--sky); object-fit: cover; }
+.apercu-reel figcaption { font-size: .8rem; color: var(--muted); }
+[data-theme="rouge"] .fond-ciel, [data-theme="rouge"] .apercu-reel img, [data-theme="rouge"] .aladin-vue { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.55); }
+.apercu-capteur { position: absolute; border: 2px solid var(--sensor); pointer-events: none; box-sizing: border-box; }
