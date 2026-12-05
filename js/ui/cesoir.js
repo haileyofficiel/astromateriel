@@ -1,5 +1,6 @@
 // Vue « Ce soir » : classement de toutes les cibles du catalogue pour une nuit, un lieu et une configuration.
 import { t, n } from '../i18n.js';
+import { saisonCible, nomMois } from './saison.js';
 import { normaliser } from '../data.js';
 import { preparerNuit, planifierNuit } from '../calc/planning.js';
 import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat, dateLocaleISO } from './core.js';
@@ -11,7 +12,6 @@ const TYPES_PLANIF = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire', 
 const TRIS = ['score', 'fenetre', 'altitude', 'culmination', 'nom'];
 
 let cache = null;
-
 export function vueCeSoir(main) {
   const p = state.planif;
   if (!p.date) p.date = dateLocaleISO();
@@ -31,7 +31,11 @@ export function vueCeSoir(main) {
     const { nuit, liste } = cache;
     const u = utilsHeure(lieu.fuseau);
     const q = normaliser(p.q || '');
+    const [an, moisStr] = p.date.split('-');
+    const mois = +moisStr - 1;
+    const saison = (x) => saisonCible(x.cible, lieu, +an, mois);
     let lignes = liste.filter((x) => p.types.includes(x.typeCible)
+      && (!p.saison || x.cible.corps || saison(x).resume?.deSaison)
       && x.fenetre.heures >= (+p.heuresMin || 0)
       && (!p.champSeul || x.remplissage === null || x.remplissage <= 1)
       && (!q || [x.cible.nom, ...(x.cible.alias || []), ...(x.cible.noms_communs || [])].some((s) => normaliser(s).includes(q))));
@@ -83,7 +87,8 @@ export function vueCeSoir(main) {
             h('td', {}, String(i + 1)),
             h('th', { scope: 'row' }, h('a', { href: lienFaisa(x) }, x.cible.nom),
               x.cible.noms_communs && x.cible.noms_communs.length ? h('div', { class: 'muted' }, x.cible.noms_communs[0]) : null,
-              h('div', { class: 'muted' }, `${t(`cible_type_${x.typeCible}`)}${x.magnitude != null ? ` · mag ${n(x.magnitude, 1)}` : ''}${x.cible.constellation ? ` · ${x.cible.constellation}` : ''}`)),
+              h('div', { class: 'muted' }, `${t(`cible_type_${x.typeCible}`)}${x.magnitude != null ? ` · mag ${n(x.magnitude, 1)}` : ''}${x.cible.constellation ? ` · ${x.cible.constellation}` : ''}`),
+              (() => { const r = saison(x).resume; return r && r.meilleur != null ? h('div', { class: `muted saison${r.deSaison ? ' de-saison' : ''}` }, t('meilleur_mois', { m: nomMois(r.meilleur) })) : null; })()),
             h('td', { title: t('score_detail', { d: n(c.duree, 0), c: n(c.cadrage, 0), a: n(c.acces, 0) }) },
               h('div', { class: 'score' }, h('span', { style: `width:${x.score}%` })), ` ${x.score}`),
             h('td', {}, `${n(f.heuresSansLune, 1)} h`, f.heures > f.heuresSansLune + 0.05 ? h('div', { class: 'muted' }, `(${n(f.heures, 1)} h ${t('avec_lune')})`) : null,
@@ -129,7 +134,8 @@ export function vueCeSoir(main) {
             champ(t('heures_min'), h('input', { type: 'number', min: 0, max: 12, step: 0.5, value: p.heuresMin, inputmode: 'decimal', onchange: majP('heuresMin', Number) })),
             champ(t('trier_par'), h('select', { onchange: majP('tri') }, TRIS.map((x) => h('option', { value: x, selected: (p.tri || 'score') === x }, t(`tri_${x}`))))),
             champ(t('recherche'), h('input', { type: 'search', value: p.q, placeholder: 'M31, Orion…', oninput: majP('q') }))),
-          h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.champSeul, onchange: majP('champSeul') }), ` ${t('tient_champ')}`)),
+          h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.champSeul, onchange: majP('champSeul') }), ` ${t('tient_champ')}`),
+          h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: Boolean(p.saison), onchange: majP('saison') }), ` ${t('de_saison_seul')}`)),
         panneauLieu(() => calculer())),
     h('section', { 'aria-label': t('cesoir_titre') }, resultat),
   );

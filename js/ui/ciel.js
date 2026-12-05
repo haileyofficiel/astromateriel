@@ -70,6 +70,24 @@ export function coinsPanneaux({ fov, cols = 1, rows = 1, recouvrement = 0, rotat
   return out;
 }
 
+/**
+ * Centres des panneaux (même géométrie que coinsPanneaux), numérotés ligne par ligne depuis le haut à gauche
+ * comme sur le dessin : [{ ra (h), dec (°), num, ligne, colonne }].
+ */
+export function centresPanneaux({ fov, cols = 1, rows = 1, recouvrement = 0, rotation = 0, ra0H, dec0Deg }) {
+  const r = rotation * RAD;
+  const pasX = fov.l * (1 - recouvrement); const pasY = fov.h * (1 - recouvrement);
+  const out = [];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const u = (i - (cols - 1) / 2) * pasX; const v = -(j - (rows - 1) / 2) * pasY;
+      const p = deprojeter(u * Math.cos(r) - v * Math.sin(r), u * Math.sin(r) + v * Math.cos(r), ra0H, dec0Deg);
+      out.push({ ...p, num: j * cols + i + 1, ligne: j + 1, colonne: i + 1 });
+    }
+  }
+  return out;
+}
+
 /** Lien vers Aladin Lite (site du CDS) centré sur la cible. */
 export function lienAladin({ raH, decDeg, fovDeg, hips = RELEVES[0].id }) {
   const p = new URLSearchParams({ target: `${(raH * 15).toFixed(5)} ${decDeg >= 0 ? '+' : ''}${decDeg.toFixed(5)}`, fov: fovDeg.toFixed(3), survey: hips.replace(/^CDS\//, '') });

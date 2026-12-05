@@ -8,9 +8,10 @@ import * as Astro from '../calc/astro.js';
 import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, toast, icone } from './core.js';
 import { lieuCourant } from './lieu.js';
 import { s } from './faisabilite.js';
-import { RELEVES, urlImageCiel, releveAdapte, coinsPanneaux, lienAladin, ouvrirAladin } from './ciel.js';
+import { RELEVES, urlImageCiel, releveAdapte, coinsPanneaux, centresPanneaux, lienAladin, ouvrirAladin } from './ciel.js';
+import { csvMosaique, scriptStellarium, texteCoordonnees } from '../calc/export.js';
 import { parametresCadrage, panneauSimulation } from './simulation.js';
-import { geometrie } from '../calc/simulation.js';
+import { geometrie, ouvertureAnneaux } from '../calc/simulation.js';
 
 const RAD = Math.PI / 180;
 const FOND_DEFAUT = RELEVES[0].id;
@@ -48,7 +49,7 @@ function positionCible(c) {
   const d = new Date();
   const p = Astro.positionApparente(c, d, lieu);
   const pr = Astro.proprietesCorps(c, d, lieu);
-  return { ra: p.ra, dec: p.dec, taille: pr.taille_apparente_arcmin, pa: null, mag: pr.magnitude };
+  return { ra: p.ra, dec: p.dec, taille: pr.taille_apparente_arcmin, pa: null, mag: pr.magnitude, fraction: pr.fraction ?? 1 };
 }
 
 export function vueCadrage(main, params = new URLSearchParams()) {
@@ -71,7 +72,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
 
   let simulation = null;
   const rendre = () => {
-    const parametres = parametresCadrage();
+    const parametres = parametresCadrage(cible);
     const g = geometrie(parametres.p);
     const fov = { l: g.l, h: g.h, focale: g.focale, ech: g.ech };
     const pos = positionCible(cible);
@@ -213,6 +214,34 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     toast(t('svg_telecharge'));
   };
 
+  const fichier = (contenu, nom, type) => {
+    const a = h('a', { href: URL.createObjectURL(new Blob([contenu], { type })), download: nom });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  const donneesExport = () => {
+    const r = dernierRendu;
+    if (!r || !r.fov) return null;
+    const panneaux = centresPanneaux({ fov: r.fov, cols: r.cols, rows: r.rows, recouvrement: r.ov, rotation: r.rot, ra0H: r.pos.ra, dec0Deg: r.pos.dec });
+    return { nom: cible.nom, ra: r.pos.ra, dec: r.pos.dec, rotation: r.rot, fov: r.fov, recouvrement: r.ov, panneaux, fovDeg: Math.max(r.fov.l, r.fov.h) * Math.max(r.cols, r.rows) };
+  };
+  const exporterCsv = () => {
+    const d = donneesExport(); if (!d) return;
+    fichier(csvMosaique(d), `mosaique-${normaliser(cible.nom)}.csv`, 'text/csv'); toast(t('export_fait'));
+  };
+  const exporterStellarium = () => {
+    const d = donneesExport(); if (!d) return;
+    const lieu = lieuCourant();
+    let dateUtc = null;
+    try { dateUtc = Astro.heureLocaleVersUtc(state.faisa.date, state.faisa.heure, lieu.fuseau); } catch { /* date invalide */ }
+    fichier(scriptStellarium({ ...d, lieu, dateUtc: dateUtc && !Number.isNaN(dateUtc.getTime()) ? dateUtc : null }), `cadrage-${normaliser(cible.nom)}.ssc`, 'text/plain');
+    toast(t('export_fait'));
+  };
+  const copierCoordonnees = async () => {
+    const d = donneesExport(); if (!d) return;
+    try { await navigator.clipboard.writeText(texteCoordonnees(d)); toast(t('coord_copiees')); } catch { fichier(texteCoordonnees(d), `coordonnees-${normaliser(cible.nom)}.txt`, 'text/plain'); }
+  };
+
   const explorer = async (btn) => {
     if (!dernierRendu) return;
     const r = dernierRendu;
@@ -242,7 +271,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     objets: () => {
       const pos = positionCible(cible);
       const liste = state.data.cibles.filter((c) => !c.corps).map((c) => ({ ra: c.ascension_droite_h, dec: c.declinaison_deg, mag: c.magnitude, type: c.type, taille: c.taille_apparente_arcmin, pa: c.angle_position_deg }));
-      if (cible.corps) liste.push({ ra: pos.ra, dec: pos.dec, mag: pos.mag, type: cible.type, taille: pos.taille, pa: 0 });
+      if (cible.corps) liste.push({ ra: pos.ra, dec: pos.dec, mag: pos.mag, type: cible.type, taille: pos.taille, pa: 0, corps: cible.corps, fraction: pos.fraction, anneauxDeg: ouvertureAnneaux() });
       return liste;
     },
     onChange: () => rendre(),
@@ -275,6 +304,12 @@ export function vueCadrage(main, params = new URLSearchParams()) {
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, icone('telescope'), t('explorer_aladin')),
           h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, t('ouvrir_aladin'), icone('externe'))),
+        h('div', { class: 'export-cadrage' },
+          h('span', { class: 'muted' }, t('exporter')),
+          h('button', { type: 'button', onclick: exporterCsv, title: t('export_csv_aide') }, icone('telecharger'), t('export_csv')),
+          h('button', { type: 'button', onclick: exporterStellarium, title: t('export_ssc_aide') }, icone('telecharger'), t('export_ssc')),
+          h('button', { type: 'button', onclick: copierCoordonnees }, t('copier_coord')),
+          h('a', { class: 'button', href: '#/session' }, icone('partage'), t('partager_session'))),
         zoneAladin, infos)),
     simulation.element,
   );

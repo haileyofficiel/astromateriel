@@ -12,12 +12,15 @@ let jeton = 0;
 let minuterieSim = null;
 
 /** Paramètres de base (configuration + lieu + préférences de faisabilité) et paramètres effectifs. */
-export function parametresCadrage() {
+export function parametresCadrage(cible = null) {
   const objs = configObjets();
   const lieu = lieuCourant();
+  const brillant = cible && cible.corps && cible.corps !== 'soleil';
   const { params, supposes } = Sim.parametresDepuisConfig(objs, {
     sqm: BORTLE_SQM[lieu.bortle] ?? 20.1, seeing: +state.faisa.seeing || 3, poseS: +state.faisa.poseS || 120,
   });
+  // Planètes et Lune : vidéo de poses très courtes (imagerie chanceuse) plutôt que des poses longues
+  if (brillant) Object.assign(params, cible.corps === 'lune' ? { poseS: 0.002, nbPoses: 500, garde: 20 } : { poseS: 0.01, nbPoses: 3000, garde: 10 });
   const modifs = state.cadrage.sim || {};
   return { base: params, supposes, p: Sim.fusionnerParametres(params, modifs), modifs, objs, sansConfig: !objs.camera || !objs.optique };
 }
@@ -39,13 +42,13 @@ async function source({ pos, plan, fond, cible, objets }) {
   const fovDeg = plan.fovSource;
   const hips = fond ? releveAdapte(fond, fovDeg) : null;
   const cle = `${hips}|${pos.ra.toFixed(5)}|${pos.dec.toFixed(4)}|${plan.cote}|${plan.P.toFixed(5)}`;
-  if (cacheSources.has(cle)) return cacheSources.get(cle);
+  if (cacheSources.has(cle) && !cible.corps) return cacheSources.get(cle);
   const synth = () => ({
     ...Sim.cielSynthetique({ cote: plan.cote, P: plan.P, ra0: pos.ra, dec0: pos.dec, objets, graine: Math.round(pos.ra * 1000 + pos.dec * 10) }),
     origine: 'synthetique',
   });
   let src;
-  if (hips && plan.cote <= 2400) {
+  if (hips && plan.cote <= 2400 && !cible.corps) {
     try {
       const img = await chargerImage(urlImageCiel({ raH: pos.ra, decDeg: pos.dec, fovDeg, taillePx: plan.cote, hips }));
       const cv = document.createElement('canvas');
@@ -63,9 +66,14 @@ async function source({ pos, plan, fond, cible, objets }) {
   return src;
 }
 
+/** Durée de pose lisible : millisecondes sous la seconde. */
+function duree(s) {
+  return s < 1 ? `${n(s * 1000, s < 0.01 ? 1 : 0)} ms` : `${n(s, s < 10 ? 1 : 0)} s`;
+}
+
 const UNITES = { focale: 'mm', ouverture: 'mm', obstruction: '%', largeur: 'mm', hauteur: 'mm', pixel: 'µm', rn: 'e⁻', puits: 'e⁻', qe: '%', dark: 'e⁻/s',
-  binning: '×', poseS: 's', nbPoses: '', rms: '″', ep: '±″', periode: 's', seeing: '″', sqm: 'mag/″²' };
-const PAS = { focale: 1, ouverture: 1, obstruction: 1, largeur: 0.1, hauteur: 0.1, pixel: 0.01, rn: 0.1, puits: 1000, qe: 1, dark: 0.001, binning: 1, poseS: 1, nbPoses: 1, rms: 0.1, ep: 1, periode: 10, seeing: 0.1, sqm: 0.1 };
+  binning: '×', poseS: 's', nbPoses: '', garde: '%', rms: '″', ep: '±″', periode: 's', seeing: '″', sqm: 'mag/″²' };
+const PAS = { garde: 1, focale: 1, ouverture: 1, obstruction: 1, largeur: 0.1, hauteur: 0.1, pixel: 0.01, rn: 0.1, puits: 1000, qe: 1, dark: 0.001, binning: 1, poseS: 'any', nbPoses: 1, rms: 0.1, ep: 1, periode: 10, seeing: 0.1, sqm: 0.1 };
 
 /**
  * Panneau complet : formulaire des paramètres + rendu simulé.
@@ -81,7 +89,7 @@ export function panneauSimulation(ctx) {
   const formEl = h('form', { class: 'panel sim-params', id: 'sim-parametres', onsubmit: (ev) => ev.preventDefault() });
 
   const majParam = (cle, valeur, complet = false) => {
-    const { base } = parametresCadrage();
+    const { base } = parametresCadrage(ctx.cible);
     if (valeur === '' || valeur == null || String(valeur) === String(base[cle])) delete cd.sim[cle];
     else cd.sim[cle] = valeur;
     enregistrer();
@@ -119,7 +127,7 @@ export function panneauSimulation(ctx) {
   };
 
   function construireFormulaire(complet = true) {
-    const { base, p, objs, supposes, sansConfig } = parametresCadrage();
+    const { base, p, objs, supposes, sansConfig } = parametresCadrage(ctx.cible);
     const g = Sim.geometrie(p);
     const actif = document.activeElement && formEl.contains(document.activeElement) ? document.activeElement.id : null;
     if (!complet && actif) {
@@ -153,6 +161,7 @@ export function panneauSimulation(ctx) {
       h('fieldset', {}, h('legend', {}, t('sim_g_acquisition')),
         h('div', { class: 'grid-form' },
           champNum('poseS', base, p), champNum('nbPoses', base, p),
+          Sim.estPlanetaire(p) ? champNum('garde', base, p) : null,
           champSelect('filtre', Object.keys(Sim.FILTRES_SIM).map((k) => [k, t(`sim_filtre_${k}`)]), p),
           champSelect('suivi', [['fixe', t('sim_suivi_fixe')], ['suivi', t('sim_suivi_suivi')], ['guide', t('sim_suivi_guide')]], p),
           p.suivi === 'guide' ? champNum('rms', base, p) : null,
@@ -175,26 +184,32 @@ export function panneauSimulation(ctx) {
 
   async function rendreSimulation() {
     const mon = ++jeton;
-    const { p } = parametresCadrage();
+    const { p } = parametresCadrage(ctx.cible);
     const pos = ctx.pos();
     const cible = ctx.cible;
-    const plan = Sim.planRendu(p, { loupe: Boolean(cd.loupe) });
+    if (cible.corps === 'soleil') { remplir(bilanEl); etat.textContent = t('sim_soleil'); canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); return; }
+    const planete = cible.corps && cible.corps !== 'lune' && cible.corps !== 'soleil';
+    const brillant = Boolean(cible.corps);
+    const diam = pos.taille && pos.taille[0] ? pos.taille[0] * 60 : 0;
+    const plan = Sim.planRendu(p, { loupe: Boolean(cd.loupe), recadrageArcsec: planete && diam ? diam * (cible.corps === 'saturne' ? 2.8 : 1.9) : null });
     const bilan = Sim.bilanSimulation(p, { ...cible, taille_apparente_arcmin: pos.taille || cible.taille_apparente_arcmin }, pos.dec);
     afficherBilan(bilan, p);
     canvas.classList.add('calcul');
     etat.textContent = t('sim_calcul');
     try {
-      const src = await source({ pos, plan, fond: cd.fond, cible: { magnitude: cible.magnitude ?? pos.mag, taille: pos.taille, pa: pos.pa, type: cible.type }, objets: ctx.objets() });
+      const src = await source({ pos, plan, fond: cd.fond, cible: { magnitude: cible.magnitude ?? pos.mag, taille: pos.taille, pa: pos.pa, type: cible.type, corps: cible.corps }, objets: ctx.objets() });
       if (mon !== jeton) return;
       await new Promise((r) => requestAnimationFrame(r));
-      const res = Sim.simulerImage({ source: src, plan, p, decDeg: pos.dec, rotationDeg: +cd.rotation || 0, mode: cd.simMode, typeCible: cible.type });
+      const res = Sim.simulerImage({ source: src, plan, p, decDeg: pos.dec, rotationDeg: +cd.rotation || 0, mode: cd.simMode, typeCible: cible.type, brillant });
       if (mon !== jeton) return;
       canvas.width = res.w; canvas.height = res.h;
       canvas.getContext('2d').putImageData(new ImageData(res.rgba, res.w, res.h), 0, 0);
       canvas.classList.toggle('pixelise', Boolean(cd.loupe) || plan.k <= 1.01);
-      const quoi = cd.simMode === 'brut' ? t('sim_legende_brut', { t: n(p.poseS, 0) }) : t('sim_legende_traite', { n: p.nbPoses, t: n(p.poseS, 0), T: n((p.nbPoses * p.poseS) / 3600, 1) });
-      const echelle = cd.loupe ? t('sim_echelle_loupe') : t('sim_echelle', { k: n(plan.k, 1) });
-      const origine = src.origine === 'releve' ? t('sim_source_releve', { releve: src.releve }) : src.echecReleve ? t('sim_source_echec') : t('sim_source_synth');
+      const quoi = cd.simMode === 'brut' ? t('sim_legende_brut', { t: duree(p.poseS) })
+        : Sim.estPlanetaire(p) ? t('sim_legende_planetaire', { n: p.nbPoses, t: duree(p.poseS), g: p.garde, k: Sim.posesEmpilees(p) })
+          : t('sim_legende_traite', { n: p.nbPoses, t: duree(p.poseS), T: n((p.nbPoses * p.poseS) / 3600, 1) });
+      const echelle = cd.loupe ? t('sim_echelle_loupe') : plan.recadre ? t('sim_echelle_recadre', { k: n(plan.k, 1) }) : t('sim_echelle', { k: n(plan.k, 1) });
+      const origine = cible.corps ? t('sim_source_planete') : src.origine === 'releve' ? t('sim_source_releve', { releve: src.releve }) : src.echecReleve ? t('sim_source_echec') : t('sim_source_synth');
       etat.textContent = `${quoi} · ${echelle}. ${origine}`;
     } catch (err) {
       if (mon === jeton) etat.textContent = `${t('sim_erreur')} ${err.message || err}`;

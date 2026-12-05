@@ -2,6 +2,7 @@
 // saisie libre de coordonnées (décimales, DMS, liens de cartes), fuseau horaire, Bortle, horizon local.
 import { t, n } from '../i18n.js';
 import { h, remplir, toast, state, enregistrer, icone } from './core.js';
+import { composantCarte } from './carte.js';
 import { parseCoordonnees, formatDMS, listeFuseaux, fuseauValide, fuseauApproximatif, DIRECTIONS_HORIZON, distanceKm } from '../calc/geo.js';
 import { BORTLE_SQM } from '../calc/optics.js';
 
@@ -43,6 +44,11 @@ function decalageHeures(tz) {
 /** Construit le panneau ; `onChange` est appelé après toute modification du lieu. */
 export function panneauLieu(onChange) {
   const racine = h('section', { class: 'panel lieu', 'aria-labelledby': 'lieu-titre' });
+  const carte = composantCarte(({ lat, lon }) => {
+    const L = lieuCourant();
+    changer({ mode: 'gps', nom: t('point_carte'), lat, lon, precision_m: null, fuseau: L.fuseau, altitude_m: L.altitude_m, bortle: null });
+    toast(t('carte_lieu_choisi'));
+  });
   const changer = (maj, rerender = true) => {
     Object.assign(state.lieu, maj);
     enregistrer();
@@ -167,6 +173,10 @@ export function panneauLieu(onChange) {
         ' · ',
         h('a', { href: `https://www.lightpollutionmap.info/#zoom=10&lat=${L.lat}&lon=${L.lon}`, target: '_blank', rel: 'noopener noreferrer' }, `${t('carte_pollution')} ↗`),
         proche && proche.d < 60 ? ` · ${t('proche_de', { nom: proche.p.nom, km: n(proche.d, 0) })}` : ''),
+      h('button', { type: 'button', class: 'bouton-carte', 'aria-expanded': String(carte.estOuverte()), onclick: (ev) => {
+        if (carte.estOuverte()) { carte.fermer(); ev.currentTarget.setAttribute('aria-expanded', 'false'); } else { carte.ouvrir(lieuCourant()); ev.currentTarget.setAttribute('aria-expanded', 'true'); }
+      } }, icone('carte'), t('carte_bouton')),
+      carte.element,
       perso ? h('div', { class: 'row' },
         num('lat', t('latitude'), { min: -90, max: 90 }),
         num('lon', t('longitude'), { min: -180, max: 180 }),
@@ -179,6 +189,7 @@ export function panneauLieu(onChange) {
       horizon,
       sites,
     );
+    if (carte.estOuverte()) carte.centrer(L);
   };
 
   const localiser = (btn) => {

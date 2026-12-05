@@ -545,3 +545,45 @@ td .row label.row { font-size: .85rem; color: var(--text-2); min-height: 2rem; }
 .sim-rendu figcaption { margin-top: .6rem; }
 [data-theme="rouge"] .sim-canvas { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.6); }
 @media (max-width: 1100px) { .sim-layout { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ Saison */
+.saison-chart .barre { fill: var(--surface-3); }
+.saison-chart .barre.favorable { fill: color-mix(in srgb, var(--accent) 45%, var(--surface-3)); }
+.saison-chart .barre.courant { fill: var(--accent); }
+.saison-chart text.mois-courant { fill: var(--accent); font-weight: 600; }
+.saison-chart figcaption p { margin: .3rem 0 0; }
+table.planif .saison.de-saison { color: var(--accent); }
+.export-cadrage { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: .75rem; }
+.export-cadrage button { min-height: 2.1rem; padding: .35rem .75rem; font-size: .84rem; }
+
+/* ------------------------------------------------------------------ Fiche de session */
+.fiche-session > * + * { margin-top: 1rem; }
+.fiche-sur { margin: 0; font-size: .7rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.fiche-entete h3 { margin: .2rem 0 .1rem; font-size: 1.45rem; font-weight: 650; letter-spacing: -.02em; text-transform: none; color: var(--text); }
+.fiche-note { white-space: pre-wrap; background: var(--surface-2); border-radius: 10px; padding: .7rem .9rem; color: var(--text); }
+.fiche-session h4 { font-size: .74rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--text-3); margin-bottom: .2rem; }
+.fiche-session .checks li { grid-template-columns: 7rem 1fr; }
+input.lien-session { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; }
+textarea { width: 100%; resize: vertical; }
+.actions-session { margin-top: 1.25rem; }
+@media print { .actions-session, .sim-params { display: none !important; } }
+
+/* ------------------------------------------------------------------ Carte du lieu */
+.bouton-carte[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.carte-lieu { height: 340px; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.carte-zone > p { margin: .5rem 0 0; }
+.legende-bortle { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; font-size: .78rem; }
+.puce-bortle { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 4px; font-size: .66rem; font-weight: 600; color: #fff; text-shadow: 0 0 2px #000; }
+.carte-popup { font: .85rem/1.45 "Inter", system-ui, sans-serif; min-width: 14rem; }
+.carte-popup p { margin: .35rem 0; }
+.carte-popup button { margin-top: .25rem; }
+.leaflet-container { font-family: "Inter", system-ui, sans-serif; }
+[data-theme="rouge"] .carte-lieu { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.6); }
+
+/* ------------------------------------------------------------------ Calibration */
+.depot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; text-align: center; padding: 2rem 1rem;
+  border: 1.5px dashed var(--line-2); border-radius: 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+.depot .ico { width: 1.6rem; height: 1.6rem; color: var(--accent); }
+.depot:hover, .depot.survol { border-color: var(--accent); background: var(--accent-soft); }
+.calib-apercu { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--sky); }
+[data-theme="rouge"] .calib-apercu { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.6); }

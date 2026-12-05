@@ -10,6 +10,7 @@ import { panneauLieu, lieuCourant } from './lieu.js';
 import { panneauMeteo } from './meteo.js';
 import { urlImageCiel, RELEVES } from './ciel.js';
 import { champConfig } from './cadrage.js';
+import { graphiqueSaison } from './saison.js';
 
 /** Date (AAAA-MM-JJ) du soir de la nuit qui contient la date/heure locale donnée : avant midi, c'est la veille. */
 export function dateDuSoir(dateStr, heureStr) {
@@ -194,6 +195,7 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
           f.mode !== 'coord' ? h('a', { class: 'button', href: `#/cadrage?cible=${encodeURIComponent(cible.id)}` }, icone('cadre'), t('voir_cadrage')) : null)),
       r.criteres.map((c) => rendreCritere(c, u)),
       fen ? graphiqueAltitude({ cible, lieu, nuit, fenetre: fen, dateSession: date }) : null,
+      graphiqueSaison(cible, lieu, +soir.slice(0, 4), +soir.slice(5, 7) - 1),
       panneauMeteo(lieu, nuit),
     );
   };

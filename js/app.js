@@ -9,13 +9,17 @@ import { vueFaisabilite } from './ui/faisabilite.js';
 import { vueCeSoir } from './ui/cesoir.js';
 import { vueCadrage } from './ui/cadrage.js';
 import { vueMateriel } from './ui/materiel.js';
+import { vueSession } from './ui/session.js';
+import { vueCalibration } from './ui/calibration.js';
 
 const VUES = {
   cesoir: vueCeSoir,
   faisabilite: vueFaisabilite,
   cadrage: vueCadrage,
   config: vueConfig,
+  session: vueSession,
   materiel: vueMateriel,
+  calibration: vueCalibration,
   catalogue: vueCatalogue,
   comparer: vueComparer,
   apropos: (m) => renderApropos(m, { h, t, getLangue, data: state.data, FORMULES, CALIBRATION_MAG, PHOTOMETRIE }),

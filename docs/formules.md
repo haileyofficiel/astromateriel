@@ -68,6 +68,26 @@ Source : image du relevé choisi (hips2fits, CDS) à l'échelle d'affichage *P* 
 - Pose brute : fond conservé (teinte orangée sous un ciel pollué). Empilement : fond et obscurité soustraits.
 - Étirement automatique (lié entre canaux) : point noir = médiane − 2,8 σ_MAD, blanc = saturation, tons moyens réglés pour placer le fond à 0,25 (fonction MTF).
 
+### Planètes et Lune (imagerie chanceuse)
+
+Mode actif dès que la pose unitaire est ≤ 0,1 s. Turbulence effective après sélection : seeing × (0,35 + 0,65 √(gardé/100)) ; poses empilées = nombre × gardé %. Rendu recadré sur le disque, accentuation par masque flou, étirement linéaire. Disque synthétique : bandes et taches schématiques (bruit fractal), terminateur pour la fraction éclairée *f* (x < (1 − 2f) √(1 − y²)), anneaux de Saturne à l'ouverture calculée pour la date. Orientation du pôle ignorée.
+
+## Saison
+
+Soleil échantillonné toutes les 15 min la nuit du 15 de chaque mois (astronomy-engine) ; nuit noire = Soleil sous −18°. Pour chaque mois, heures où la cible est au-dessus de max(30°, horizon local). Mois favorables : heures ≥ max(1 h, 0,6 × maximum) ; « de saison » si le mois courant est favorable.
+
+## Export du cadrage
+
+Centres des panneaux de la mosaïque par projection gnomonique inverse (numérotés de gauche à droite et de haut en bas, nord en haut). Angle de position (est du nord) = rotation ramenée à [0, 360[. CSV au format Telescopius (Pane, RA, DEC, Position Angle (East), Pane width/height (arcmins), Overlap) ; script Stellarium : `core.moveToRaDecJ2000`, `StelMovementMgr.zoomTo`, `MarkerMgr.markerEquatorial`.
+
+## Calibration sur vos photos
+
+- Fond : médiane de la zone centrale (80 %), bruit σ = 1,4826 × MAD. Données 12/14 bits enregistrées sur 16 bits détectées (valeurs multiples de 16 ou 4) et gain ramené à l'échelle du fichier.
+- Étoiles : maxima locaux > fond + 12 σ, isolés (14 px), non saturés ; FWHM = 2 √(A/π), A = aire au-dessus de la mi-hauteur ; élongation = √(λ₁/λ₂) des moments d'ordre 2 pondérés (pixels ≥ max(15 % du pic, 3 σ)). Capteur couleur : super-pixels 2 × 2. Médiane sur les étoiles.
+- Fond en e⁻/s/px : F = (médiane − biais) × gain / t ; SQM = −2,5 log₁₀(F / Φ₀), Φ₀ étant le flux surfacique d'un ciel de magnitude 0 (section Exposition : rendement quantique 60 %, bande 300 nm, transmission 85 % si non renseignés).
+- Turbulence = √(FWHM″² − (116,9/D)²) (inclut mise au point et suivi). Bruit de lecture apparent = √(σₑ² − F t − D t).
+- Vérification sur image simulée : FWHM 3,57 px mesurée pour 3,50 ; élongation 1,04 / 1,19 / 1,50 pour 1,0 / 1,2 / 1,5.
+
 ## Verdict
 
 « Non recommandé » si un critère est bloquant ou si au moins deux échouent ; « Faisable avec précautions » si un échoue ou est limite ; sinon « Faisable ». Pose maximale et trainée forment un seul groupe (même cause).

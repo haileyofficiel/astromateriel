@@ -24,7 +24,7 @@ export const FILTRES_SIM = {
 export const SIM_DEFAUTS = {
   focale: 480, ouverture: 80, obstruction: 0,
   largeur: 23.5, hauteur: 15.7, pixel: 3.76, couleur: true, rn: 1.5, puits: 50000, qe: 60, dark: 0.002, binning: 1,
-  poseS: 120, nbPoses: 30, filtre: 'aucun', suivi: 'guide', rms: 1, ep: 25, periode: 600,
+  poseS: 120, nbPoses: 30, garde: 10, filtre: 'aucun', suivi: 'guide', rms: 1, ep: 25, periode: 600,
   seeing: 3, sqm: 20.1,
 };
 
@@ -32,7 +32,7 @@ export const SIM_DEFAUTS = {
 export const CHAMPS_SIM = {
   optique: [['focale', 1, 20000], ['ouverture', 5, 2000], ['obstruction', 0, 60]],
   capteur: [['largeur', 1, 100], ['hauteur', 1, 100], ['pixel', 0.8, 30], ['rn', 0, 50], ['puits', 1000, 500000], ['qe', 5, 100], ['dark', 0, 5], ['binning', 1, 4]],
-  acquisition: [['poseS', 0.001, 3600], ['nbPoses', 1, 2000], ['rms', 0.1, 10], ['ep', 0, 100], ['periode', 30, 2000]],
+  acquisition: [['poseS', 0.0001, 3600], ['nbPoses', 1, 100000], ['garde', 1, 100], ['rms', 0.1, 10], ['ep', 0, 100], ['periode', 30, 2000]],
   ciel: [['seeing', 0.5, 10], ['sqm', 16, 22.5]],
 };
 
@@ -112,11 +112,29 @@ export function geometrie(p) {
   };
 }
 
+/** Poses courtes (≤ 0,1 s) : imagerie planétaire « chanceuse » (vidéo, sélection des meilleures images). */
+export function estPlanetaire(p) {
+  return p.poseS <= 0.1;
+}
+
+/**
+ * Turbulence effective (″). En imagerie chanceuse, ne garder qu'une fraction des images réduit le flou :
+ * modèle empirique seeing × (0,35 + 0,65 √(fraction gardée)), soit ≈ 0,56 × seeing en gardant 10 %.
+ */
+export function seeingEffectif(p) {
+  return estPlanetaire(p) ? p.seeing * (0.35 + 0.65 * Math.sqrt(p.garde / 100)) : p.seeing;
+}
+
 /** FWHM (″) des étoiles : turbulence, diffraction (1,03 λ/D à 550 nm) et erreur de guidage, en quadrature. */
 export function fwhmArcsec(p) {
   const diffraction = 116.9 / p.ouverture;
-  const guidage = p.suivi === 'guide' ? 2.355 * p.rms : 0;
-  return Math.sqrt(p.seeing ** 2 + diffraction ** 2 + guidage ** 2);
+  const guidage = p.suivi === 'guide' && !estPlanetaire(p) ? 2.355 * p.rms : 0;
+  return Math.sqrt(seeingEffectif(p) ** 2 + diffraction ** 2 + guidage ** 2);
+}
+
+/** Nombre d'images réellement empilées (en planétaire, seule la fraction gardée). */
+export function posesEmpilees(p) {
+  return estPlanetaire(p) ? Math.max(1, Math.round((p.nbPoses * p.garde) / 100)) : p.nbPoses;
 }
 
 /** Traînée (″) pendant une pose : rotation de la Terre sur trépied fixe, erreur périodique sans guidage. */
@@ -153,7 +171,7 @@ export function bilanSimulation(p, cible = {}, decDeg = 0) {
   const taille = cible.taille_apparente_arcmin;
   if (bs == null && cible.magnitude != null && taille && taille[0]) bs = O.brillanceSurface(cible.magnitude, taille[0], taille[1] || taille[0]);
   const S = bs != null ? fluxSurface(p, bs, g.ech) * gainEmission(p, cible.type) : null;
-  const T = p.poseS * p.nbPoses;
+  const T = p.poseS * posesEmpilees(p);
   const fwhm = fwhmArcsec(p);
   const fPx = fwhm / g.ech;
   const magSat = f.bande === 'large'
@@ -170,8 +188,16 @@ export function bilanSimulation(p, cible = {}, decDeg = 0) {
 }
 
 /** Plan de rendu : facteur d'affichage k (pixels capteur par pixel affiché), taille de sortie et de la source carrée. */
-export function planRendu(p, { maxPx = 900, loupe = false, loupeL = 640, loupeH = 420 } = {}) {
+export function planRendu(p, { maxPx = 900, loupe = false, loupeL = 640, loupeH = 420, recadrageArcsec = null } = {}) {
   const g = geometrie(p);
+  if (recadrageArcsec && !loupe) {
+    // Recadrage sur un petit objet (planète) : pixels du capteur, agrandis à l'affichage
+    const wpx = Math.min(g.pxL, Math.ceil(recadrageArcsec / g.ech)); const hpx = Math.min(g.pxH, Math.ceil(recadrageArcsec / g.ech));
+    const k = Math.max(1, Math.max(wpx, hpx) / maxPx);
+    const w = Math.max(8, Math.round(wpx / k)); const hh = Math.max(8, Math.round(hpx / k));
+    const cote = Math.ceil(Math.hypot(w, hh)) + 4;
+    return { k, P: g.ech * k, w, h: hh, cote, fovSource: (cote * g.ech * k) / 3600, ech: g.ech, recadre: true };
+  }
   if (loupe) {
     const w = Math.min(g.pxL, loupeL); const hh = Math.min(g.pxH, loupeH);
     const cote = Math.ceil(Math.hypot(w, hh)) + 4;
@@ -300,6 +326,26 @@ export function statistiques(valeurs) {
   return { med, mad: 1.4826 * dev[Math.floor(dev.length / 2)] };
 }
 
+/** Accentuation (masque flou) : v + a × (v − flou(v)), comme les ondelettes du traitement planétaire. */
+export function accentuer(plan, w, h, sigma, a) {
+  if (!(sigma > 0.3) || !(a > 0)) return plan;
+  const f = flouGaussien(plan, w, h, sigma);
+  const out = new Float32Array(plan.length);
+  for (let i = 0; i < plan.length; i++) out[i] = plan[i] + a * (plan[i] - f[i]);
+  return out;
+}
+
+/** Étirement linéaire pour les objets brillants (planètes) : noir au fond, blanc au 99,95e centile, gamma doux. */
+export function etirementLineaire(lum) {
+  const ech = [];
+  const pas = Math.max(1, Math.floor(lum.length / 60000));
+  for (let i = 0; i < lum.length; i += pas) ech.push(lum[i]);
+  ech.sort((a, b) => a - b);
+  const noir = ech[Math.floor(ech.length * 0.5)];
+  const blanc = Math.max(noir + 1e-6, ech[Math.min(ech.length - 1, Math.floor(ech.length * 0.9995))] * 1.03);
+  return (v) => Math.min(1, Math.max(0, (v - noir) / (blanc - noir))) ** (1 / 1.5);
+}
+
 /**
  * Étirement automatique « à la PixInsight » : point noir à médiane − 2,8 σ (ou 0 si `brut`), blanc à la saturation,
  * puis tons moyens réglés pour placer le fond à `fond`.
@@ -338,7 +384,7 @@ export function teinteCiel(sqm) {
  * Simulation complète. `source` : { cote, plans: [R, G, B] (Float32, unités relatives où 1 ≙ brillance `mag1`
  * mag/″² sur un pixel de P″), psf (″), mag1 }. Retourne { rgba, w, h }.
  */
-export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mode = 'traite', typeCible = null, graine = 7 }) {
+export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mode = 'traite', typeCible = null, graine = 7, brillant = false }) {
   const { w, h, P, k } = plan;
   const cote = source.cote;
   const facteur = P / source.P;
@@ -349,7 +395,7 @@ export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mod
   const dark = p.dark * p.binning ** 2 * k2 * p.poseS;
   const rn2 = p.rn * p.rn * k2;
   const t = p.poseS;
-  const N = mode === 'brut' ? 1 : p.nbPoses;
+  const N = mode === 'brut' ? 1 : posesEmpilees(p);
   const f = FILTRES_SIM[p.filtre];
   const fluxUnite = fluxSurface(p, source.mag1, P) * gainEmission(p, typeCible);
   const fondBase = fluxSurface(p, p.sqm, P) * f.ciel;
@@ -372,12 +418,14 @@ export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mod
       if (mode !== 'brut') v -= fond + dark;
       out[i] = Math.min(v, puits);
     }
-    return { out, affichage: cn.affichage };
+    // Traitement planétaire : accentuation proportionnelle au flou (ondelettes)
+    const final = brillant && mode !== 'brut' ? accentuer(out, w, h, Math.max(0.6, fwhmArcsec(p) / P / 2.3548), 1.6) : out;
+    return { out: final, affichage: cn.affichage };
   });
   // Étirement lié (mêmes paramètres pour tous les canaux) sur la luminance
   const lum = new Float32Array(w * h);
   for (const s of sorties) for (let i = 0; i < lum.length; i++) lum[i] += s.out[i] / sorties.length;
-  const etirer = etirement(lum, puits, { brut: mode === 'brut' });
+  const etirer = brillant ? etirementLineaire(lum) : etirement(lum, puits, { brut: mode === 'brut' });
   const rgba = new Uint8ClampedArray(w * h * 4);
   for (let i = 0; i < w * h; i++) {
     let r = 0; let g = 0; let b = 0;
@@ -442,6 +490,92 @@ function projeterDeg(raH, decDeg, ra0H, dec0Deg) {
   return { x: -(Math.cos(d) * Math.sin(da)) / cosc / RAD, y: (Math.cos(d0) * Math.sin(d) - Math.sin(d0) * Math.cos(d) * Math.cos(da)) / cosc / RAD };
 }
 
+/** Bruit de valeur 2D lissé et somme fractale (textures procédurales reproductibles). */
+function hash2(x, y, g) {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(g, 2147483647);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function bruit(x, y, g) {
+  const xi = Math.floor(x); const yi = Math.floor(y);
+  const fx = x - xi; const fy = y - yi;
+  const sx = fx * fx * (3 - 2 * fx); const sy = fy * fy * (3 - 2 * fy);
+  const a = hash2(xi, yi, g); const b = hash2(xi + 1, yi, g); const c = hash2(xi, yi + 1, g); const d = hash2(xi + 1, yi + 1, g);
+  return (a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy;
+}
+export function fbm(x, y, g = 1, octaves = 5) {
+  let v = 0; let amp = 0.5; let f = 1;
+  for (let o = 0; o < octaves; o++) { v += amp * bruit(x * f, y * f, g + o); f *= 2; amp *= 0.5; }
+  return v;
+}
+const melange = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/** Ouverture des anneaux de Saturne vue de la Terre (°), approximation sinusoïdale (passages par la tranche 2009 et 2025). */
+export function ouvertureAnneaux(date = new Date()) {
+  const an = 1970 + date.getTime() / (365.25 * 86400e3);
+  return -26.7 * Math.sin((2 * Math.PI * (an - 2025.2)) / 29.457);
+}
+
+/** Rayon extérieur relatif (en rayons équatoriaux) de la zone à dessiner autour d'un corps. */
+export const ETENDUE_CORPS = { saturne: 2.35 };
+
+/**
+ * Couleur relative (0–1+) d'un point (x, y) d'un corps vu de face, en rayons équatoriaux (y vers le nord),
+ * ou null hors du corps. Rendu schématique : bandes, taches, anneaux, calottes, mers et phase.
+ */
+export function texturePlanete(corps, x, y, { fraction = 1, anneauxDeg = 10 } = {}) {
+  const ell = { jupiter: 0.935, saturne: 0.902 }[corps] || 1;
+  const yy = y / ell;
+  const r2 = x * x + yy * yy;
+  let c = null;
+  if (r2 <= 1) {
+    const mu = Math.sqrt(1 - r2);
+    const limbe = corps === 'lune' || corps === 'mercure' ? 0.75 + 0.25 * mu : 0.25 + 0.75 * mu ** 0.6;
+    const n = fbm(x * 3 + 7, yy * 3 + 3, 11);
+    if (corps === 'jupiter') {
+      const t = 0.5 + 0.5 * Math.sin(yy * Math.PI * 4.3 + 0.9 * (fbm(x * 2, yy * 14, 3) - 0.5) + 0.6);
+      c = melange([1.0, 0.94, 0.82], [0.72, 0.52, 0.38], t ** 2);
+      if (Math.abs(yy) < 0.1) c = melange(c, [1, 0.97, 0.9], 0.6);
+      if (((x - 0.32) / 0.17) ** 2 + ((yy + 0.38) / 0.085) ** 2 < 1) c = [0.92, 0.55, 0.42];
+      if (Math.abs(yy) > 0.75) c = melange(c, [0.7, 0.66, 0.62], 0.7);
+    } else if (corps === 'saturne') {
+      const t = 0.5 + 0.5 * Math.sin(yy * Math.PI * 3.2 + 0.4);
+      c = melange([1.0, 0.92, 0.72], [0.82, 0.7, 0.5], t * 0.6);
+      if (Math.abs(yy) > 0.8) c = melange(c, [0.7, 0.75, 0.78], 0.5);
+    } else if (corps === 'mars') {
+      c = n > 0.56 ? [0.55, 0.3, 0.2] : [0.92, 0.5, 0.28];
+      if (yy > 0.83 || yy < -0.9) c = [1, 0.98, 0.96];
+    } else if (corps === 'venus') c = [1, 0.97, 0.88];
+    else if (corps === 'mercure') c = melange([0.78, 0.7, 0.62], [0.55, 0.5, 0.45], n);
+    else if (corps === 'uranus') c = [0.66, 0.88, 0.9];
+    else if (corps === 'neptune') c = [0.45, 0.6, 0.98];
+    else if (corps === 'lune') {
+      const mers = fbm(x * 1.6 + 2, yy * 1.6 + 5, 21, 4);
+      c = mers > 0.55 ? [0.42, 0.42, 0.44] : [0.8, 0.79, 0.77];
+      const cr = fbm(x * 18, yy * 18, 31, 2);
+      c = c.map((v) => v * (0.82 + 0.35 * cr));
+    } else c = [1, 1, 1];
+    c = c.map((v) => v * limbe);
+    // Phase : éclairé du côté ouest (droite), terminateur elliptique
+    if (fraction < 0.995 && x < (1 - 2 * fraction) * Math.sqrt(Math.max(0, 1 - yy * yy))) c = c.map((v) => v * 0.004);
+  }
+  if (corps === 'saturne') {
+    const sinB = Math.max(0.03, Math.abs(Math.sin(anneauxDeg * Math.PI / 180)));
+    const ry = y / sinB;
+    const r = Math.sqrt(x * x + ry * ry);
+    let b = 0;
+    if (r >= 1.24 && r < 1.53) b = 0.18; else if (r >= 1.53 && r < 1.95) b = 0.95; else if (r >= 1.95 && r < 2.03) b = 0.03; else if (r >= 2.03 && r < 2.27) b = 0.62;
+    if (r >= 2.13 && r < 2.15) b = 0.1; // division d'Encke
+    if (b > 0) {
+      const anneau = [0.95 * b, 0.9 * b, 0.78 * b];
+      const devant = anneauxDeg >= 0 ? y < 0 : y > 0;
+      if (!c) c = anneau;
+      else if (devant) c = melange(c, anneau, Math.min(1, b * 1.1));
+    }
+  }
+  return c;
+}
+
 const COULEURS = {
   galaxie: [1.05, 0.98, 0.85], nebuleuse: [1.25, 0.55, 0.7], amas_globulaire: [1.05, 1, 0.9], amas_ouvert: [0.95, 1, 1.1],
   planete: [1.05, 1, 0.9], lune: [1, 1, 1], soleil: [1, 1, 1],
@@ -479,6 +613,31 @@ export function cielSynthetique({ cote, P, ra0, dec0, objets = [], graine = 1 })
     if (!pr || o.mag == null) continue;
     const x0 = centre + (pr.x * 3600) / P; const y0 = centre - (pr.y * 3600) / P;
     const T = total(o.mag);
+    if (o.corps && o.taille && o.taille[0]) {
+      // Corps du Système solaire : disque texturé, flux total égal à sa magnitude (phase comprise)
+      const R = Math.max(0.6, (o.taille[0] * 60) / P / 2);
+      const E = R * (ETENDUE_CORPS[o.corps] || 1) + 1;
+      const opts = { fraction: o.fraction ?? 1, anneauxDeg: o.anneauxDeg ?? 10 };
+      const ss = R < 40 ? 3 : 1;
+      const valeurs = [];
+      let somme = 0;
+      for (let y = Math.max(0, Math.floor(y0 - E)); y <= Math.min(cote - 1, Math.ceil(y0 + E)); y++) {
+        for (let x = Math.max(0, Math.floor(x0 - E)); x <= Math.min(cote - 1, Math.ceil(x0 + E)); x++) {
+          const acc = [0, 0, 0];
+          for (let a = 0; a < ss; a++) {
+            for (let b = 0; b < ss; b++) {
+              const c = texturePlanete(o.corps, (x + (a + 0.5) / ss - 0.5 - x0) / R, -(y + (b + 0.5) / ss - 0.5 - y0) / R, opts);
+              if (c) for (let k = 0; k < 3; k++) acc[k] += c[k] / (ss * ss);
+            }
+          }
+          const v = acc[0] + acc[1] + acc[2];
+          if (v > 0) { valeurs.push([y * cote + x, acc]); somme += v / 3; }
+        }
+      }
+      if (!somme) { deposer(x0, y0, T, [1, 1, 1]); continue; }
+      for (const [i, acc] of valeurs) for (let k = 0; k < 3; k++) plans[k][i] += (T * acc[k]) / somme;
+      continue;
+    }
     if (o.type === 'etoile' || !o.taille || !o.taille[0]) { deposer(x0, y0, T, couleurEtoile()); continue; }
     const a = (o.taille[0] * 60) / P / 2; const b = ((o.taille[1] || o.taille[0]) * 60) / P / 2;
     if (x0 + a < 0 || y0 + a < 0 || x0 - a > cote || y0 - a > cote) continue;
