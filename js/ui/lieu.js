@@ -1,7 +1,7 @@
 // Panneau « Lieu d'observation » partagé : liste de lieux, sites favoris, position GPS de l'appareil,
 // saisie libre de coordonnées (décimales, DMS, liens de cartes), fuseau horaire, Bortle, horizon local.
 import { t, n } from '../i18n.js';
-import { h, remplir, toast, state, enregistrer } from './core.js';
+import { h, remplir, toast, state, enregistrer, icone } from './core.js';
 import { parseCoordonnees, formatDMS, listeFuseaux, fuseauValide, fuseauApproximatif, DIRECTIONS_HORIZON, distanceKm } from '../calc/geo.js';
 import { BORTLE_SQM } from '../calc/optics.js';
 
@@ -67,10 +67,10 @@ export function panneauLieu(onChange) {
     } },
     state.sites.length ? h('optgroup', { label: t('mes_sites') }, state.sites.map((s) => h('option', { value: `site:${s.id}`, selected: valeurSelect === `site:${s.id}` }, s.nom))) : null,
     h('optgroup', { label: t('villes_observatoires') }, state.data.lieux.map((p) => h('option', { value: `liste:${p.id}`, selected: valeurSelect === `liste:${p.id}` }, p.nom))),
-    h('option', { value: 'gps', selected: perso }, `📍 ${t('position_perso')}`));
+    h('option', { value: 'gps', selected: perso }, t('position_perso')));
 
     // Position de l'appareil
-    const btnGps = h('button', { type: 'button', class: 'primary', onclick: () => localiser(btnGps) }, `📍 ${t('ma_position')}`);
+    const btnGps = h('button', { type: 'button', class: 'primary', onclick: () => localiser(btnGps) }, icone('position'), h('span', {}, t('ma_position')));
 
     // Saisie libre
     const retour = h('span', { class: 'muted', 'aria-live': 'polite' });
@@ -139,7 +139,7 @@ export function panneauLieu(onChange) {
         state.sites.push(site);
         changer({ mode: 'site', id: site.id, bortle: null });
         toast(t('site_enregistre'));
-      } }, `★ ${t('enregistrer_site')}`),
+      } }, icone('etoile'), t('enregistrer_site')),
       l.mode === 'site' ? h('button', { type: 'button', onclick: () => {
         state.sites = state.sites.filter((x) => x.id !== l.id);
         changer({ mode: 'gps', nom: L.nom });
@@ -185,7 +185,7 @@ export function panneauLieu(onChange) {
     if (!('geolocation' in navigator)) { toast(t('gps_indisponible')); return; }
     if (!window.isSecureContext) { toast(t('gps_https')); return; }
     btn.disabled = true;
-    btn.textContent = `⏳ ${t('gps_en_cours')}`;
+    btn.lastChild.textContent = t('gps_en_cours'); btn.classList.add('occupe');
     navigator.geolocation.getCurrentPosition((pos) => {
       const c = pos.coords;
       changer({
@@ -196,7 +196,7 @@ export function panneauLieu(onChange) {
       toast(t('gps_ok', { precision: c.accuracy ? Math.round(c.accuracy) : '?' }));
     }, (err) => {
       btn.disabled = false;
-      btn.textContent = `📍 ${t('ma_position')}`;
+      btn.lastChild.textContent = t('ma_position'); btn.classList.remove('occupe');
       toast(t({ 1: 'gps_refuse', 2: 'gps_indisponible', 3: 'gps_delai' }[err.code] || 'gps_indisponible'));
     }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
   };

@@ -5,7 +5,7 @@ import { evaluerFaisabilite } from '../calc/feasibility.js';
 import { preparerNuit } from '../calc/planning.js';
 import { hauteurHorizon } from '../calc/geo.js';
 import * as Astro from '../calc/astro.js';
-import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat } from './core.js';
+import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat, icone } from './core.js';
 import { panneauLieu, lieuCourant } from './lieu.js';
 import { panneauMeteo } from './meteo.js';
 import { urlImageCiel, RELEVES } from './ciel.js';
@@ -101,7 +101,7 @@ function graphiqueAltitude({ cible, lieu, nuit, fenetre, dateSession }) {
       h('span', { class: 'l-night' }, t('courbe_nuit')), h('span', { class: 'l-twilight' }, t('courbe_crepuscule')),
       h('span', { class: 'l-window' }, t('courbe_fenetre')),
       lieu.horizon && lieu.horizon.some((v) => v > 0) ? h('span', { class: 'l-horizon' }, t('horizon_local')) : null,
-      h('span', {}, `┆ ${t('courbe_session')}`)));
+      h('span', {}, t('courbe_session'))));
 }
 
 export function rendreCritere(c, u) {
@@ -109,15 +109,16 @@ export function rendreCritere(c, u) {
   const cleLim = `lim_${c.id}`;
   const lim = t(cleLim, valeurs, u);
   const statutAffiche = c.alerte && c.statut === 'info' ? 'limite' : c.statut;
+  const details = [
+    lim !== cleLim && lim ? [h('dt', {}, t('limite_lbl')), h('dd', {}, lim)] : null,
+    c.formule ? [h('dt', {}, t('formule')), h('dd', {}, h('code', {}, c.formule))] : null,
+    c.hypotheses && c.hypotheses.length ? [h('dt', {}, t('hypotheses')), h('dd', {}, c.hypotheses.map((x) => t(`hyp_${x.code}`, x.params || {}, u)).join(' ; '))] : null,
+  ].filter(Boolean);
   return h('article', { class: `critere s-${statutAffiche}` },
-    h('header', {}, h('h4', {}, t(`crit_${c.id}`)), h('span', { class: `badge s-${c.statut}` }, t(`statut_${c.statut}`))),
-    h('dl', {},
-      h('dt', {}, t('valeur')), h('dd', {}, t(`val_${c.id}`, valeurs, u)),
-      lim !== cleLim && lim ? [h('dt', {}, t('limite_lbl')), h('dd', {}, lim)] : null,
-      c.formule ? [h('dt', {}, t('formule')), h('dd', {}, h('code', {}, c.formule))] : null,
-      c.hypotheses && c.hypotheses.length ? [h('dt', {}, t('hypotheses')), h('dd', {}, c.hypotheses.map((x) => t(`hyp_${x.code}`, x.params || {}, u)).join(' ; '))] : null,
-      c.suggestion ? [h('dt', {}, t('suggestion')), h('dd', { class: 'sugg' }, t(`sug_${c.suggestion.code}`, c.suggestion.params || {}, u))] : null,
-    ));
+    h('header', {}, h('span', { class: 'puce', 'aria-hidden': 'true' }), h('h4', {}, t(`crit_${c.id}`)), h('span', { class: `badge s-${c.statut}` }, t(`statut_${c.statut}`))),
+    h('p', { class: 'critere-valeur' }, t(`val_${c.id}`, valeurs, u)),
+    c.suggestion ? h('p', { class: 'sugg' }, icone('fleche'), h('span', {}, t(`sug_${c.suggestion.code}`, c.suggestion.params || {}, u))) : null,
+    details.length ? h('details', { class: 'critere-details' }, h('summary', {}, t('details')), h('dl', {}, details)) : null);
 }
 
 // ---------------------------------------------------------------------------
@@ -187,10 +188,10 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
           expo ? stat(t('pose_optimale'), `${n(expo.tConseille, 0)} s`, expo.tPlafond && expo.tPlafond < expo.tOpt ? t('plafonnee_suivi') : null) : null),
         apercuReel(cible, objs),
         h('div', { class: 'row' },
-          meilleur ? h('button', { type: 'button', onclick: () => allerA(meilleur) }, `⏱ ${t('aller_meilleur_moment', { h: u.h(meilleur) })}`) : null,
+          meilleur ? h('button', { type: 'button', onclick: () => allerA(meilleur) }, icone('horloge'), t('aller_meilleur_moment', { h: u.h(meilleur) })) : null,
           expo && Math.abs((+f.poseS || 0) - Math.round(expo.tConseille)) > 1 ? h('button', { type: 'button', onclick: () => { f.poseS = Math.round(expo.tConseille); enregistrer(); vueFaisabilite(main); } },
             t('utiliser_pose', { t: n(expo.tConseille, 0) })) : null,
-          f.mode !== 'coord' ? h('a', { class: 'button', href: `#/cadrage?cible=${encodeURIComponent(cible.id)}` }, `▭ ${t('voir_cadrage')}`) : null)),
+          f.mode !== 'coord' ? h('a', { class: 'button', href: `#/cadrage?cible=${encodeURIComponent(cible.id)}` }, icone('cadre'), t('voir_cadrage')) : null)),
       r.criteres.map((c) => rendreCritere(c, u)),
       fen ? graphiqueAltitude({ cible, lieu, nuit, fenetre: fen, dateSession: date }) : null,
       panneauMeteo(lieu, nuit),

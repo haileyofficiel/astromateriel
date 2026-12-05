@@ -2,7 +2,7 @@
 // import / export de toutes les données locales (configurations, sites, matériel).
 import { t, libelleEnum, libelleSpec } from '../i18n.js';
 import { h, remplir, toast, state, enregistrer, nomComplet, resumeEquipement, badgeStatut, ouvrirFiche, utiliserDansConfig,
-  indexerEquipements, tousEquipements, estPossede, basculerPossede, dateLocaleISO, stockage } from './core.js';
+  indexerEquipements, tousEquipements, estPossede, basculerPossede, dateLocaleISO, stockage, icone } from './core.js';
 
 const CONNEXIONS = ['EF', 'RF', 'F', 'Z', 'E', 'MFT', 'L', 'X', 'M42', 'M48', 'M54', 'SCT', '2"', '1.25"'];
 
@@ -224,8 +224,8 @@ export function vueMateriel(main) {
         h('section', { class: 'panel' }, h('h3', {}, t('sauvegarde')),
           h('p', { class: 'muted' }, t('sauvegarde_aide', { c: state.configsSauvees.length, s: state.sites.length, m: state.materielPerso.length, p: state.possedes.length })),
           h('div', { class: 'row' },
-            h('button', { type: 'button', class: 'primary', onclick: exporter }, `⬇ ${t('exporter')}`),
-            h('button', { type: 'button', onclick: () => fichier.click() }, `⬆ ${t('importer')}`), fichier),
+            h('button', { type: 'button', class: 'primary', onclick: exporter }, icone('telecharger'), t('exporter')),
+            h('button', { type: 'button', onclick: () => fichier.click() }, icone('televerser'), t('importer')), fichier),
           h('details', {}, h('summary', {}, t('effacer_tout')),
             h('p', { class: 'muted' }, t('effacer_aide')),
             h('button', { type: 'button', onclick: () => {

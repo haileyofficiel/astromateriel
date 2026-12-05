@@ -3,7 +3,7 @@ import { chargerDonnees } from './data.js';
 import { t, setLangue, getLangue } from './i18n.js';
 import { FORMULES, CALIBRATION_MAG, PHOTOMETRIE } from './calc/optics.js';
 import { renderApropos } from './apropos.js';
-import { h, $, remplir, stockage, state, enregistrer, CONFIG_VIDE, indexerEquipements } from './ui/core.js';
+import { h, $, remplir, stockage, state, enregistrer, CONFIG_VIDE, indexerEquipements, icone } from './ui/core.js';
 import { vueCatalogue, vueComparer, vueConfig, majCompteur, decoderConfig } from './ui/equipement.js';
 import { vueFaisabilite } from './ui/faisabilite.js';
 import { vueCeSoir } from './ui/cesoir.js';
@@ -31,6 +31,7 @@ function route() {
   }
   document.querySelectorAll('.tabs a').forEach((a) => { if (a.dataset.route === nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const main = $('#main');
+  main.dataset.vue = nom;
   try {
     VUES[nom](main, params);
   } catch (err) {
@@ -38,6 +39,8 @@ function route() {
     remplir(main, h('p', { class: 'verdict non_recommande' }, t('erreur_vue'), h('br'), String(err.message || err)));
   }
   document.title = `${t(`nav_${nom}`)} — AstroMatériel`;
+  if (route.precedente && route.precedente !== nom) window.scrollTo(0, 0);
+  route.precedente = nom;
 }
 
 function traduireStatique() {
@@ -63,6 +66,7 @@ function enregistrerServiceWorker() {
 }
 
 async function init() {
+  document.querySelectorAll('.tabs a[data-icone]').forEach((a) => a.prepend(icone(a.dataset.icone)));
   appliquerPreferences();
   $('#pref-theme').addEventListener('change', (ev) => { stockage.ecrire('theme', ev.target.value); document.documentElement.dataset.theme = ev.target.value; });
   $('#pref-langue').addEventListener('change', (ev) => { stockage.ecrire('langue', ev.target.value); setLangue(ev.target.value); traduireStatique(); route(); });

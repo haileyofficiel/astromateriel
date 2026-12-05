@@ -16,7 +16,7 @@ test('le service worker pré-cache tous les fichiers servis, et seulement des fi
   const sw = fs.readFileSync(path.join(racine, 'sw.js'), 'utf8');
   const liste = [...sw.matchAll(/'\.\/([^']+)'/g)].map((m) => m[1]);
   for (const f of liste) assert.ok(fs.existsSync(path.join(racine, f)), `absent : ${f}`);
-  const attendus = [...fichiers('js'), ...fichiers('data'), ...fichiers('icons'), 'css/style.css', 'index.html', 'manifest.webmanifest'];
+  const attendus = [...fichiers('js'), ...fichiers('data'), ...fichiers('icons'), ...fichiers('fonts').filter((f) => f.endsWith('.woff2')), 'css/style.css', 'index.html', 'manifest.webmanifest'];
   for (const f of attendus) assert.ok(liste.includes(f), `non pré-caché : ${f} (ajoutez-le à sw.js et changez VERSION)`);
 });
 

@@ -4,7 +4,7 @@
 const plage = (i, u) => `${u.h(i.debut)} → ${u.h(i.fin)}`;
 
 export const FR = {
-  nav_principale: 'Navigation principale', nav_cesoir: 'Ce soir', nav_cadrage: 'Cadrage', nav_materiel: 'Mon matériel',
+  nav_principale: 'Navigation principale', nav_groupe_observer: 'Observer', nav_groupe_materiel: 'Équipement', nav_groupe_reference: 'Référence', details: 'Détails du calcul', nav_cesoir: 'Ce soir', nav_cadrage: 'Cadrage', nav_materiel: 'Mon matériel',
   erreur_vue: 'Erreur d\'affichage de cette vue.',
   modifier: 'modifier', ajouter: 'Ajouter', enregistrer: 'Enregistrer', annuler: 'Annuler', utiliser: 'Utiliser', appliquer: 'Appliquer',
   statut_utilisateur: 'Saisi par vous', saisi_par_vous: 'Équipement saisi par vous (non vérifié).',
@@ -121,7 +121,7 @@ export const FR = {
 };
 
 export const EN = {
-  nav_principale: 'Main navigation', nav_cesoir: 'Tonight', nav_cadrage: 'Framing', nav_materiel: 'My gear',
+  nav_principale: 'Main navigation', nav_groupe_observer: 'Observe', nav_groupe_materiel: 'Equipment', nav_groupe_reference: 'Reference', details: 'Calculation details', nav_cesoir: 'Tonight', nav_cadrage: 'Framing', nav_materiel: 'My gear',
   erreur_vue: 'This view could not be displayed.',
   modifier: 'edit', ajouter: 'Add', enregistrer: 'Save', annuler: 'Cancel', utiliser: 'Use', appliquer: 'Apply',
   statut_utilisateur: 'Entered by you', saisi_par_vous: 'Equipment entered by you (not verified).',

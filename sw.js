@@ -1,12 +1,13 @@
 // Service worker : fonctionnement hors ligne (terrain sans réseau).
 // Pré-cache de l'application et des données, puis « stale-while-revalidate » pour les fichiers du site.
 // Les requêtes vers d'autres domaines (météo) ne sont jamais mises en cache.
-const VERSION = 'astromateriel-v3';
+const VERSION = 'astromateriel-v4';
 const FICHIERS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/style.css',
+  './fonts/inter-latin-var.woff2',
   './icons/icon-192.png',
   './icons/icon-512-maskable.png',
   './icons/icon-512.png',

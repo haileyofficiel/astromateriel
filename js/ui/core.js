@@ -238,3 +238,46 @@ export function stat(label, valeur, note) {
 export function utilsHeure(fuseau) {
   return { n, h: (d) => Astro.formatHeure(d ? new Date(d) : null, fuseau, locale()) };
 }
+
+// ---------------------------------------------------------------------------
+// Icônes (traits SVG 24 × 24, couleur du texte)
+// ---------------------------------------------------------------------------
+const ICONES = {
+  lune: ['M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'],
+  valide: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M8 12.5l2.7 2.7L16 9.8'],
+  cadre: ['M4 8V5a1 1 0 0 1 1-1h3', 'M16 4h3a1 1 0 0 1 1 1v3', 'M20 16v3a1 1 0 0 1-1 1h-3', 'M8 20H5a1 1 0 0 1-1-1v-3', 'M12 9v6M9 12h6'],
+  reglages: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 5v4', 'M9 15v4'],
+  boite: ['M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z', 'M3.5 7.5L12 11.5l8.5-4', 'M12 11.5v9'],
+  liste: ['M9 6h11', 'M9 12h11', 'M9 18h11', 'M4.5 6h.01', 'M4.5 12h.01', 'M4.5 18h.01'],
+  colonnes: ['M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z', 'M9.5 4v16', 'M14.5 4v16'],
+  livre: ['M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z', 'M5 19.5A1.5 1.5 0 0 0 6.5 21H19'],
+  position: ['M12 2.5v3', 'M12 18.5v3', 'M2.5 12h3', 'M18.5 12h3', 'M18.5 12a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z', 'M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z'],
+  horloge: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M12 7v5l3 2'],
+  nuage: ['M7 18.5h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.3 10 4.25 4.25 0 0 0 7 18.5z'],
+  telescope: ['M3.5 14.5l11-5.5 1.8 3.6-11 5.5z', 'M14.5 9l3.6-1.8 1.8 3.6-3.6 1.8', 'M10 15.5l-2.5 5', 'M11.5 15l2.5 5.5'],
+  etoile: ['M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z'],
+  telecharger: ['M12 4v11', 'M7.5 10.5L12 15l4.5-4.5', 'M5 20h14'],
+  televerser: ['M12 20V9', 'M7.5 13.5L12 9l4.5 4.5', 'M5 4h14'],
+  externe: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
+  plus: ['M12 5v14', 'M5 12h14'],
+  fleche: ['M5 12h14', 'M13 6l6 6-6 6'],
+  goutte: ['M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z'],
+  vent: ['M3 9h11a3 3 0 1 0-3-3', 'M3 15h14a3 3 0 1 1-3 3'],
+  epingle: ['M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z', 'M14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'],
+  recherche: ['M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0z', 'M15.5 15.5L20 20'],
+};
+
+/** Icône SVG décorative (aria-hidden). */
+export function icone(nom, classe = 'ico') {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', classe);
+  svg.setAttribute('aria-hidden', 'true');
+  for (const d of ICONES[nom] || []) {
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    svg.append(p);
+  }
+  return svg;
+}

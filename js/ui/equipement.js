@@ -5,7 +5,7 @@ import { verifierConfiguration, optiqueEffective, chargeUtileKg } from '../calc/
 import { fovDeg, echantillonnage } from '../calc/optics.js';
 import { h, $, remplir, toast, state, eq, configObjets, enregistrer, TYPES, CONFIG_VIDE, poidsKg, ouvertureMm, resumeEquipement,
   badgeStatut, nomComplet, formatValeur, specsPlates, ouvrirFiche, utiliserDansConfig, formaterNombres, stat,
-  tousEquipements, estPossede, basculerPossede, stockage } from './core.js';
+  tousEquipements, estPossede, basculerPossede, stockage, icone } from './core.js';
 // ---------------------------------------------------------------------------
 // Vue Catalogue
 // ---------------------------------------------------------------------------
@@ -76,7 +76,7 @@ export function vueCatalogue(main) {
               h('button', { type: 'button', class: 'link', onclick: () => utiliserDansConfig(e) }, t('ajouter_config')),
               e.id.startsWith('perso-') ? null : h('button', { type: 'button', class: `link possede${estPossede(e.id) ? ' on' : ''}`, 'aria-pressed': String(estPossede(e.id)),
                 title: t(estPossede(e.id) ? 'retirer_inventaire' : 'ajouter_inventaire'),
-                onclick: (ev) => { basculerPossede(e.id); const on = estPossede(e.id); ev.currentTarget.classList.toggle('on', on); ev.currentTarget.setAttribute('aria-pressed', String(on)); ev.currentTarget.title = t(on ? 'retirer_inventaire' : 'ajouter_inventaire'); } }, `★ ${t('je_possede')}`)))))))),
+                onclick: (ev) => { basculerPossede(e.id); const on = estPossede(e.id); ev.currentTarget.classList.toggle('on', on); ev.currentTarget.setAttribute('aria-pressed', String(on)); ev.currentTarget.title = t(on ? 'retirer_inventaire' : 'ajouter_inventaire'); } }, icone('etoile'), t('je_possede'))))))))),
     );
   };
   const rendreBarre = () => {

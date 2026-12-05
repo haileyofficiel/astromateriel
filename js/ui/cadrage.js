@@ -5,7 +5,7 @@ import { rechercherCible, normaliser } from '../data.js';
 import { optiqueEffective } from '../calc/compat.js';
 import { fovDeg, echantillonnage } from '../calc/optics.js';
 import * as Astro from '../calc/astro.js';
-import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, toast } from './core.js';
+import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, toast, icone } from './core.js';
 import { lieuCourant } from './lieu.js';
 import { s } from './faisabilite.js';
 import { RELEVES, urlImageCiel, releveAdapte, coinsPanneaux, lienAladin, ouvrirAladin } from './ciel.js';
@@ -96,7 +96,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
       const nomReleve = (RELEVES.find((r) => r.id === hips) || { nom: hips }).nom;
       img.addEventListener('load', () => { derniereUrl = url; etatImage.textContent = t('image_credit', { releve: nomReleve }); });
       img.addEventListener('error', () => { etatImage.textContent = t('image_indisponible'); });
-      const charger = () => { img.setAttribute('href', url); etatImage.textContent = url === derniereUrl ? t('image_credit', { releve: nomReleve }) : `⏳ ${t('image_chargement', { releve: nomReleve })}`; };
+      const charger = () => { img.setAttribute('href', url); etatImage.textContent = url === derniereUrl ? t('image_credit', { releve: nomReleve }) : t('image_chargement', { releve: nomReleve }); };
       clearTimeout(minuterie);
       if (url === derniereUrl) charger(); else minuterie = setTimeout(charger, 350);
       svg.append(img);
@@ -211,7 +211,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     const r = dernierRendu;
     btn.disabled = true;
     zoneAladin.hidden = false;
-    remplir(zoneAladin, h('p', { class: 'muted' }, `⏳ ${t('aladin_chargement')}`));
+    remplir(zoneAladin, h('p', { class: 'muted' }, t('aladin_chargement')));
     const div = h('div', { class: 'aladin-vue' });
     try {
       const champs = [];
@@ -253,8 +253,8 @@ export function vueCadrage(main, params = new URLSearchParams()) {
           h('a', { class: 'button', href: `#/faisabilite?cible=${encodeURIComponent(cible.id)}` }, t('nav_faisabilite')))),
       h('section', { class: 'panel' }, dessin, etatImage,
         h('div', { class: 'row' },
-          h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, `🔭 ${t('explorer_aladin')}`),
-          h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, `${t('ouvrir_aladin')} ↗`)),
+          h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, icone('telescope'), t('explorer_aladin')),
+          h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, t('ouvrir_aladin'), icone('externe'))),
         zoneAladin, infos)),
   );
   rendre();

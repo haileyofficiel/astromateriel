@@ -1,7 +1,7 @@
 // Prévisions météo à la demande (Open-Meteo, sans clé) : couverture nuageuse par étage, humidité,
 // point de rosée, vent. Rien n'est envoyé tant que l'utilisateur n'a pas cliqué (vie privée).
 import { t, n } from '../i18n.js';
-import { h, remplir } from './core.js';
+import { h, remplir, icone } from './core.js';
 import { utilsHeure } from './core.js';
 
 const API = 'https://api.open-meteo.com/v1/forecast';
@@ -67,7 +67,7 @@ export function panneauMeteo(lieu, nuit) {
 
   const lancer = async (btn) => {
     btn.disabled = true;
-    remplir(corps, h('p', { class: 'muted' }, `⏳ ${t('meteo_chargement')}`));
+    remplir(corps, h('p', { class: 'muted' }, t('meteo_chargement')));
     try {
       const json = await charger(lieu.lat, lieu.lon);
       const heures = heuresNuit(json, debut || nuit.debut, fin || nuit.fin);
@@ -76,7 +76,7 @@ export function panneauMeteo(lieu, nuit) {
       remplir(corps,
         h('p', { class: `meteo-resume q-${r.qualite}` }, h('strong', {}, t(`meteo_${r.qualite}`)), ' — ',
           t('meteo_resume', { moy: n(r.moy, 0), deg: r.degagees, total: heures.length }),
-          r.buee ? ` · 💧 ${t('meteo_buee')}` : '', r.ventMax >= 30 ? ` · 🌬 ${t('meteo_vent', { v: n(r.ventMax, 0) })}` : ''),
+          r.buee ? [' · ', icone('goutte'), t('meteo_buee')] : null, r.ventMax >= 30 ? [' · ', icone('vent'), t('meteo_vent', { v: n(r.ventMax, 0) })] : null),
         h('div', { class: 'table-wrap' }, h('table', { class: 'meteo' },
           h('thead', {}, h('tr', {}, [t('heure'), t('meteo_nuages'), t('meteo_bas'), t('meteo_moyens'), t('meteo_hauts'), t('meteo_temp'), t('meteo_rosee'), t('meteo_humidite'), t('meteo_vent_col')]
             .map((x) => h('th', { scope: 'col' }, x)))),
@@ -84,7 +84,7 @@ export function panneauMeteo(lieu, nuit) {
             h('th', { scope: 'row' }, u.h(x.t)),
             h('td', { class: `nuage n${Math.min(4, Math.floor((x.nuages ?? 0) / 20.01))}` }, `${n(x.nuages, 0)} %`),
             h('td', {}, `${n(x.bas, 0)} %`), h('td', {}, `${n(x.moyens, 0)} %`), h('td', {}, `${n(x.hauts, 0)} %`),
-            h('td', {}, `${n(x.temp, 1)} °C`), h('td', { class: x.risqueBuee ? 's-limite' : null }, `${n(x.rosee, 1)} °C${x.risqueBuee ? ' 💧' : ''}`),
+            h('td', {}, `${n(x.temp, 1)} °C`), h('td', { class: x.risqueBuee ? 's-limite' : null }, `${n(x.rosee, 1)} °C`, x.risqueBuee ? icone('goutte') : null),
             h('td', {}, `${n(x.humidite, 0)} %`), h('td', {}, `${n(x.vent, 0)} (${n(x.rafales, 0)}) km/h`)))))),
         h('p', { class: 'muted' }, t('meteo_source')));
     } catch (err) {
@@ -94,7 +94,7 @@ export function panneauMeteo(lieu, nuit) {
     }
   };
 
-  const btn = h('button', { type: 'button', onclick: () => lancer(btn), disabled: horsPortee || null }, `☁ ${t('meteo_charger')}`);
+  const btn = h('button', { type: 'button', onclick: () => lancer(btn), disabled: horsPortee || null }, icone('nuage'), t('meteo_charger'));
   remplir(corps, h('p', { class: 'muted' }, horsPortee ? t('meteo_hors_portee') : t('meteo_vie_privee')));
   return h('section', { class: 'panel meteo-panel' }, h('h3', {}, t('meteo_titre')), btn, corps);
 }
