@@ -1,5 +1,5 @@
 {
- "source": "OpenNGC (https://github.com/mattiaverga/OpenNGC), extrait via pyongc 1.2.2",
+ "source": "OpenNGC (https://github.com/mattiaverga/OpenNGC), extrait via pyongc 1.2.2 ; noms français, noms d'usage manquants et dimensions de quelques grandes nébuleuses complétés à la main",
  "licence": "CC-BY-SA-4.0",
  "attribution": "OpenNGC — Mattia Verga et contributeurs",
  "epoque": "J2000",
@@ -9,6 +9,9 @@
    "nom": "M1",
    "noms_communs": [
     "Crab Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse du Crabe"
    ],
    "alias": [
     "NGC 1952"
@@ -26,12 +29,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Tau",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m2",
    "nom": "M2",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 7089"
    ],
@@ -54,6 +58,7 @@
    "id": "m3",
    "nom": "M3",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 5272"
    ],
@@ -76,6 +81,7 @@
    "id": "m4",
    "nom": "M4",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6121"
    ],
@@ -98,6 +104,7 @@
    "id": "m5",
    "nom": "M5",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 5904"
    ],
@@ -113,7 +120,7 @@
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
-   "constellation": "Se1",
+   "constellation": "Ser",
    "source": "OpenNGC"
   },
   {
@@ -122,6 +129,7 @@
    "noms_communs": [
     "Butterfly Cluster"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 6405"
    ],
@@ -146,6 +154,7 @@
    "noms_communs": [
     "Ptolemy's Cluster"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 6475"
    ],
@@ -170,12 +179,15 @@
    "noms_communs": [
     "Lagoon Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de la Lagune"
+   ],
    "alias": [
     "NGC 6523",
     "NGC 6533"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 18.06146,
    "declinaison_deg": -24.3802,
    "magnitude": 5.8,
@@ -187,12 +199,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m9",
    "nom": "M9",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6333"
    ],
@@ -215,6 +228,7 @@
    "id": "m10",
    "nom": "M10",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6254"
    ],
@@ -240,6 +254,9 @@
     "Amas de l'Ecu de Sobieski",
     "Wild Duck Cluster"
    ],
+   "noms_fr": [
+    "Amas du Canard sauvage"
+   ],
    "alias": [
     "NGC 6705"
    ],
@@ -256,12 +273,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sct",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m12",
    "nom": "M12",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6218"
    ],
@@ -286,6 +304,9 @@
    "noms_communs": [
     "Hercules Globular Cluster"
    ],
+   "noms_fr": [
+    "Grand amas d'Hercule"
+   ],
    "alias": [
     "NGC 6205"
    ],
@@ -302,12 +323,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Her",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m14",
    "nom": "M14",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6402"
    ],
@@ -329,7 +351,10 @@
   {
    "id": "m15",
    "nom": "M15",
-   "noms_communs": [],
+   "noms_communs": [
+    "Great Pegasus Cluster"
+   ],
+   "noms_fr": [],
    "alias": [
     "NGC 7078"
    ],
@@ -346,7 +371,7 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Peg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m16",
@@ -354,38 +379,45 @@
    "noms_communs": [
     "Eagle Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de l'Aigle"
+   ],
    "alias": [
     "NGC 6611"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "amas_et_nebuleuse",
    "ascension_droite_h": 18.31338,
    "declinaison_deg": -13.8072,
    "magnitude": 6.0,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": [
-    120.0,
-    25.0
+    35.0,
+    28.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
-   "constellation": "Se2",
-   "source": "OpenNGC"
+   "constellation": "Ser",
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m17",
    "nom": "M17",
    "noms_communs": [
+    "Omega Nebula",
+    "Swan Nebula",
     "Checkmark Nebula",
     "Lobster Nebula",
-    "Swan Nebula",
     "omega Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse Oméga"
    ],
    "alias": [
     "NGC 6618"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 18.34642,
    "declinaison_deg": -16.1715,
    "magnitude": 7.0,
@@ -397,12 +429,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m18",
    "nom": "M18",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6613"
    ],
@@ -425,6 +458,7 @@
    "id": "m19",
    "nom": "M19",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6273"
    ],
@@ -449,11 +483,14 @@
    "noms_communs": [
     "Trifid Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse Trifide"
+   ],
    "alias": [
     "NGC 6514"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 18.04503,
    "declinaison_deg": -22.9719,
    "magnitude": 8.5,
@@ -465,12 +502,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m21",
    "nom": "M21",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6531"
    ],
@@ -492,7 +530,10 @@
   {
    "id": "m22",
    "nom": "M22",
-   "noms_communs": [],
+   "noms_communs": [
+    "Sagittarius Cluster"
+   ],
+   "noms_fr": [],
    "alias": [
     "NGC 6656"
    ],
@@ -509,12 +550,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sgr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m23",
    "nom": "M23",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6494"
    ],
@@ -539,6 +581,7 @@
    "noms_communs": [
     "Small Sgr Star Cloud"
    ],
+   "noms_fr": [],
    "alias": [
     "IC 4715"
    ],
@@ -561,6 +604,7 @@
    "id": "m25",
    "nom": "M25",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "IC 4725"
    ],
@@ -583,6 +627,7 @@
    "id": "m26",
    "nom": "M26",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6694"
    ],
@@ -607,6 +652,9 @@
    "noms_communs": [
     "Dumbbell Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de l'Haltère"
+   ],
    "alias": [
     "NGC 6853"
    ],
@@ -623,12 +671,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Vul",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m28",
    "nom": "M28",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6626"
    ],
@@ -651,6 +700,7 @@
    "id": "m29",
    "nom": "M29",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6913"
    ],
@@ -673,6 +723,7 @@
    "id": "m30",
    "nom": "M30",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 7099"
    ],
@@ -697,6 +748,9 @@
    "noms_communs": [
     "Andromeda Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie d'Andromède"
+   ],
    "alias": [
     "NGC 224"
    ],
@@ -713,12 +767,13 @@
    "angle_position_deg": 35,
    "brillance_surface": 23.63,
    "constellation": "And",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m32",
    "nom": "M32",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 221"
    ],
@@ -744,6 +799,9 @@
     "Triangulum Galaxy",
     "Triangulum Pinwheel"
    ],
+   "noms_fr": [
+    "Galaxie du Triangle"
+   ],
    "alias": [
     "NGC 598"
    ],
@@ -760,12 +818,13 @@
    "angle_position_deg": 23,
    "brillance_surface": 23.61,
    "constellation": "Tri",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m34",
    "nom": "M34",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 1039"
    ],
@@ -788,6 +847,7 @@
    "id": "m35",
    "nom": "M35",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2168"
    ],
@@ -810,6 +870,7 @@
    "id": "m36",
    "nom": "M36",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 1960"
    ],
@@ -832,6 +893,7 @@
    "id": "m37",
    "nom": "M37",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2099"
    ],
@@ -854,6 +916,7 @@
    "id": "m38",
    "nom": "M38",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 1912"
    ],
@@ -876,6 +939,7 @@
    "id": "m39",
    "nom": "M39",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 7092"
    ],
@@ -898,6 +962,7 @@
    "id": "m40",
    "nom": "M40",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [],
    "type": "etoile",
    "sous_type": "double",
@@ -915,6 +980,7 @@
    "id": "m41",
    "nom": "M41",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2287"
    ],
@@ -937,8 +1003,11 @@
    "id": "m42",
    "nom": "M42",
    "noms_communs": [
-    "Great Orion Nebula",
-    "Orion Nebula"
+    "Orion Nebula",
+    "Great Orion Nebula"
+   ],
+   "noms_fr": [
+    "Grande nébuleuse d'Orion"
    ],
    "alias": [
     "NGC 1976"
@@ -956,7 +1025,7 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m43",
@@ -964,6 +1033,7 @@
    "noms_communs": [
     "Mairan's Nebula"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 1982"
    ],
@@ -986,8 +1056,12 @@
    "id": "m44",
    "nom": "M44",
    "noms_communs": [
+    "Beehive Cluster",
     "Beehive",
     "Praesepe Cluster"
+   ],
+   "noms_fr": [
+    "Amas de la Crèche"
    ],
    "alias": [
     "NGC 2632"
@@ -1005,13 +1079,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cnc",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m45",
    "nom": "M45",
    "noms_communs": [
     "Pleiades"
+   ],
+   "noms_fr": [
+    "Pléiades"
    ],
    "alias": [
     "Mel022"
@@ -1029,12 +1106,13 @@
    "angle_position_deg": 90,
    "brillance_surface": null,
    "constellation": "Tau",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m46",
    "nom": "M46",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2437"
    ],
@@ -1057,6 +1135,7 @@
    "id": "m47",
    "nom": "M47",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2422",
     "NGC 2478"
@@ -1080,6 +1159,7 @@
    "id": "m48",
    "nom": "M48",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2548"
    ],
@@ -1102,6 +1182,7 @@
    "id": "m49",
    "nom": "M49",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4472"
    ],
@@ -1124,6 +1205,7 @@
    "id": "m50",
    "nom": "M50",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2323"
    ],
@@ -1148,6 +1230,9 @@
    "noms_communs": [
     "Whirlpool Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie du Tourbillon"
+   ],
    "alias": [
     "NGC 5194"
    ],
@@ -1164,12 +1249,13 @@
    "angle_position_deg": 163,
    "brillance_surface": 22.9,
    "constellation": "CVn",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m52",
    "nom": "M52",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 7654"
    ],
@@ -1192,6 +1278,7 @@
    "id": "m53",
    "nom": "M53",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 5024"
    ],
@@ -1214,6 +1301,7 @@
    "id": "m54",
    "nom": "M54",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6715"
    ],
@@ -1236,6 +1324,7 @@
    "id": "m55",
    "nom": "M55",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6809"
    ],
@@ -1258,6 +1347,7 @@
    "id": "m56",
    "nom": "M56",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6779"
    ],
@@ -1282,6 +1372,9 @@
    "noms_communs": [
     "Ring Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de l'Anneau"
+   ],
    "alias": [
     "NGC 6720"
    ],
@@ -1298,12 +1391,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Lyr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m58",
    "nom": "M58",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4579"
    ],
@@ -1326,6 +1420,7 @@
    "id": "m59",
    "nom": "M59",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4621"
    ],
@@ -1348,6 +1443,7 @@
    "id": "m60",
    "nom": "M60",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4649"
    ],
@@ -1370,6 +1466,7 @@
    "id": "m61",
    "nom": "M61",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4303"
    ],
@@ -1392,6 +1489,7 @@
    "id": "m62",
    "nom": "M62",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6266"
    ],
@@ -1416,6 +1514,9 @@
    "noms_communs": [
     "Sunflower Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie du Tournesol"
+   ],
    "alias": [
     "NGC 5055"
    ],
@@ -1432,7 +1533,7 @@
    "angle_position_deg": 103,
    "brillance_surface": 23.04,
    "constellation": "CVn",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m64",
@@ -1440,6 +1541,9 @@
    "noms_communs": [
     "Black Eye Galaxy",
     "Evil Eye Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie de l'Œil noir"
    ],
    "alias": [
     "NGC 4826"
@@ -1457,12 +1561,17 @@
    "angle_position_deg": 114,
    "brillance_surface": 22.68,
    "constellation": "Com",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m65",
    "nom": "M65",
-   "noms_communs": [],
+   "noms_communs": [
+    "Leo Triplet"
+   ],
+   "noms_fr": [
+    "Triplet du Lion"
+   ],
    "alias": [
     "NGC 3623"
    ],
@@ -1479,12 +1588,17 @@
    "angle_position_deg": 173,
    "brillance_surface": 22.73,
    "constellation": "Leo",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m66",
    "nom": "M66",
-   "noms_communs": [],
+   "noms_communs": [
+    "Leo Triplet"
+   ],
+   "noms_fr": [
+    "Triplet du Lion"
+   ],
    "alias": [
     "NGC 3627"
    ],
@@ -1501,12 +1615,13 @@
    "angle_position_deg": 168,
    "brillance_surface": 22.96,
    "constellation": "Leo",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m67",
    "nom": "M67",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2682"
    ],
@@ -1529,6 +1644,7 @@
    "id": "m68",
    "nom": "M68",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4590"
    ],
@@ -1551,6 +1667,7 @@
    "id": "m69",
    "nom": "M69",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6634",
     "NGC 6637"
@@ -1574,6 +1691,7 @@
    "id": "m70",
    "nom": "M70",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6681"
    ],
@@ -1596,6 +1714,7 @@
    "id": "m71",
    "nom": "M71",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6838",
     "NGC 6839"
@@ -1619,6 +1738,7 @@
    "id": "m72",
    "nom": "M72",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6981"
    ],
@@ -1641,11 +1761,12 @@
    "id": "m73",
    "nom": "M73",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6994"
    ],
    "type": "amas_ouvert",
-   "sous_type": "nuage_stellaire",
+   "sous_type": "asterisme",
    "ascension_droite_h": 20.98221,
    "declinaison_deg": -12.6355,
    "magnitude": 8.9,
@@ -1659,7 +1780,12 @@
   {
    "id": "m74",
    "nom": "M74",
-   "noms_communs": [],
+   "noms_communs": [
+    "Phantom Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie du Fantôme"
+   ],
    "alias": [
     "NGC 628"
    ],
@@ -1676,12 +1802,13 @@
    "angle_position_deg": 87,
    "brillance_surface": 23.37,
    "constellation": "Psc",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m75",
    "nom": "M75",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6864"
    ],
@@ -1708,6 +1835,7 @@
     "Cork Nebula",
     "Little Dumbbell Nebula"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 650",
     "NGC 651"
@@ -1730,7 +1858,10 @@
   {
    "id": "m77",
    "nom": "M77",
-   "noms_communs": [],
+   "noms_communs": [
+    "Cetus A"
+   ],
+   "noms_fr": [],
    "alias": [
     "NGC 1068"
    ],
@@ -1747,12 +1878,13 @@
    "angle_position_deg": 12,
    "brillance_surface": 22.35,
    "constellation": "Cet",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m78",
    "nom": "M78",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2068"
    ],
@@ -1775,6 +1907,7 @@
    "id": "m79",
    "nom": "M79",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 1904"
    ],
@@ -1797,6 +1930,7 @@
    "id": "m80",
    "nom": "M80",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6093"
    ],
@@ -1821,6 +1955,9 @@
    "noms_communs": [
     "Bode's Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie de Bode"
+   ],
    "alias": [
     "NGC 3031"
    ],
@@ -1837,13 +1974,16 @@
    "angle_position_deg": 157,
    "brillance_surface": 22.78,
    "constellation": "UMa",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m82",
    "nom": "M82",
    "noms_communs": [
     "Cigar Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie du Cigare"
    ],
    "alias": [
     "NGC 3034"
@@ -1861,13 +2001,16 @@
    "angle_position_deg": 66,
    "brillance_surface": 22.22,
    "constellation": "UMa",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m83",
    "nom": "M83",
    "noms_communs": [
     "Southern Pinwheel Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie du Moulinet austral"
    ],
    "alias": [
     "NGC 5236"
@@ -1885,12 +2028,17 @@
    "angle_position_deg": 45,
    "brillance_surface": 22.2,
    "constellation": "Hya",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m84",
    "nom": "M84",
-   "noms_communs": [],
+   "noms_communs": [
+    "Markarian's Chain"
+   ],
+   "noms_fr": [
+    "Chaîne de Markarian"
+   ],
    "alias": [
     "NGC 4374"
    ],
@@ -1907,12 +2055,13 @@
    "angle_position_deg": 133,
    "brillance_surface": 23.23,
    "constellation": "Vir",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m85",
    "nom": "M85",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4382"
    ],
@@ -1934,7 +2083,12 @@
   {
    "id": "m86",
    "nom": "M86",
-   "noms_communs": [],
+   "noms_communs": [
+    "Markarian's Chain"
+   ],
+   "noms_fr": [
+    "Chaîne de Markarian"
+   ],
    "alias": [
     "NGC 4406"
    ],
@@ -1951,14 +2105,16 @@
    "angle_position_deg": 128,
    "brillance_surface": 23.9,
    "constellation": "Vir",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m87",
    "nom": "M87",
    "noms_communs": [
+    "Virgo A",
     "Virgo Galaxy"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 4486"
    ],
@@ -1975,12 +2131,13 @@
    "angle_position_deg": 153,
    "brillance_surface": 22.79,
    "constellation": "Vir",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m88",
    "nom": "M88",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4501"
    ],
@@ -2003,6 +2160,7 @@
    "id": "m89",
    "nom": "M89",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4552"
    ],
@@ -2025,6 +2183,7 @@
    "id": "m90",
    "nom": "M90",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4569"
    ],
@@ -2047,6 +2206,7 @@
    "id": "m91",
    "nom": "M91",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4548"
    ],
@@ -2069,6 +2229,7 @@
    "id": "m92",
    "nom": "M92",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6341"
    ],
@@ -2091,6 +2252,7 @@
    "id": "m93",
    "nom": "M93",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 2447"
    ],
@@ -2113,6 +2275,7 @@
    "id": "m94",
    "nom": "M94",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4736"
    ],
@@ -2135,6 +2298,7 @@
    "id": "m95",
    "nom": "M95",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 3351"
    ],
@@ -2157,6 +2321,7 @@
    "id": "m96",
    "nom": "M96",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 3368"
    ],
@@ -2181,6 +2346,9 @@
    "noms_communs": [
     "Owl Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse du Hibou"
+   ],
    "alias": [
     "NGC 3587"
    ],
@@ -2197,12 +2365,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "UMa",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m98",
    "nom": "M98",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4192"
    ],
@@ -2228,6 +2397,7 @@
     "Coma Pinwheel",
     "Virgo Cluster Pinwheel"
    ],
+   "noms_fr": [],
    "alias": [
     "NGC 4254"
    ],
@@ -2250,6 +2420,7 @@
    "id": "m100",
    "nom": "M100",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4321"
    ],
@@ -2271,7 +2442,12 @@
   {
    "id": "m101",
    "nom": "M101",
-   "noms_communs": [],
+   "noms_communs": [
+    "Pinwheel Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie du Moulinet"
+   ],
    "alias": [
     "NGC 5457"
    ],
@@ -2288,12 +2464,13 @@
    "angle_position_deg": 28,
    "brillance_surface": 23.97,
    "constellation": "UMa",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m103",
    "nom": "M103",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 581"
    ],
@@ -2318,6 +2495,9 @@
    "noms_communs": [
     "Sombrero Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie du Sombrero"
+   ],
    "alias": [
     "NGC 4594"
    ],
@@ -2334,12 +2514,13 @@
    "angle_position_deg": 90,
    "brillance_surface": 22.26,
    "constellation": "Vir",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "m105",
    "nom": "M105",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 3379"
    ],
@@ -2362,6 +2543,7 @@
    "id": "m106",
    "nom": "M106",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 4258"
    ],
@@ -2384,6 +2566,7 @@
    "id": "m107",
    "nom": "M107",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 6171"
    ],
@@ -2406,6 +2589,7 @@
    "id": "m108",
    "nom": "M108",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 3556"
    ],
@@ -2428,6 +2612,7 @@
    "id": "m109",
    "nom": "M109",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 3992"
    ],
@@ -2450,6 +2635,7 @@
    "id": "m110",
    "nom": "M110",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "NGC 205"
    ],
@@ -2471,7 +2657,12 @@
   {
    "id": "ic1396",
    "nom": "IC 1396",
-   "noms_communs": [],
+   "noms_communs": [
+    "Elephant's Trunk Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Trompe d'éléphant"
+   ],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "amas_et_nebuleuse",
@@ -2480,18 +2671,23 @@
    "magnitude": null,
    "bande_magnitude": null,
    "taille_apparente_arcmin": [
-    14.0,
-    4.0
+    170.0,
+    140.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cep",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic1805",
    "nom": "IC 1805",
-   "noms_communs": [],
+   "noms_communs": [
+    "Heart Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse du Cœur"
+   ],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "amas_et_nebuleuse",
@@ -2500,18 +2696,23 @@
    "magnitude": 6.5,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": [
-    60.0,
-    60.0
+    150.0,
+    150.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic1848",
    "nom": "IC 1848",
-   "noms_communs": [],
+   "noms_communs": [
+    "Soul Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de l'Âme"
+   ],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "amas_et_nebuleuse",
@@ -2520,13 +2721,13 @@
    "magnitude": 6.5,
    "bande_magnitude": "V",
    "taille_apparente_arcmin": [
-    40.0,
-    10.0
+    150.0,
+    75.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic2602",
@@ -2534,6 +2735,7 @@
    "noms_communs": [
     "tet Car Cluster"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 102"
    ],
@@ -2556,6 +2758,7 @@
    "id": "ic342",
    "nom": "IC 342",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 5"
    ],
@@ -2580,11 +2783,14 @@
    "noms_communs": [
     "Flaming Star Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de l'Étoile flamboyante"
+   ],
    "alias": [
     "Caldwell 31"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 5.27486,
    "declinaison_deg": 34.3562,
    "magnitude": 10.0,
@@ -2596,15 +2802,20 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic410",
    "nom": "IC 410",
-   "noms_communs": [],
+   "noms_communs": [
+    "Tadpoles Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse des Têtards"
+   ],
    "alias": [],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 5.37833,
    "declinaison_deg": 33.3667,
    "magnitude": null,
@@ -2616,14 +2827,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aur",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic434",
    "nom": "IC 434",
    "noms_communs": [
-    "Flame Nebula",
+    "Horsehead Nebula",
     "Orion B"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Tête de Cheval"
    ],
    "alias": [],
    "type": "nebuleuse",
@@ -2639,13 +2853,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic443",
    "nom": "IC 443",
    "noms_communs": [
+    "Jellyfish Nebula",
     "Gem A"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Méduse"
    ],
    "alias": [],
    "type": "nebuleuse",
@@ -2661,12 +2879,15 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Gem",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic4592",
    "nom": "IC 4592",
-   "noms_communs": [],
+   "noms_communs": [
+    "Blue Horsehead Nebula"
+   ],
+   "noms_fr": [],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "reflexion",
@@ -2681,13 +2902,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Sco",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ic5070",
    "nom": "IC 5070",
    "noms_communs": [
     "Pelican Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse du Pélican"
    ],
    "alias": [],
    "type": "nebuleuse",
@@ -2703,14 +2927,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc104",
    "nom": "NGC 104",
    "noms_communs": [
+    "47 Tucanae",
     "47 Tuc Cluster"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 106"
    ],
@@ -2727,12 +2953,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Tuc",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc1333",
    "nom": "NGC 1333",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "amas_et_nebuleuse",
@@ -2755,9 +2982,12 @@
    "noms_communs": [
     "California Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse Californie"
+   ],
    "alias": [],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 4.05401,
    "declinaison_deg": 36.3675,
    "magnitude": 5.0,
@@ -2769,13 +2999,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc1909",
    "nom": "NGC 1909",
    "noms_communs": [
     "Witch Head Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Tête de Sorcière"
    ],
    "alias": [
     "IC 2118"
@@ -2793,7 +3026,7 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Eri",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc1977",
@@ -2801,6 +3034,7 @@
    "noms_communs": [
     "Running Man Nebula"
    ],
+   "noms_fr": [],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "amas_et_nebuleuse",
@@ -2820,10 +3054,15 @@
   {
    "id": "ngc2024",
    "nom": "NGC 2024",
-   "noms_communs": [],
+   "noms_communs": [
+    "Flame Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Flamme"
+   ],
    "alias": [],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 5.69516,
    "declinaison_deg": -1.8563,
    "magnitude": null,
@@ -2835,17 +3074,21 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ori",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc2237",
    "nom": "NGC 2237",
    "noms_communs": [
+    "Rosette Nebula",
     "Rosette A"
+   ],
+   "noms_fr": [
+    "Nébuleuse de la Rosette"
    ],
    "alias": [],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 6.51517,
    "declinaison_deg": 5.0492,
    "magnitude": null,
@@ -2857,12 +3100,15 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc2239",
    "nom": "NGC 2239",
-   "noms_communs": [],
+   "noms_communs": [
+    "Rosette Cluster"
+   ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 50",
     "NGC 2244"
@@ -2880,13 +3126,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc2264",
    "nom": "NGC 2264",
    "noms_communs": [
+    "Cone Nebula",
     "Christmas Tree Cluster"
+   ],
+   "noms_fr": [
+    "Nébuleuse du Cône"
    ],
    "alias": [],
    "type": "nebuleuse",
@@ -2902,12 +3152,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Mon",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc2359",
    "nom": "NGC 2359",
-   "noms_communs": [],
+   "noms_communs": [
+    "Thor's Helmet"
+   ],
+   "noms_fr": [
+    "Casque de Thor"
+   ],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "emission",
@@ -2922,7 +3177,7 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "CMa",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc2392",
@@ -2930,6 +3185,7 @@
    "noms_communs": [
     "Eskimo Nebula"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 39"
    ],
@@ -2952,6 +3208,7 @@
    "id": "ngc2403",
    "nom": "NGC 2403",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 7"
    ],
@@ -2974,8 +3231,12 @@
    "id": "ngc253",
    "nom": "NGC 253",
    "noms_communs": [
+    "Sculptor Galaxy",
     "Sculptor Filament",
     "Silver Coin"
+   ],
+   "noms_fr": [
+    "Galaxie du Sculpteur"
    ],
    "alias": [
     "Caldwell 65"
@@ -2984,8 +3245,8 @@
    "sous_type": null,
    "ascension_droite_h": 0.79253,
    "declinaison_deg": -25.2882,
-   "magnitude": 11.11,
-   "bande_magnitude": "V",
+   "magnitude": 7.94,
+   "bande_magnitude": "B",
    "taille_apparente_arcmin": [
     26.79,
     4.58
@@ -2993,12 +3254,15 @@
    "angle_position_deg": 53,
    "brillance_surface": 22.42,
    "constellation": "Scl",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc281",
    "nom": "NGC 281",
-   "noms_communs": [],
+   "noms_communs": [
+    "Pacman Nebula"
+   ],
+   "noms_fr": [],
    "alias": [
     "IC 11"
    ],
@@ -3015,12 +3279,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc300",
    "nom": "NGC 300",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 70"
    ],
@@ -3046,6 +3311,9 @@
     "Carina Nebula",
     "eta Car Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de la Carène"
+   ],
    "alias": [
     "Caldwell 92"
    ],
@@ -3062,12 +3330,18 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Car",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc3628",
    "nom": "NGC 3628",
-   "noms_communs": [],
+   "noms_communs": [
+    "Hamburger Galaxy",
+    "Leo Triplet"
+   ],
+   "noms_fr": [
+    "Triplet du Lion"
+   ],
    "alias": [],
    "type": "galaxie",
    "sous_type": null,
@@ -3082,13 +3356,16 @@
    "angle_position_deg": 104,
    "brillance_surface": 23.13,
    "constellation": "Leo",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc4565",
    "nom": "NGC 4565",
    "noms_communs": [
     "Needle Galaxy"
+   ],
+   "noms_fr": [
+    "Galaxie de l'Aiguille"
    ],
    "alias": [
     "Caldwell 38"
@@ -3106,7 +3383,7 @@
    "angle_position_deg": 135,
    "brillance_surface": 23.75,
    "constellation": "Com",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc457",
@@ -3114,6 +3391,7 @@
    "noms_communs": [
     "Owl Cluster"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 13"
    ],
@@ -3138,6 +3416,9 @@
    "noms_communs": [
     "Whale Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie de la Baleine"
+   ],
    "alias": [
     "Caldwell 32"
    ],
@@ -3154,7 +3435,7 @@
    "angle_position_deg": 86,
    "brillance_surface": 22.44,
    "constellation": "CVn",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc5128",
@@ -3162,6 +3443,7 @@
    "noms_communs": [
     "Centaurus A"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 77"
    ],
@@ -3186,6 +3468,7 @@
    "noms_communs": [
     "Omega Centauri"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 80"
    ],
@@ -3208,6 +3491,7 @@
    "id": "ngc55",
    "nom": "NGC 55",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 72"
    ],
@@ -3229,7 +3513,10 @@
   {
    "id": "ngc5907",
    "nom": "NGC 5907",
-   "noms_communs": [],
+   "noms_communs": [
+    "Splinter Galaxy"
+   ],
+   "noms_fr": [],
    "alias": [
     "NGC 5906"
    ],
@@ -3246,7 +3533,7 @@
    "angle_position_deg": 156,
    "brillance_surface": 23.6,
    "constellation": "Dra",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc6188",
@@ -3254,9 +3541,10 @@
    "noms_communs": [
     "Rim Nebula"
    ],
+   "noms_fr": [],
    "alias": [],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "emission",
    "ascension_droite_h": 16.66829,
    "declinaison_deg": -48.6623,
    "magnitude": null,
@@ -3268,13 +3556,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Ara",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc6543",
    "nom": "NGC 6543",
    "noms_communs": [
     "Cat's Eye Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de l'Œil de Chat"
    ],
    "alias": [
     "Caldwell 6"
@@ -3292,12 +3583,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Dra",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc663",
    "nom": "NGC 663",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 10"
    ],
@@ -3322,6 +3614,7 @@
    "noms_communs": [
     "Blinking Planetary"
    ],
+   "noms_fr": [],
    "alias": [
     "Caldwell 15"
    ],
@@ -3346,6 +3639,9 @@
    "noms_communs": [
     "Crescent Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse du Croissant"
+   ],
    "alias": [
     "Caldwell 27"
    ],
@@ -3362,12 +3658,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc6914",
    "nom": "NGC 6914",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [],
    "type": "nebuleuse",
    "sous_type": "reflexion",
@@ -3390,6 +3687,9 @@
    "noms_communs": [
     "Fireworks Galaxy"
    ],
+   "noms_fr": [
+    "Galaxie du Feu d'artifice"
+   ],
    "alias": [
     "Caldwell 12"
    ],
@@ -3406,15 +3706,19 @@
    "angle_position_deg": 52,
    "brillance_surface": 23.73,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc6960",
    "nom": "NGC 6960",
    "noms_communs": [
+    "Western Veil",
+    "Witch's Broom",
     "Veil Nebula",
-    "Filamentary Nebula",
-    "Western Veil"
+    "Filamentary Nebula"
+   ],
+   "noms_fr": [
+    "Dentelles du Cygne (ouest)"
    ],
    "alias": [
     "Caldwell 34"
@@ -3426,13 +3730,13 @@
    "magnitude": 7.0,
    "bande_magnitude": "B",
    "taille_apparente_arcmin": [
-    210.0,
-    160.0
+    70.0,
+    6.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc6992",
@@ -3440,6 +3744,9 @@
    "noms_communs": [
     "Eastern Veil",
     "Network Nebula"
+   ],
+   "noms_fr": [
+    "Dentelles du Cygne (est)"
    ],
    "alias": [
     "Caldwell 33"
@@ -3457,13 +3764,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc7000",
    "nom": "NGC 7000",
    "noms_communs": [
     "North America Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de l'Amérique du Nord"
    ],
    "alias": [
     "Caldwell 20"
@@ -3476,12 +3786,12 @@
    "bande_magnitude": "B",
    "taille_apparente_arcmin": [
     120.0,
-    30.0
+    100.0
    ],
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cyg",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc7023",
@@ -3489,11 +3799,14 @@
    "noms_communs": [
     "Iris Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de l'Iris"
+   ],
    "alias": [
     "Caldwell 4"
    ],
    "type": "nebuleuse",
-   "sous_type": null,
+   "sous_type": "reflexion",
    "ascension_droite_h": 21.02656,
    "declinaison_deg": 68.1696,
    "magnitude": 7.2,
@@ -3505,13 +3818,16 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cep",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc7293",
    "nom": "NGC 7293",
    "noms_communs": [
     "Helix Nebula"
+   ],
+   "noms_fr": [
+    "Nébuleuse de l'Hélice"
    ],
    "alias": [
     "Caldwell 63"
@@ -3529,12 +3845,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Aqr",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc7331",
    "nom": "NGC 7331",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 30"
    ],
@@ -3557,6 +3874,7 @@
    "id": "ngc752",
    "nom": "NGC 752",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 28"
    ],
@@ -3581,6 +3899,9 @@
    "noms_communs": [
     "Bubble Nebula"
    ],
+   "noms_fr": [
+    "Nébuleuse de la Bulle"
+   ],
    "alias": [
     "Caldwell 11"
    ],
@@ -3597,12 +3918,15 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc7789",
    "nom": "NGC 7789",
-   "noms_communs": [],
+   "noms_communs": [
+    "Caroline's Rose"
+   ],
+   "noms_fr": [],
    "alias": [],
    "type": "amas_ouvert",
    "sous_type": null,
@@ -3617,13 +3941,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Cas",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc869",
    "nom": "NGC 869",
    "noms_communs": [
+    "Double Cluster",
     "h Persei Cluster"
+   ],
+   "noms_fr": [
+    "Double amas de Persée"
    ],
    "alias": [],
    "type": "amas_ouvert",
@@ -3639,13 +3967,17 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc884",
    "nom": "NGC 884",
    "noms_communs": [
+    "Double Cluster",
     "chi Persei Cluster"
+   ],
+   "noms_fr": [
+    "Double amas de Persée"
    ],
    "alias": [],
    "type": "amas_ouvert",
@@ -3661,12 +3993,13 @@
    "angle_position_deg": null,
    "brillance_surface": null,
    "constellation": "Per",
-   "source": "OpenNGC"
+   "source": "OpenNGC ; noms usuels et dimensions complétés à la main"
   },
   {
    "id": "ngc891",
    "nom": "NGC 891",
    "noms_communs": [],
+   "noms_fr": [],
    "alias": [
     "Caldwell 23"
    ],

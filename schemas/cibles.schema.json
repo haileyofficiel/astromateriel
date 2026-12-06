@@ -43,6 +43,13 @@
               "type": "string"
             }
           },
+          "noms_fr": {
+            "description": "Noms d'usage en français, affichés en tête quand l'interface est en français.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "alias": {
             "type": "array",
             "items": {

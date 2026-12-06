@@ -1,7 +1,12 @@
 // Service worker : fonctionnement hors ligne (terrain sans réseau).
-// Pré-cache de l'application et des données, puis « stale-while-revalidate » pour les fichiers du site.
-// Les requêtes vers d'autres domaines (météo) ne sont jamais mises en cache.
-const VERSION = 'astromateriel-v8';
+//
+// Toute l'application et ses données sont pré-cachées d'un bloc, puis servies depuis ce cache : une page ne
+// mélange donc jamais des modules de deux versions. Une nouvelle version s'installe en arrière-plan et prend la
+// main au prochain lancement, ou tout de suite si l'utilisateur accepte le rechargement proposé par la page.
+// VERSION est une empreinte du contenu, écrite par scripts/build/maj-sw.mjs (un test vérifie qu'elle est à jour).
+// Les requêtes vers d'autres domaines (météo, fonds de carte, relevés du ciel) ne passent pas par ce cache.
+const PREFIXE = 'astromateriel-';
+const VERSION = 'astromateriel-aa83204c1e52';
 const FICHIERS = [
   './',
   './index.html',
@@ -76,24 +81,30 @@ const FICHIERS = [
 ];
 
 self.addEventListener('install', (ev) => {
-  ev.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+  // « reload » : on ne se fie pas au cache HTTP du navigateur, qui pourrait rendre d'anciens fichiers.
+  // addAll est tout ou rien : si un fichier manque, l'ancienne version reste en service, intacte.
+  ev.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS.map((u) => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (ev) => {
+  // Le domaine github.io est partagé avec d'autres sites : on ne supprime que nos propres anciens caches.
   ev.waitUntil(caches.keys()
-    .then((cles) => Promise.all(cles.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((cles) => Promise.all(cles.filter((k) => k.startsWith(PREFIXE) && k !== VERSION).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
+});
+
+// La page demande l'activation immédiate quand l'utilisateur accepte de recharger.
+self.addEventListener('message', (ev) => {
+  if (ev.data === 'activer') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (ev) => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   ev.respondWith(caches.open(VERSION).then(async (cache) => {
-    const enCache = await cache.match(req, { ignoreSearch: true });
-    const reseau = fetch(req).then((rep) => {
-      if (rep.ok) cache.put(req, rep.clone());
-      return rep;
-    }).catch(() => enCache || cache.match('./index.html'));
-    return enCache || reseau;
+    // Ouverture de l'application (toute adresse du site) : la page d'accueil du cache.
+    if (req.mode === 'navigate') return (await cache.match('./index.html')) || fetch(req);
+    // Les paramètres d'adresse (?v=…) ne changent pas le fichier servi.
+    return (await cache.match(req, { ignoreSearch: true })) || fetch(req);
   }));
 });

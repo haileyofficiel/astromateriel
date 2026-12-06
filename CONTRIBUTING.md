@@ -22,10 +22,29 @@ Le catalogue est un ensemble de fichiers JSON versionnés : une contribution est
 
 Revue trimestrielle des fiches, et ajout à chaque nouvelle sortie de matériel. Lors d'une revue, mettez à jour `date_verification` même si les valeurs n'ont pas changé.
 
-## Régénérer les catalogues d'objets
+## Fichiers générés : ne pas les modifier à la main
 
-`scripts/build/extract_targets.py` régénère `data/targets/deep-sky.json` et `stars.json` à partir de la base OpenNGC (paquet `pyongc`) et du catalogue d'étoiles de PyEphem :
+Ces fichiers sont produits par des scripts ; une correction se fait dans le script (ou dans sa table), puis on régénère :
+
+| Fichier | Script | Sources à fournir |
+|---|---|---|
+| `data/targets/deep-sky.json`, `stars.json` | `scripts/build/extract_targets.py` | base `ongc.db` du paquet `pyongc`, `ephem/stars.py` de PyEphem |
+| `data/targets/openngc.json`, `nebuleuses-amas.json`, `etoiles-hipparcos.json` | `scripts/build/extract_catalogues.py` | `NGC.csv`, `addendum.csv` (OpenNGC), `catalog.txt`, `names.dat` (Stellarium), `stars.6.json`, `starnames.json` (d3-celestial) |
+| `data/equipment/cameras-catalogue.json`, `telescopes-catalogue.json`, `montures-catalogue.json`, `objectifs-lensfun.json` | `scripts/build/generer_materiel.py` | dossier des fichiers XML de Lensfun |
+| `sw.js` (liste de pré-cache et version) | `npm run sw` | — |
 
 ```bash
 python3 -I scripts/build/extract_targets.py chemin/vers/ongc.db chemin/vers/ephem/stars.py data/targets
 ```
+
+```bash
+python3 -I scripts/build/extract_catalogues.py chemin/vers/sources data/targets
+```
+
+```bash
+python3 -I scripts/build/generer_materiel.py chemin/vers/lensfun/data/db
+```
+
+Les noms français, les noms d'usage manquants et les dimensions corrigées des grandes nébuleuses de la sélection sont dans la table `COMPLEMENTS` de `extract_targets.py`. Les valeurs des caméras, télescopes et montures générés sont dans les tables de `generer_materiel.py`. Les fichiers saisis à la main (`cameras.json`, `telescopes.json`, `objectifs.json`…) se modifient directement.
+
+Après toute modification d'un fichier servi (`js/`, `css/`, `data/`, `index.html`…), lancez `npm run sw` puis `npm run check`.

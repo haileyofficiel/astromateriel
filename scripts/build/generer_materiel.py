@@ -1,7 +1,7 @@
 """Catalogue de matériel élargi.
 
 - Caméras astro : générées à partir d'une table des capteurs (dimensions, pixels, puits, bruit de lecture,
-  CAN) et de la liste des modèles qui les utilisent (ZWO, QHYCCD, Player One, SVBony, ToupTek, Altair,
+  CAN) et de la liste des modèles qui les utilisent (ZWO, QHYCCD, Player One, SVBONY, ToupTek, Altair,
   Atik, Moravian, SBIG).
 - Boîtiers photo (reflex et hybrides), télescopes et montures : tables saisies depuis les fiches techniques.
 - Objectifs : base Lensfun (CC-BY-SA 3.0), focale, ouverture et monture extraites du nom du modèle.
@@ -11,7 +11,7 @@ pas régénérés.
 
 Usage : python3 -I scripts/build/generer_materiel.py <dossier_lensfun_xml>
 """
-import glob, json, os, re, sys
+import glob, json, os, re, sys, unicodedata
 import xml.etree.ElementTree as ET
 
 racine = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -26,15 +26,20 @@ for f in sorted(os.listdir(dossier)):
             existants[e['id']] = e
 ids = set(existants)
 
+def translitterer(s):
+    """« Voigtländer » → « Voigtlander », « Görlitz » → « Gorlitz » : les identifiants restent lisibles."""
+    s = s.replace('ß', 'ss').replace('×', 'x').replace('–', '-')
+    return ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
+
 def slug(*parts):
-    s = ' '.join(parts).lower()
+    s = translitterer(' '.join(parts)).lower()
     s = s.replace('+', 'plus').replace('/', '-').replace('.', '')
     s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
     return s
 
 SITES = {
     'ZWO': 'https://www.zwoastro.com', 'QHYCCD': 'https://www.qhyccd.com', 'Player One': 'https://player-one-astronomy.com',
-    'SVBony': 'https://www.svbony.com', 'ToupTek': 'https://www.touptekastro.com', 'Altair': 'https://www.altairastro.com',
+    'SVBONY': 'https://www.svbony.com', 'ToupTek': 'https://www.touptekastro.com', 'Altair': 'https://www.altairastro.com',
     'Atik': 'https://www.atik-cameras.com', 'Moravian': 'https://www.gxccd.com', 'SBIG': 'https://diffractionlimited.com',
     'Canon': 'https://www.canon.fr', 'Nikon': 'https://www.nikon.fr', 'Sony': 'https://www.sony.fr', 'Fujifilm': 'https://www.fujifilm-x.com',
     'Panasonic': 'https://www.panasonic.com', 'OM System': 'https://explore.omsystem.com', 'Olympus': 'https://explore.omsystem.com',
@@ -74,7 +79,8 @@ CAPTEURS = {
     'IMX071': (23.6, 15.6, 4944, 3284, 46000, 2.3, 14, 'aps-c'),
     'IMX533': (11.31, 11.31, 3008, 3008, 50000, 1.0, 14, '1"'),
     'IMX294': (19.1, 13.0, 4144, 2822, 63700, 1.2, 14, '4/3"'),
-    'IMX492': (19.2, 12.9, 8288, 5644, 16000, 1.2, 12, '4/3"'),
+    # IMX492 : mode par défaut des caméras (binning 2 × 2 matériel, 4144 × 2822, 14 bits)
+    'IMX492': (19.2, 13.0, 4144, 2822, 66000, 1.2, 14, '4/3"'),
     'IMX269': (17.4, 13.0, 5280, 3956, 21000, 1.5, 12, '4/3"'),
     'MN34230': (17.7, 13.4, 4656, 3520, 20000, 1.2, 12, '4/3"'),
     'IMX183': (13.2, 8.8, 5496, 3672, 15000, 1.6, 12, '1"'),
@@ -92,9 +98,11 @@ CAPTEURS = {
     'IMX662': (5.6, 3.2, 1920, 1080, 38000, 0.7, 12, '1/2.8"'),
     'IMX462': (5.6, 3.2, 1920, 1080, 12000, 0.5, 12, '1/2.8"'),
     'IMX290': (5.6, 3.2, 1920, 1080, 14600, 1.0, 12, '1/2.8"'),
-    'IMX715': (5.57, 3.13, 3840, 2160, 10000, 0.8, 12, '1/2.8"'),
+    'IMX715': (5.57, 3.13, 3840, 2160, 5700, 0.8, 12, '1/2.8"'),
     'IMX224': (4.9, 3.7, 1304, 976, 19200, 0.8, 12, '1/3"'),
     'AR0130': (4.8, 3.6, 1280, 960, 13000, 4.0, 12, '1/3"'),
+    'IMX225': (4.8, 3.6, 1280, 960, None, None, 12, '1/3"'),
+    'MT9M034': (4.8, 3.6, 1280, 960, None, None, 12, '1/3"'),
     'KAF-8300': (17.96, 13.52, 3326, 2504, 25500, 8.0, 16, '4/3"'),
     'ICX694': (12.5, 10.0, 2750, 2200, 18000, 5.0, 16, '1"'),
 }
@@ -157,7 +165,7 @@ CAMERAS_ASTRO = [
     ('QHYCCD', 'QHY5III178M', 'IMX178', True, False, 'entree', 2019, 'M42', 12.5, 150, None),
     ('QHYCCD', 'QHY5III174M', 'IMX174', True, False, 'moyen', 2019, 'M42', 12.5, 150, None),
     ('QHYCCD', 'QHY5III290M', 'IMX290', True, False, 'entree', 2019, '1.25"', None, 110, 'guidage'),
-    ('QHYCCD', 'QHY5L-II-M', 'AR0130', True, False, 'entree', 2014, '1.25"', None, 70, 'guidage'),
+    ('QHYCCD', 'QHY5L-II-M', 'MT9M034', True, False, 'entree', 2014, '1.25"', None, 70, 'guidage'),
     ('Player One', 'Poseidon-C Pro', 'IMX571', False, True, 'avance', 2022, 'M42', 17.5, 800, None),
     ('Player One', 'Poseidon-M Pro', 'IMX571', True, True, 'avance', 2022, 'M42', 17.5, 800, None),
     ('Player One', 'Zeus 455M Pro', 'IMX455', True, True, 'haut', 2023, 'M54', 17.5, 1100, None),
@@ -170,12 +178,12 @@ CAMERAS_ASTRO = [
     ('Player One', 'Mars-C II', 'IMX662', False, False, 'entree', 2022, 'M42', 12.5, 140, None),
     ('Player One', 'Mars-M', 'IMX290', True, False, 'entree', 2021, 'M42', 12.5, 140, None),
     ('Player One', 'Apollo-M MAX', 'IMX432', True, False, 'moyen', 2022, 'M42', 12.5, 200, None),
-    ('SVBony', 'SV605CC', 'IMX533', False, True, 'moyen', 2021, 'M42', 17.5, 630, None),
-    ('SVBony', 'SV605MC', 'IMX533', True, True, 'moyen', 2022, 'M42', 17.5, 630, None),
-    ('SVBony', 'SV405CC', 'IMX294', False, True, 'moyen', 2021, 'M42', 17.5, 630, None),
-    ('SVBony', 'SV705C', 'IMX585', False, False, 'entree', 2022, 'M42', 12.5, 140, None),
-    ('SVBony', 'SV905C', 'IMX462', False, False, 'entree', 2021, 'M42', 12.5, 100, None),
-    ('SVBony', 'SV305 Pro', 'IMX290', False, False, 'entree', 2020, '1.25"', None, 100, None),
+    ('SVBONY', 'SV605CC', 'IMX533', False, True, 'moyen', 2021, 'M42', 17.5, 630, None),
+    ('SVBONY', 'SV605MC', 'IMX533', True, True, 'moyen', 2022, 'M42', 17.5, 630, None),
+    ('SVBONY', 'SV405CC', 'IMX294', False, True, 'moyen', 2021, 'M42', 17.5, 630, None),
+    ('SVBONY', 'SV705C', 'IMX585', False, False, 'entree', 2022, 'M42', 12.5, 140, None),
+    ('SVBONY', 'SV905C', 'IMX225', False, False, 'entree', 2021, 'M42', 12.5, 100, None),
+    ('SVBONY', 'SV305 Pro', 'IMX290', False, False, 'entree', 2020, '1.25"', None, 100, None),
     ('ToupTek', 'ATR2600C', 'IMX571', False, True, 'avance', 2021, 'M42', 17.5, 900, None),
     ('ToupTek', 'ATR2600M', 'IMX571', True, True, 'avance', 2021, 'M42', 17.5, 900, None),
     ('ToupTek', 'ATR533C', 'IMX533', False, True, 'moyen', 2021, 'M42', 17.5, 700, None),
@@ -193,15 +201,15 @@ CAMERAS_ASTRO = [
 
 def camera_astro(marque, modele, cap, mono, froid, gamme, annee, cnx, tirage, poids, usage):
     w, hh, rx, ry, puits, rn, adc, fmt = CAPTEURS[cap]
-    marque_capt = 'Kodak/ON Semi' if cap.startswith('KAF') else 'Panasonic' if cap.startswith('MN') else 'Aptina' if cap.startswith('AR') else 'Sony'
+    marque_capt = 'Kodak/ON Semi' if cap.startswith('KAF') else 'Panasonic' if cap.startswith('MN') else 'Aptina' if cap.startswith(('AR', 'MT')) else 'Sony'
     return fiche('camera', marque, modele, annee, gamme, {
         'categorie': 'astro_ccd' if cap in CCD else 'astro_cmos',
         'capteur': {'nom': f'{marque_capt} {cap}{" (mono)" if mono else ""}', 'largeur_mm': w, 'hauteur_mm': hh},
         'pixel_um': round(w * 1000 / rx, 2), 'resolution_px': [rx, ry],
-        'format': 'plein_format' if fmt == 'moyen_format' else fmt, 'couleur': not mono, 'refroidie': froid,
+        'format': 'm43' if fmt == '4/3"' else fmt, 'couleur': not mono, 'refroidie': froid,
         'bruit_lecture_e': rn, 'capacite_puits_e': puits, 'courant_obscurite_e_s': OBSCURITE.get(cap) if froid else None,
         'adc_bits': adc, 'connexion': cnx, 'tirage_capteur_mm': tirage, 'poids_g': poids,
-    }, f'Caractéristiques du capteur {cap} et fiche constructeur (saisie groupée)', usage)
+    }, f'Caractéristiques publiées du capteur {cap} et du modèle, saisies en lot et non revérifiées une à une', usage)
 
 # Boîtiers : marque, modèle, catégorie, largeur, hauteur, résolution, monture, poids (g), année, gamme, capteur
 TIRAGE = {'EF': 44.0, 'RF': 20.0, 'F': 46.5, 'Z': 16.0, 'E': 18.0, 'MFT': 19.25, 'X': 17.7, 'L': 20.0}
@@ -293,18 +301,21 @@ BOITIERS = [
     ('Olympus', 'OM-D E-M10 Mark II', 'hybride', M43, (4608, 3456), 'MFT', 390, 2015, 'entree', 'Live MOS 16,1 Mpx'),
 ]
 
+RAW_12_BITS = {'D3500', 'Alpha 6000'}   # boîtiers d'entrée de gamme sans RAW 14 bits
+
 def boitier(marque, modele, cat, dim, res, mt, poids, annee, gamme, nom):
     w, hh = dim
     fmt = 'plein_format' if w > 30 else 'm43' if w < 20 else 'aps-c'
     return fiche('camera', marque, modele, annee, gamme, {
         'categorie': cat, 'capteur': {'nom': nom, 'largeur_mm': w, 'hauteur_mm': hh},
         'pixel_um': round(w * 1000 / res[0], 2), 'resolution_px': list(res), 'format': fmt, 'couleur': True, 'refroidie': False,
-        'bruit_lecture_e': None, 'capacite_puits_e': None, 'courant_obscurite_e_s': None, 'adc_bits': 12 if mt == 'MFT' else 14,
+        'bruit_lecture_e': None, 'capacite_puits_e': None, 'courant_obscurite_e_s': None, 'adc_bits': 12 if mt == 'MFT' or modele in RAW_12_BITS else 14,
         'connexion': mt, 'tirage_capteur_mm': TIRAGE[mt], 'poids_g': poids,
-    }, 'Fiche technique constructeur (saisie groupée)')
+    }, 'Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une')
 
 # Télescopes : marque, modèle, type, D, F, correction, cercle image, obstruction %, sortie, poids (kg), gamme, année
 R, N, SC, RC, MC, RA = 'refracteur', 'newtonien', 'schmidt_cassegrain', 'ritchey_chretien', 'maksutov_cassegrain', 'rasa'
+DK = 'dall_kirkham'
 NC, IN, AU = 'necessite_correcteur', 'integre', 'aucune'
 TELESCOPES = [
     ('Sky-Watcher', 'Evostar 100ED', R, 100, 900, NC, None, None, '2"', 4.2, 'moyen', 2008),
@@ -336,18 +347,18 @@ TELESCOPES = [
     ('Celestron', 'EdgeHD 11', SC, 279, 2800, IN, 42, 34, 'SCT', 12.7, 'haut', 2010),
     ('Celestron', 'EdgeHD 14', SC, 356, 3910, IN, 52, 32, 'SCT', 20.6, 'haut', 2010),
     ('Celestron', 'RASA 11 V2', RA, 279, 620, IN, 43, 41, 'M48', 19.0, 'haut', 2018),
-    ('Celestron', 'RASA 36', RA, 356, 790, IN, 52, 41, 'M54', 29.0, 'haut', 2021),
+    ('Celestron', 'RASA 36', RA, 356, 790, IN, 52, 41, 'M54', 34.0, 'haut', 2021),
     ('Celestron', 'Omni XLT 102', R, 102, 1000, AU, None, None, '1.25"', 3.0, 'entree', 2008),
     ('Celestron', 'Omni XLT 120', R, 120, 1000, AU, None, None, '2"', 4.5, 'entree', 2008),
     ('William Optics', 'RedCat 61', R, 61, 300, IN, 44, None, 'M48', 2.1, 'moyen', 2022),
     ('William Optics', 'RedCat 71', R, 71, 350, IN, 44, None, 'M48', 2.4, 'moyen', 2021),
-    ('William Optics', 'Pleiades 68', R, 68, 384, IN, 44, None, 'M48', 3.3, 'avance', 2022),
+    ('William Optics', 'Pleiades 68', R, 68, 260, IN, 44, None, 'M48', 3.3, 'avance', 2022),
     ('William Optics', 'Zenithstar 73 III', R, 73, 430, NC, None, None, '2"', 2.2, 'moyen', 2019),
     ('William Optics', 'Zenithstar 81', R, 81, 559, NC, None, None, '2"', 2.6, 'moyen', 2021),
     ('William Optics', 'GT81 IV', R, 81, 478, NC, None, None, '2"', 3.2, 'avance', 2019),
     ('William Optics', 'GT102', R, 102, 703, NC, None, None, '2"', 4.8, 'avance', 2019),
     ('William Optics', 'FLT 91', R, 91, 540, NC, None, None, '2"', 4.2, 'avance', 2016),
-    ('William Optics', 'FLT 120', R, 120, 840, NC, None, None, '2"', 7.0, 'haut', 2016),
+    ('William Optics', 'FLT 120', R, 120, 780, NC, None, None, '2"', 7.0, 'haut', 2016),
     ('William Optics', 'FLT 132', R, 132, 925, NC, None, None, '2"', 8.0, 'haut', 2016),
     ('Askar', 'FMA180 Pro', R, 40, 180, IN, 30, None, 'M48', 0.7, 'entree', 2021),
     ('Askar', 'FMA230', R, 50, 230, IN, 30, None, 'M48', 0.9, 'entree', 2022),
@@ -359,13 +370,13 @@ TELESCOPES = [
     ('Askar', '120APO', R, 120, 840, NC, None, None, '2"', 6.5, 'avance', 2022),
     ('Askar', '140APO', R, 140, 980, NC, None, None, '2"', 9.5, 'haut', 2022),
     ('Askar', '130PHQ', R, 130, 1000, IN, 44, None, 'M48', 7.5, 'haut', 2022),
-    ('Askar', '151PHQ', R, 151, 1200, IN, 44, None, 'M48', 10.5, 'haut', 2022),
+    ('Askar', '151PHQ', R, 151, 1057, IN, 44, None, 'M48', 10.5, 'haut', 2022),
     ('Takahashi', 'FSQ-85EDP', R, 85, 450, IN, 44, None, 'M48', 3.8, 'haut', 2016),
     ('Takahashi', 'FSQ-106EDX4', R, 106, 530, IN, 88, None, 'M48', 6.6, 'haut', 2012),
     ('Takahashi', 'FSQ-130ED', R, 130, 650, IN, 88, None, 'M54', 12.0, 'haut', 2022),
     ('Takahashi', 'FOA-60', R, 60, 530, NC, None, None, '2"', 2.0, 'avance', 2017),
     ('Takahashi', 'FC-76DCU', R, 76, 570, NC, None, None, '2"', 2.5, 'avance', 2017),
-    ('Takahashi', 'FC-100DZ', R, 100, 820, NC, None, None, '2"', 4.1, 'haut', 2018),
+    ('Takahashi', 'FC-100DZ', R, 100, 800, NC, None, None, '2"', 4.1, 'haut', 2018),
     ('Takahashi', 'TOA-130NFB', R, 130, 1000, NC, None, None, '2"', 9.5, 'haut', 2003),
     ('Takahashi', 'Epsilon-130D', N, 130, 430, IN, 44, 49, 'M48', 5.1, 'haut', 2014),
     ('Takahashi', 'Epsilon-160ED', N, 160, 530, IN, 44, 41, 'M48', 6.4, 'haut', 2018),
@@ -387,9 +398,9 @@ TELESCOPES = [
     ('GSO', 'Newton 6" f/4', N, 152, 608, NC, None, 38, '2"', 5.0, 'entree', 2012),
     ('GSO', 'Newton 8" f/4', N, 203, 800, NC, None, 35, '2"', 8.0, 'moyen', 2012),
     ('GSO', 'Newton 10" f/4', N, 254, 1000, NC, None, 32, '2"', 12.0, 'moyen', 2012),
-    ('SVBony', 'SV503 70ED', R, 70, 420, NC, None, None, '2"', 2.0, 'entree', 2020),
-    ('SVBony', 'SV503 80ED', R, 80, 560, NC, None, None, '2"', 2.8, 'entree', 2020),
-    ('SVBony', 'SV503 102ED', R, 102, 714, NC, None, None, '2"', 4.4, 'moyen', 2020),
+    ('SVBONY', 'SV503 70ED', R, 70, 420, NC, None, None, '2"', 2.0, 'entree', 2020),
+    ('SVBONY', 'SV503 80ED', R, 80, 560, NC, None, None, '2"', 2.8, 'entree', 2020),
+    ('SVBONY', 'SV503 102ED', R, 102, 714, NC, None, None, '2"', 4.4, 'moyen', 2020),
     ('Vixen', 'VSD100 F3.8', R, 100, 380, IN, 44, None, 'M48', 4.5, 'haut', 2014),
     ('Vixen', 'ED81SII', R, 81, 625, NC, None, None, '2"', 2.5, 'moyen', 2016),
     ('Vixen', 'SD103S', R, 103, 795, NC, None, None, '2"', 3.8, 'avance', 2015),
@@ -400,8 +411,8 @@ TELESCOPES = [
     ('Meade', 'ACF 8"', SC, 203, 2000, AU, None, 34, 'SCT', 6.4, 'moyen', 2005),
     ('Meade', 'ACF 10"', SC, 254, 2500, AU, None, 33, 'SCT', 9.5, 'avance', 2005),
     ('Meade', 'ACF 12"', SC, 305, 3048, AU, None, 32, 'SCT', 15.0, 'haut', 2005),
-    ('PlaneWave', 'CDK12.5', RC, 318, 2541, IN, 52, 37, '2"', 21.0, 'haut', 2008),
-    ('PlaneWave', 'CDK14', RC, 356, 2563, IN, 70, 49, '2"', 25.0, 'haut', 2012),
+    ('PlaneWave', 'CDK12.5', DK, 318, 2541, IN, 52, 37, '2"', 21.0, 'haut', 2008),
+    ('PlaneWave', 'CDK14', DK, 356, 2563, IN, 70, 49, '2"', 25.0, 'haut', 2012),
 ]
 
 def telescope(marque, modele, typ, D, F, corr, cercle, obst, sortie, poids, gamme, annee):
@@ -409,12 +420,12 @@ def telescope(marque, modele, typ, D, F, corr, cercle, obst, sortie, poids, gamm
         'type_optique': typ, 'ouverture_mm': D, 'focale_mm': F, 'rapport_f': round(F / D, 1), 'correction_champ': corr,
         'cercle_image_mm': cercle, 'backfocus_mm': None, 'course_mise_au_point_mm': None, 'obstruction_pct': obst,
         'connexion_sortie': sortie, 'poids_kg': poids, 'longueur_mm': None,
-    }, 'Fiche technique constructeur (saisie groupée)')
+    }, 'Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une')
 
 # Montures : marque, modèle, type, goto, charge (kg), charge sans contrepoids, poids (kg), EP (″), période (s), alimentation, gamme, année
 EQ, TR, AZ = 'equatoriale', 'equatoriale_tracker', 'altaz'
 MONTURES = [
-    ('Sky-Watcher', 'EQ8-R Pro', EQ, True, 50, None, 25.0, None, 479, '12 V', 'haut', 2017),
+    ('Sky-Watcher', 'EQ8-R Pro', EQ, True, 50, None, 25.0, None, 198, '12 V', 'haut', 2017),
     ('Sky-Watcher', 'CQ350 Pro', EQ, True, 35, None, 16.0, None, None, '12 V', 'avance', 2022),
     ('Sky-Watcher', 'AZ-EQ6 GT', EQ, True, 20, None, 15.0, None, 479, '12 V', 'avance', 2012),
     ('Sky-Watcher', 'AZ-EQ5 GT', EQ, True, 15, None, 8.6, None, None, '12 V', 'moyen', 2016),
@@ -432,16 +443,16 @@ MONTURES = [
     ('iOptron', 'SkyTracker Pro', TR, False, 3, None, 1.2, None, None, 'Batterie interne', 'entree', 2016),
     ('ZWO', 'AM3', EQ, True, 13, 8, 3.9, None, None, '12 V', 'moyen', 2023),
     ('ZWO', 'AM5N', EQ, True, 20, 15, 5.5, None, None, '12 V', 'avance', 2024),
-    ('Celestron', 'CGX', EQ, True, 25, None, 17.0, None, None, '12 V', 'avance', 2016),
-    ('Celestron', 'CGX-L', EQ, True, 34, None, 20.0, None, None, '12 V', 'haut', 2016),
+    ('Celestron', 'CGX', EQ, True, 25, None, 20.0, None, None, '12 V', 'avance', 2016),
+    ('Celestron', 'CGX-L', EQ, True, 34, None, 24.0, None, None, '12 V', 'haut', 2016),
     ('Celestron', 'CGEM II', EQ, True, 18, None, 14.0, None, None, '12 V', 'moyen', 2015),
     ('Rainbow Astro', 'RST-135', EQ, True, 13.5, 13.5, 3.4, None, None, '12 V', 'avance', 2020),
     ('Losmandy', 'G11', EQ, True, 27, None, 16.0, None, 240, '12 V', 'avance', 2000),
     ('10Micron', 'GM1000 HPS', EQ, True, 25, None, 19.5, 1, None, '24 V', 'haut', 2012),
     ('10Micron', 'GM2000 HPS II', EQ, True, 50, None, 30.0, 1, None, '24 V', 'haut', 2014),
     ('Software Bisque', 'Paramount MyT', EQ, True, 22.7, None, 13.6, 5, None, '24 V', 'haut', 2013),
-    ('Pegasus Astro', 'NYX-101', EQ, True, 20, 10, 4.2, None, None, '12 V', 'avance', 2023),
-    ('Vixen', 'SXP2', EQ, True, 22, None, 17.0, None, None, '12 V', 'haut', 2019),
+    ('Pegasus Astro', 'NYX-101', EQ, True, 30, 20, 6.4, None, None, '12 V', 'avance', 2023),
+    ('Vixen', 'SXP2', EQ, True, 17, None, 13.3, None, None, '12 V', 'haut', 2019),
     ('Vixen', 'Polarie U', TR, False, 2.5, None, 0.74, None, None, 'Batterie interne / USB', 'entree', 2019),
 ]
 
@@ -449,61 +460,112 @@ def monture(marque, modele, typ, goto, charge, sanscp, poids, ep, periode, alim,
     return fiche('monture', marque, modele, annee, gamme, {
         'type_monture': typ, 'goto': goto, 'suivi': True, 'charge_max_kg': charge, 'charge_max_sans_contrepoids_kg': sanscp,
         'poids_kg': poids, 'erreur_periodique_arcsec': ep, 'periode_vis_s': periode, 'alimentation': alim, 'port_autoguidage': True,
-    }, 'Fiche technique constructeur (saisie groupée)')
+    }, 'Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une')
 
 # --------------------------------------------------------------------------------------------
 # Objectifs Lensfun
 MONTURES_LF = {
     'Canon EF': 'EF', 'Canon EF-S': 'EF', 'Canon RF': 'RF', 'Canon RF-S': 'RF', 'Nikon F': 'F', 'Nikon F AF': 'F', 'Nikon F AI': 'F',
-    'Nikon F AI-S': 'F', 'Nikon Z': 'Z', 'Sony E': 'E', 'Micro 4/3 System': 'MFT', 'Fujifilm X': 'X', 'Leica L': 'L', 'L-Mount': 'L', 'M42': 'M42',
+    'Nikon F AI-S': 'F', 'Nikon Z': 'Z', 'Sony E': 'E', 'Micro 4/3 System': 'MFT', 'Micro 4/3': 'MFT', 'Fujifilm X': 'X', 'Leica L': 'L',
+    'L-Mount': 'L', 'M42': 'M42',
+}
+# Marques : libellé unique par constructeur (Lensfun mélange raisons sociales et noms commerciaux).
+MARQUES_LF = {'Meke': 'Meike', 'Venus': 'Laowa', 'Leica Camera AG': 'Leica', 'Carl Zeiss': 'Zeiss'}
+
+# Couverture. Le « cropfactor » de Lensfun est celui du boîtier qui a servi à l'étalonnage, pas celui de
+# l'objectif : un 50 mm plein format étalonné sur un boîtier APS-C y porte 1,5. On se fie donc d'abord à la
+# désignation commerciale, puis au plus petit facteur relevé pour le modèle, et en dernier lieu à la monture.
+NOM_APSC = re.compile(r'(?<![A-Za-z])(EF-S|EF-M|RF-S|DX|Di[ -]?II(?!I)|Di III-A|APS-C|XF|XC|CS|DT|Touit|CF|B061|B011)(?![A-Za-z])')
+NOM_PLEIN = re.compile(r'(?<![A-Za-z])(FE|DG|FX|FF|Di(?! ?II)|Batis|Loxia|Milvus|Otus|Lumix S)(?![A-Za-z-])')
+COUVERTURE_FORCEE = {  # désignations ambiguës, vérifiées une à une
+    'Tamron 70-180mm F/2.8 Di III VC VXD G2': 'plein_format', 'Tamron E 24mm F2.8': 'plein_format',
+    'Samyang 50mm f/1.4 AS UMC': 'plein_format', 'Samyang 35mm f/1.4 AS UMC': 'plein_format',
 }
 
+def couverture_lensfun(maker, model, bruts, mts, crop):
+    nom = model if model.lower().startswith(maker.lower().split(' ')[0]) else f'{maker} {model}'
+    if nom in COUVERTURE_FORCEE:
+        return COUVERTURE_FORCEE[nom]
+    if mts == ['MFT']:
+        return 'm43'
+    if mts == ['X'] or NOM_APSC.search(nom):
+        return 'aps-c'
+    if maker == 'Sigma' and re.search(r'(?<![A-Za-z])DC(?![A-Za-z])', nom):
+        return 'aps-c'
+    if maker == 'Canon':
+        return 'aps-c' if bruts & {'Canon EF-S', 'Canon RF-S'} and not bruts & {'Canon EF', 'Canon RF'} else 'plein_format'
+    if maker == 'Nikon' or crop < 1.2 or NOM_PLEIN.search(nom):
+        return 'plein_format'   # Nikkor F et Z : tout ce qui n'est pas « DX » couvre le 24 × 36
+    if set(mts) <= {'EF', 'F', 'M42'}:
+        return 'plein_format'   # montures reflex sans marquage APS-C : optiques conçues pour le 24 × 36
+    return 'aps-c' if crop < 1.8 else 'm43'
+
+# « 70-300mm f/4-5.6 », « 28–200mm f/4–7.1 », « 1:2.8/18 », « 24mm F2.8 »
+RE_FOCALE = re.compile(r'(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*mm.*?(?:[fF]\s*/?|1:)\s*(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?')
+RE_LEICA = re.compile(r'1:(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?/(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?')
+# Combinaisons objectif + multiplicateur ou complément optique : ce ne sont pas des objectifs.
+RE_COMBINAISON = re.compile(r'\+|converter|extender|\bext\.|\bconv\.|\bTC\b', re.I)
+
+def lire_focale(model):
+    m = RE_FOCALE.search(model)
+    if m:
+        return float(m.group(1)), float(m.group(2) or m.group(1)), float(m.group(3)), float(m.group(4) or m.group(3))
+    m = RE_LEICA.search(model)
+    if m:
+        return float(m.group(3)), float(m.group(4) or m.group(3)), float(m.group(1)), float(m.group(2) or m.group(1))
+    return None
+
 def objectifs_lensfun(dossier_lf):
-    out = []
-    vus = set()
-    deja = {(e['marque'].lower(), e['specs']['focale_min_mm'], e['specs']['focale_max_mm'], e['specs']['ouverture_max'])
-            for e in existants.values() if e['type'] == 'objectif'}
+    # Première passe : un même modèle figure souvent plusieurs fois (un étalonnage par boîtier).
+    modeles = {}
     for f in sorted(glob.glob(os.path.join(dossier_lf, '*.xml'))):
-        racine_xml = ET.parse(f).getroot()
-        for lens in racine_xml.findall('lens'):
+        for lens in ET.parse(f).getroot().findall('lens'):
             maker = (lens.findtext('maker') or '').strip()
             en = [m.text for m in lens.findall('model') if m.get('lang') == 'en' and m.text]
             model = (en[0] if en else lens.findtext('model') or '').strip()
             if not maker or not model:
                 continue
-            mts = sorted({MONTURES_LF[m.text.strip()] for m in lens.findall('mount') if m.text and m.text.strip() in MONTURES_LF})
-            if not mts:
-                continue
-            m = re.search(r'(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?\s*mm.*?[fF]\s*/?\s*(\d+(?:\.\d+)?)', model)
-            if not m:
-                continue
-            fmin = float(m.group(1)); fmax = float(m.group(2) or m.group(1)); N = float(m.group(3))
-            if not (4 <= fmin <= fmax <= 2000) or not (0.7 <= N <= 64):
-                continue
-            if any(k in model.lower() for k in ('extender', 'converter', 'teleconverter', 'fisheye converter')):
-                continue
-            crop = float(lens.findtext('cropfactor') or 1)
-            couverture = 'plein_format' if crop < 1.2 else 'aps-c' if crop < 1.8 else 'm43'
-            if mts == ['MFT']:
-                couverture = 'm43'
-            marque = maker.split(' ')[0] if maker.lower().startswith(('sigma', 'tamron', 'samyang', 'tokina')) else maker
-            marque = {'Olympus': 'Olympus', 'Panasonic': 'Panasonic', 'Fujifilm': 'Fujifilm', 'Fujian': 'Fujian'}.get(marque, marque)
-            modele = re.sub(rf'^{re.escape(maker)}\s+', '', model).strip()
-            cle = (marque.lower(), fmin, fmax, N)
-            if cle in deja:
-                continue
-            k = (marque.lower(), modele.lower())
-            if k in vus:
-                continue
-            vus.add(k)
-            fmin_ = int(fmin) if fmin.is_integer() else fmin
-            fmax_ = int(fmax) if fmax.is_integer() else fmax
-            e = fiche('objectif', marque, modele, None, None, {
-                'focale_min_mm': fmin_, 'focale_max_mm': fmax_, 'ouverture_max': N, 'couverture': couverture,
-                'montures_disponibles': mts, 'poids_g': None, 'filetage_filtre_mm': None,
-            }, 'Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture et monture d\'après le nom du modèle ; poids non renseigné')
-            if e:
-                out.append(e)
+            g = modeles.setdefault((maker, model), {'bruts': set(), 'crops': []})
+            g['bruts'] |= {m.text.strip() for m in lens.findall('mount') if m.text}
+            g['crops'].append(float(lens.findtext('cropfactor') or 1))
+    out = []
+    vus = set()
+    deja = {(e['marque'].lower(), e['specs']['focale_min_mm'], e['specs']['focale_max_mm'], e['specs']['ouverture_max'])
+            for e in existants.values() if e['type'] == 'objectif'}
+    for (maker, model), g in modeles.items():
+        mts = sorted({MONTURES_LF[m] for m in g['bruts'] if m in MONTURES_LF})
+        if not mts or RE_COMBINAISON.search(model):
+            continue
+        lu = lire_focale(model)
+        if not lu:
+            continue
+        fmin, fmax, N, Ntele = lu
+        if not (4 <= fmin <= fmax <= 2000) or not (0.7 <= N <= Ntele <= 64):
+            continue
+        marque = maker.split(' ')[0] if maker.lower().startswith(('sigma', 'tamron', 'samyang', 'tokina')) else maker
+        marque = MARQUES_LF.get(marque, marque)
+        modele = re.sub(rf'^{re.escape(maker)}\s+', '', model).strip()
+        modele = re.sub(rf'^{re.escape(marque)}\s+', '', modele, flags=re.I)   # « Laowa 15mm » sous la marque Laowa
+        modele = re.sub(r'\s*\|\s*', ' ', modele)
+        modele = ' '.join(modele.split())
+        cle = (marque.lower(), fmin, fmax, N)
+        if cle in deja:
+            continue
+        # Doublons d'écriture (« f/2.8 » et « F2.8 », espaces, casse) : une seule fiche par modèle.
+        k = (marque.lower(), re.sub(r'[^a-z0-9]+', '', translitterer(modele).lower().replace('f/', 'f')))
+        if k in vus:
+            continue
+        vus.add(k)
+        entier = lambda x: int(x) if float(x).is_integer() else x
+        specs = {'focale_min_mm': entier(fmin), 'focale_max_mm': entier(fmax), 'ouverture_max': N}
+        if Ntele > N and fmax > fmin:
+            specs['ouverture_max_tele'] = Ntele
+        specs.update({'couverture': couverture_lensfun(maker, model, g['bruts'], mts, min(g['crops'])),
+                      'montures_disponibles': mts, 'poids_g': None, 'filetage_filtre_mm': None})
+        e = fiche('objectif', marque, modele, None, None, specs,
+                  'Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés')
+        if e:
+            out.append(e)
     return out
 
 def ecrire(nom, liste, extra=None):

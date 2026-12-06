@@ -3,7 +3,7 @@
 import { t, n } from '../i18n.js';
 import { h, remplir, state, configObjets, enregistrer, nomComplet, stat, icone } from './core.js';
 import { lieuCourant } from './lieu.js';
-import { BORTLE_SQM } from '../calc/optics.js';
+import { BORTLE_SQM, ouvertureObjectif } from '../calc/optics.js';
 import * as Sim from '../calc/simulation.js';
 import { urlImageCiel, releveAdapte, RELEVES } from './ciel.js';
 
@@ -93,7 +93,10 @@ export function panneauSimulation(ctx) {
     if (valeur === '' || valeur == null || String(valeur) === String(base[cle])) delete cd.sim[cle];
     else cd.sim[cle] = valeur;
     enregistrer();
-    construireFormulaire(complet);
+    // « change » est émis pendant que le focus quitte le champ (Tab, clic sur le champ suivant) : reconstruire le
+    // formulaire à cet instant détruirait le champ qui va le recevoir et la saisie au clavier serait perdue. On
+    // attend donc que le focus soit posé ; s'il est resté dans le formulaire, la mise à jour est légère.
+    setTimeout(() => construireFormulaire(complet), 0);
     ctx.onChange();
   };
 
@@ -121,10 +124,17 @@ export function panneauSimulation(ctx) {
     const o = state.index.get(id);
     if (!o) return;
     const s = o.specs;
-    if (o.type === 'objectif') Object.assign(cd.sim, { focale: s.focale_max_mm, ouverture: Math.round((s.focale_max_mm / s.ouverture_max) * 10) / 10, obstruction: 0 });
+    if (o.type === 'objectif') Object.assign(cd.sim, { focale: s.focale_max_mm, ouverture: Math.round((s.focale_max_mm / ouvertureObjectif(s, s.focale_max_mm)) * 10) / 10, obstruction: 0 });
     else Object.assign(cd.sim, { focale: s.focale_mm, ouverture: s.ouverture_mm, obstruction: s.obstruction_pct || 0 });
     enregistrer(); construireFormulaire(true); ctx.onChange();
   };
+
+  /** « n valeurs modifiées · Revenir à la configuration », tenu à jour même quand le formulaire n'est pas reconstruit. */
+  function noteModifs() {
+    const nb = Object.keys(cd.sim).length;
+    if (!nb) return [];
+    return [t('sim_n_modifs', { n: nb }), ' ', h('button', { type: 'button', class: 'link', onclick: () => { cd.sim = {}; enregistrer(); construireFormulaire(true); ctx.onChange(); } }, t('sim_revenir'))];
+  }
 
   function construireFormulaire(complet = true) {
     const { base, p, objs, supposes, sansConfig } = parametresCadrage(ctx.cible);
@@ -135,17 +145,18 @@ export function panneauSimulation(ctx) {
       formEl.querySelectorAll('[id^="sim-"]').forEach((el) => el.closest('.field')?.classList.toggle('modifie', el.id.slice(4) in cd.sim));
       const fr = formEl.querySelector('.sim-ratio');
       if (fr) fr.textContent = `f/${n(g.N, 1)} · ${n(g.pxL, 0)} × ${n(g.pxH, 0)} px · ${n(g.ech, 2)} ″/px`;
+      const modifs = formEl.querySelector('.sim-modifs');
+      if (modifs) remplir(modifs, noteModifs());
       return;
     }
     const tous = [...state.index.values()];
     const listeCam = tous.filter((e) => e.type === 'camera');
     const listeOpt = tous.filter((e) => e.type === 'telescope' || e.type === 'objectif');
-    const nbModifs = Object.keys(cd.sim).length;
     remplir(formEl,
       h('div', { class: 'sim-entete' },
-        h('h3', {}, t('sim_parametres')),
+        h('h2', {}, t('sim_parametres')),
         h('p', { class: 'muted' }, sansConfig ? t('sim_generique') : [t('sim_depuis_config'), ' ', h('strong', {}, [objs.camera, objs.optique, objs.reducteur].filter(Boolean).map(nomComplet).join(' + ')), '.'],
-          nbModifs ? [' ', t('sim_n_modifs', { n: nbModifs }), ' ', h('button', { type: 'button', class: 'link', onclick: () => { cd.sim = {}; enregistrer(); construireFormulaire(true); ctx.onChange(); } }, t('sim_revenir'))] : null)),
+          ' ', h('span', { class: 'sim-modifs' }, noteModifs()))),
       h('div', { class: 'row' },
         h('label', { class: 'field' }, h('span', {}, t('sim_charger_camera')),
           h('select', { onchange: (ev) => chargerCamera(ev.target.value) }, h('option', { value: '' }, '—'), listeCam.map((c) => h('option', { value: c.id }, nomComplet(c))))),
@@ -200,7 +211,7 @@ export function panneauSimulation(ctx) {
       const src = await source({ pos, plan, fond: cd.fond, cible: { magnitude: cible.magnitude ?? pos.mag, taille: pos.taille, pa: pos.pa, type: cible.type, corps: cible.corps }, objets: ctx.objets() });
       if (mon !== jeton) return;
       await new Promise((r) => requestAnimationFrame(r));
-      const res = Sim.simulerImage({ source: src, plan, p, decDeg: pos.dec, rotationDeg: +cd.rotation || 0, mode: cd.simMode, typeCible: cible.type, brillant });
+      const res = Sim.simulerImage({ source: src, plan, p, decDeg: pos.dec, rotationDeg: +cd.rotation || 0, mode: cd.simMode, typeCible: cible.type, sousType: cible.sous_type, brillant });
       if (mon !== jeton) return;
       canvas.width = res.w; canvas.height = res.h;
       canvas.getContext('2d').putImageData(new ImageData(res.rgba, res.w, res.h), 0, 0);
@@ -244,6 +255,6 @@ export function panneauSimulation(ctx) {
           h('div', { class: 'sim-barre' }, boutonsMode, caseLoupe),
           h('div', { class: 'sim-cadre' }, canvas),
           h('figcaption', {}, etat)),
-        h('section', { class: 'panel' }, h('h3', {}, t('sim_bilan')), bilanEl, h('p', { class: 'muted' }, icone('info'), ' ', t('sim_avertissement'))))));
+        h('section', { class: 'panel' }, h('h2', {}, t('sim_bilan')), bilanEl, h('p', { class: 'muted' }, icone('info'), ' ', t('sim_avertissement'))))));
   return { element, rafraichir: () => planifier(), formulaire: () => construireFormulaire(true) };
 }

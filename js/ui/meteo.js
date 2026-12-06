@@ -61,8 +61,8 @@ async function charger(lat, lon) {
 export function panneauMeteo(lieu, nuit) {
   const corps = h('div', { 'aria-live': 'polite' });
   const u = utilsHeure(lieu.fuseau);
-  const debut = nuit.nuitAstro ? nuit.nuitAstro.debut : nuit.echantillons.find((e) => e.soleil < -6)?.t;
-  const fin = nuit.nuitAstro ? nuit.nuitAstro.fin : [...nuit.echantillons].reverse().find((e) => e.soleil < -6)?.t;
+  const debut = nuit.nuitSombre ? nuit.nuitSombre.debut : nuit.echantillons.find((e) => e.soleil < -6)?.t;
+  const fin = nuit.nuitSombre ? nuit.nuitSombre.fin : [...nuit.echantillons].reverse().find((e) => e.soleil < -6)?.t;
   const horsPortee = nuit.debut.getTime() > Date.now() + 6.5 * 86400e3 || nuit.fin.getTime() < Date.now() - 3600e3;
 
   const lancer = async (btn) => {
@@ -96,5 +96,5 @@ export function panneauMeteo(lieu, nuit) {
 
   const btn = h('button', { type: 'button', onclick: () => lancer(btn), disabled: horsPortee || null }, icone('nuage'), t('meteo_charger'));
   remplir(corps, h('p', { class: 'muted' }, horsPortee ? t('meteo_hors_portee') : t('meteo_vie_privee')));
-  return h('section', { class: 'panel meteo-panel' }, h('h3', {}, t('meteo_titre')), btn, corps);
+  return h('section', { class: 'panel meteo-panel' }, h('h2', {}, t('meteo_titre')), btn, corps);
 }

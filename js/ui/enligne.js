@@ -35,7 +35,7 @@ export function cibleDepuisSimbad({ nom, ra, dec, otype, majAx, minAx, angle, V,
   const { type, sous_type } = typeDepuisSimbad(otype);
   const mag = nombre(V) ?? nombre(B);
   const maj = nombre(majAx);
-  const id = `en-ligne-${normaliser(propre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'objet'}`;
+  const id = `en-ligne-${normaliser(propre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'objet'}`;
   return {
     id, nom: propre, noms_communs: [], alias: requete && normaliser(requete) !== normaliser(propre) ? [requete.trim()] : [],
     type, sous_type, ascension_droite_h: Math.round((((+ra % 360) + 360) % 360) / 15 * 1e6) / 1e6, declinaison_deg: Math.round(+dec * 1e5) / 1e5,
@@ -104,9 +104,38 @@ export async function rechercherEnLigne(nom) {
   }
 }
 
+const TYPES_CIBLE = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire', 'etoile'];
+
+/**
+ * Remet au propre une cible « en ligne » lue dans le stockage local ou dans un lien de session (données non sûres) :
+ * renvoie une cible bien formée, ou null si l'essentiel (identifiant, nom, coordonnées) manque.
+ */
+export function cibleEnLigneValide(c) {
+  if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !/^en-ligne-[a-z0-9-]{1,80}$/.test(c.id)) return null;
+  if (typeof c.nom !== 'string' || !c.nom.trim()) return null;
+  const ra = c.ascension_droite_h; const dec = c.declinaison_deg;
+  if (typeof ra !== 'number' || typeof dec !== 'number' || !(ra >= 0 && ra < 24) || !(dec >= -90 && dec <= 90)) return null;
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const texte = (v, max) => (typeof v === 'string' ? v.slice(0, max) : null);
+  const taille = Array.isArray(c.taille_apparente_arcmin) && c.taille_apparente_arcmin.length === 2 && c.taille_apparente_arcmin.every((x) => typeof x === 'number' && x > 0 && x < 1e5)
+    ? [c.taille_apparente_arcmin[0], c.taille_apparente_arcmin[1]] : null;
+  const liste = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(0, 10).map((x) => x.slice(0, 80)) : []);
+  return {
+    id: c.id, nom: c.nom.trim().slice(0, 80), noms_communs: liste(c.noms_communs), alias: liste(c.alias),
+    type: TYPES_CIBLE.includes(c.type) ? c.type : 'nebuleuse', sous_type: texte(c.sous_type, 40),
+    ascension_droite_h: ra, declinaison_deg: dec, magnitude: num(c.magnitude), bande_magnitude: texte(c.bande_magnitude, 4),
+    taille_apparente_arcmin: taille, angle_position_deg: num(c.angle_position_deg), brillance_surface: num(c.brillance_surface),
+    constellation: texte(c.constellation, 20), source: 'SIMBAD (CDS, Strasbourg)', enLigne: true, otype: texte(c.otype, 12),
+  };
+}
+
+const lireCibles = () => stockage.lire(CLE, []).map(cibleEnLigneValide).filter(Boolean);
+
 /** Ajoute (ou met à jour) une cible trouvée en ligne : mémorisée localement et intégrée au catalogue. */
-export function ajouterCibleEnLigne(c) {
-  const liste = stockage.lire(CLE, []).filter((x) => x.id !== c.id);
+export function ajouterCibleEnLigne(brute) {
+  const c = cibleEnLigneValide(brute);
+  if (!c) return null;
+  const liste = lireCibles().filter((x) => x.id !== c.id);
   liste.unshift(c);
   stockage.ecrire(CLE, liste.slice(0, 200));
   const i = state.data.cibles.findIndex((x) => x.id === c.id);
@@ -117,7 +146,7 @@ export function ajouterCibleEnLigne(c) {
 /** Intègre au catalogue les cibles trouvées lors des visites précédentes. */
 export function chargerCiblesEnLigne() {
   const ids = new Set(state.data.cibles.map((c) => c.id));
-  for (const c of stockage.lire(CLE, [])) if (c && c.id && !ids.has(c.id)) state.data.cibles.push(c);
+  for (const c of lireCibles()) if (!ids.has(c.id)) { ids.add(c.id); state.data.cibles.push(c); }
 }
 
 /**
@@ -135,8 +164,8 @@ export function rechercheEnLigne(requete, onChoisir) {
       const res = await rechercherEnLigne(q);
       if (!res.length) { remplir(sortie, h('p', { class: 's-limite' }, t('enligne_aucun', { q }))); return; }
       remplir(sortie, h('ul', { class: 'enligne-liste' }, res.map((c) => h('li', {},
-        h('button', { type: 'button', onclick: () => { ajouterCibleEnLigne(c); toast(t('enligne_ajoute', { nom: c.nom })); remplir(sortie); onChoisir(c); } }, c.nom),
-        h('span', { class: 'muted' }, ` ${t(`cible_type_${c.type}`)}${c.otype ? ` (${c.otype})` : ''}${c.magnitude != null ? ` · mag ${n(c.magnitude, 1)}` : ''}${c.taille_apparente_arcmin ? ` · ${n(c.taille_apparente_arcmin[0], 1)}′` : ''} · AD ${n(c.ascension_droite_h, 3)} h, Déc ${n(c.declinaison_deg, 2)}°`)))));
+        h('button', { type: 'button', onclick: () => { const ajoutee = ajouterCibleEnLigne(c); if (!ajoutee) return; toast(t('enligne_ajoute', { nom: ajoutee.nom })); remplir(sortie); onChoisir(ajoutee); } }, c.nom),
+        h('span', { class: 'muted' }, ` ${t(`cible_type_${c.type}`)}${c.otype ? ` (${c.otype})` : ''}${c.magnitude != null ? ` · mag ${n(c.magnitude, 1)}` : ''}${c.taille_apparente_arcmin ? ` · ${n(c.taille_apparente_arcmin[0], 1)}′` : ''} · α ${n(c.ascension_droite_h, 3)} h, δ ${n(c.declinaison_deg, 2)}°`)))));
     } catch (e) {
       remplir(sortie, h('p', { class: 's-echec' }, t('enligne_erreur'), ' ', h('span', { class: 'muted' }, String(e.message || e))));
     } finally { bouton.disabled = false; }

@@ -32,7 +32,9 @@ function valeursInitiales(e, p) {
 }
 
 export function vueCalibration(main) {
-  const historique = stockage.lire('calibrations', []);
+  const mesure = (v) => v == null || (typeof v === 'number' && Number.isFinite(v));
+  const historique = stockage.lire('calibrations', []).filter((x) => x && typeof x === 'object' && !Array.isArray(x)
+    && typeof x.date === 'string' && mesure(x.sqm) && mesure(x.seeing) && mesure(x.elongation));
   const resultat = h('div', { 'aria-live': 'polite' });
   const etat = h('p', { class: 'muted' });
 
@@ -57,7 +59,7 @@ export function vueCalibration(main) {
     const { img, mesure: m, v } = image;
     const { p: base } = parametresCadrage();
     const p = { ...base, pixel: v.pixel, binning: v.binning, focale: v.focale, ouverture: v.ouverture, filtre: v.filtre, couleur: v.bayer };
-    const r = v.gain ? interpreter(m, { p, gain: v.gain, biais: v.biais, poseS: v.poseS, can: m.can }) : null;
+    const r = v.gain > 0 && v.poseS > 0 ? interpreter(m, { p, gain: v.gain, biais: v.biais, poseS: v.poseS, can: m.can }) : null;
     const e = img.entete;
     const lieu = lieuCourant();
     const sqmLieu = BORTLE_SQM[lieu.bortle];
@@ -68,7 +70,7 @@ export function vueCalibration(main) {
     remplir(resultat,
       h('div', { class: 'layout-2' },
         h('section', { class: 'panel' },
-          h('h3', {}, t('calib_fichier')),
+          h('h2', {}, t('calib_fichier')),
           h('p', {}, h('strong', {}, image.nom), h('br'),
             h('span', { class: 'muted' }, [`${img.largeur} × ${img.hauteur} px`, `BITPIX ${img.bitpix}`, e.INSTRUME, e.OBJECT, e['DATE-OBS'], e.FILTER ? `${t('sim_filtre')} ${e.FILTER}` : null,
               e.GAIN != null ? `gain ${e.GAIN}` : null, e['CCD-TEMP'] != null ? `${n(e['CCD-TEMP'], 1)} °C` : null].filter(Boolean).join(' · '))),
@@ -82,9 +84,9 @@ export function vueCalibration(main) {
               Object.keys(FILTRES_SIM).map((k) => h('option', { value: k, selected: v.filtre === k }, t(`sim_filtre_${k}`)))))),
           h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: v.bayer, onchange: (ev) => { v.bayer = ev.target.checked; image.mesure = mesurerImage(img, { bayer: v.bayer }); afficher(); } }), ` ${t('calib_bayer')}`),
           h('p', { class: 'muted' }, t('calib_aide_gain'), m.can > 1 ? ` ${t('calib_can', { f: m.can })}` : '')),
-        h('section', { class: 'panel' }, h('h3', {}, t('calib_apercu')), apercu, h('p', { class: 'muted credit-ciel' }, t('calib_apercu_legende', { n: m.etoiles.length })))),
+        h('section', { class: 'panel' }, h('h2', {}, t('calib_apercu')), apercu, h('p', { class: 'muted credit-ciel' }, t('calib_apercu_legende', { n: m.etoiles.length })))),
       h('section', { class: 'panel' },
-        h('h3', {}, t('calib_mesures')),
+        h('h2', {}, t('calib_mesures')),
         h('div', { class: 'stats' },
           stat(t('calib_fond'), `${n(m.med, 0)} ADU`, r ? `${n(r.fondParPose, 0)} e⁻ · ${n(r.fractionPuits * 100, 1)} % ${t('calib_du_puits')}` : null),
           stat(t('calib_bruit'), `${n(m.sigma, 1)} ADU`, r ? `${n(r.bruitE, 1)} e⁻ (${t('calib_attendu')} ${n(r.bruitAttendu, 1)})` : null),
@@ -92,7 +94,7 @@ export function vueCalibration(main) {
           stat('FWHM', m.fwhmPx != null ? `${n(m.fwhmPx, 2)} px` : '—', r && r.fwhm != null ? `${n(r.fwhm, 2)}″` : null),
           stat(t('calib_elongation'), m.elongation != null ? n(m.elongation, 2) : '—', m.elongation != null ? t(m.elongation < 1.15 ? 'calib_rondes' : m.elongation < 1.35 ? 'calib_legere' : 'calib_ovales') : null))),
       r ? h('section', { class: 'panel' },
-        h('h3', {}, t('calib_deduit')),
+        h('h2', {}, t('calib_deduit')),
         h('div', { class: 'stats' },
           stat(t('calib_sqm'), r.sqm != null ? `${n(r.sqm, 2)} mag/″²` : '—', r.sqm != null ? t('calib_sqm_note', { b: r.bortle, lieu: n(sqmLieu, 1), nom: lieu.nom }) : null),
           stat(t('calib_seeing'), r.seeing != null ? `${n(r.seeing, 2)}″` : '—', t('calib_seeing_note')),
@@ -116,12 +118,12 @@ export function vueCalibration(main) {
     if (!historique.length) { remplir(zoneHistorique); return; }
     const moy = (cle) => { const v = historique.map((x) => x[cle]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
     remplir(zoneHistorique, h('section', { class: 'panel' },
-      h('h3', {}, t('calib_historique')),
+      h('h2', {}, t('calib_historique')),
       h('p', { class: 'muted' }, t('calib_moyennes', { n: historique.length, sqm: n(moy('sqm'), 2), seeing: n(moy('seeing'), 2) })),
-      h('div', { class: 'table-wrap' }, h('table', {},
+      h('div', { class: 'table-wrap' }, h('table', { class: 'historique' },
         h('thead', {}, h('tr', {}, [t('date'), t('calib_objet'), t('lieu'), 'SQM', t('calib_seeing'), t('calib_elongation'), ''].map((x) => h('th', { scope: 'col' }, x)))),
         h('tbody', {}, historique.map((x, i) => h('tr', {},
-          h('td', {}, String(x.date).slice(0, 16).replace('T', ' ')), h('td', {}, x.objet || x.fichier), h('td', {}, x.lieu),
+          h('td', {}, String(x.date).slice(0, 16).replace('T', ' ')), h('td', {}, String(x.objet || x.fichier || '—')), h('td', {}, String(x.lieu || '—')),
           h('td', {}, x.sqm != null ? n(x.sqm, 2) : '—'), h('td', {}, x.seeing != null ? `${n(x.seeing, 2)}″` : '—'), h('td', {}, x.elongation != null ? n(x.elongation, 2) : '—'),
           h('td', {}, h('button', { type: 'button', class: 'link', onclick: () => { historique.splice(i, 1); stockage.ecrire('calibrations', historique); rendreHistorique(); } }, t('supprimer'))))))))));
   }
@@ -133,7 +135,7 @@ export function vueCalibration(main) {
     ondrop: (ev) => { ev.preventDefault(); ev.currentTarget.classList.remove('survol'); const f = ev.dataTransfer.files[0]; if (f) lancer(f); } },
   icone('televerser'), h('strong', {}, t('calib_deposer')), h('span', { class: 'muted' }, t('calib_vie_privee')));
   remplir(main,
-    h('h2', {}, t('calib_titre')),
+    h('h1', {}, t('calib_titre')),
     h('p', { class: 'muted' }, t('calib_intro')),
     h('section', { class: 'panel' }, entree, depot, etat),
     resultat, zoneHistorique);

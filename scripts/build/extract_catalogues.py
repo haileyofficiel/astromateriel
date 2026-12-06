@@ -59,8 +59,19 @@ TYPES_ONGC = {
     'RfN': ('nebuleuse', 'reflexion'), 'Neb': ('nebuleuse', None), 'SNR': ('nebuleuse', 'remanent_supernova'),
     'Cl+N': ('nebuleuse', 'amas_et_nebuleuse'), '*Ass': ('amas_ouvert', 'association'),
     'DrkN': ('nebuleuse', 'sombre'), '**': ('etoile', 'double'), '*': ('etoile', None),
-    'Other': ('amas_ouvert', 'nuage_stellaire'), 'Nova': ('etoile', 'nova'),
+    'Other': ('amas_ouvert', 'asterisme'), 'Nova': ('etoile', 'nova'),
 }
+# OpenNGC découpe le Serpent en deux moitiés (Se1 : tête, Se2 : queue) ; l'abréviation de l'UAI est « Ser ».
+CONSTELLATIONS = {'Se1': 'Ser', 'Se2': 'Ser'}
+
+def magnitude(typ, vmag, bmag):
+    """Magnitude retenue et bande. Pour quelques galaxies, la magnitude V d'OpenNGC est plus faible que B de
+    plusieurs magnitudes (NGC 253 : V 11,1 pour B 7,9), ce qui est physiquement impossible : on prend alors B."""
+    if vmag is not None and bmag is not None and typ == 'galaxie' and vmag - bmag > 1.5:
+        return bmag, 'B'
+    if vmag is not None:
+        return vmag, 'V'
+    return (bmag, 'B') if bmag is not None else (None, None)
 PREFIXES = [('NGC', 'NGC'), ('IC', 'IC'), ('B', 'Barnard'), ('Cl', 'Collinder'), ('ESO', 'ESO'), ('HCG', 'HCG'),
             ('H', 'Harvard'), ('Mel', 'Melotte'), ('MWSC', 'MWSC'), ('PGC', 'PGC'), ('UGC', 'UGC'), ('C', 'Caldwell'), ('M', 'M')]
 
@@ -95,6 +106,10 @@ for fichier in ('NGC.csv', 'addendum.csv'):
             t = row['Type']
             if t in ('Dup', 'NonEx') or t not in TYPES_ONGC or not row['RA']:
                 continue
+            # « Other » : positions nominales sans objet (« Nothing here »), fragments de galaxies… On ne garde
+            # que les astérismes réels, c'est-à-dire les groupes d'étoiles dont OpenNGC donne une taille ou un éclat.
+            if t == 'Other' and not ('stars' in (row['OpenNGC notes'] + row['NED notes']).lower() and (row['MajAx'] or row['V-Mag'] or row['B-Mag'])):
+                continue
             nom = nom_ongc(row['Name'])
             alias = []
             if row['M']:
@@ -120,9 +135,11 @@ for fichier in ('NGC.csv', 'addendum.csv'):
                     if c not in communs: communs.append(c)
             vmag, bmag = num(row['V-Mag']), num(row['B-Mag'])
             maj, mn = num(row['MajAx']), num(row['MinAx'])
+            mag, bande = magnitude(typ, vmag, bmag)
             lignes_ongc.append([ident(nom), nom, typ, sous, r(hms(row['RA'], True), 5), r(hms(row['Dec'], False), 4),
-                                vmag if vmag is not None else bmag, 'V' if vmag is not None else ('B' if bmag is not None else None),
-                                maj, mn if mn is not None else maj, num(row['PosAng']), num(row['SurfBr']), row['Const'] or None,
+                                mag, bande,
+                                maj, mn if mn is not None else maj, num(row['PosAng']), num(row['SurfBr']),
+                                CONSTELLATIONS.get(row['Const'], row['Const']) or None,
                                 sorted(set(a for a in alias if a != nom)), communs])
             for a in alias: vus.add(norm(a))
 
@@ -174,9 +191,12 @@ for ligne in open(os.path.join(src, 'st_catalog.txt'), encoding='utf-8'):
     maj = num(c[7]) or None
     mn = num(c[8]) or None
     vmag, bmag = num(c[4]), num(c[3])
-    vmag = None if vmag is None or vmag >= 99 else vmag
-    bmag = None if bmag is None or bmag >= 99 else bmag
-    if typ[1] == 'sombre':  # pour les nébuleuses obscures, la « magnitude » de Stellarium est une classe d'opacité
+    vmag = None if vmag is None or vmag >= 99 or vmag == 0 else vmag   # 0 et 99 : « non renseigné »
+    bmag = None if bmag is None or bmag >= 99 or bmag == 0 else bmag
+    # Nébuleuses obscures : la « magnitude » de Stellarium est une classe d'opacité. Nébuleuses par réflexion ou
+    # diffuses (van den Bergh, Cederblad, Sharpless…) : c'est celle de l'étoile qui les éclaire, pas celle de la
+    # nébuleuse. Seules les nébuleuses planétaires ont une magnitude intégrée exploitable.
+    if typ[0] == 'nebuleuse' and typ[1] != 'planetaire':
         vmag = bmag = None
     # nébuleuses planétaires connues seulement par leur numéro PK : on garde les grandes (≥ 1′)
     if desig[0][0] == 'PK' and (maj or 0) < 1:
@@ -193,8 +213,9 @@ for ligne in open(os.path.join(src, 'st_catalog.txt'), encoding='utf-8'):
             if nc not in communs: communs.append(nc)
     ra = num(c[1]) / 15
     dec = num(c[2])
+    mag, bande = magnitude(typ[0], vmag, bmag)
     lignes_st.append([ident(noms[0]), noms[0], typ[0], typ[1], r(ra, 5), r(dec, 4),
-                      vmag if vmag is not None else bmag, 'V' if vmag is not None else ('B' if bmag is not None else None),
+                      mag, bande,
                       maj, mn if mn else maj, num(c[9]) or None, None, None, noms[1:], communs])
 
 # --- Étoiles jusqu'à la magnitude 6 -----------------------------------------------------------
@@ -207,6 +228,27 @@ def proche(ra, dec):
         if abs(d - dec) < 0.05 and abs(((a - ra + 180) % 360) - 180) * math.cos(math.radians(dec)) < 0.05:
             return True
     return False
+# Noms propres. Le fichier de noms attribue parfois le même nom à plusieurs étoiles (« Tarazed » à γ et à η de
+# l'Aigle) : on ne le garde que pour l'étoile de la sélection qui le porte déjà, sinon pour la plus brillante.
+NOMS_FAUX = {"Becklin's Star"}   # donné à θ1 Ori, qui n'est pas l'objet de Becklin-Neugebauer
+noms_sel = {s['nom'] for s in etoiles_sel} | {a for s in etoiles_sel for a in s['alias']}
+mag_hip = {str(f['id']): f['properties']['mag'] for f in stars}
+porteur = {}
+for hip, n in noms_et.items():
+    nom = n.get('name')
+    if nom and hip in mag_hip and (nom not in porteur or mag_hip[hip] < mag_hip[porteur[nom]]):
+        porteur[nom] = hip
+
+def nom_propre(hip, n):
+    nom = n.get('name')
+    if not nom or nom in NOMS_FAUX or nom in noms_sel or porteur.get(nom) != str(hip):
+        return None
+    return nom
+
+def propre(s):
+    """Espaces fines et marques d'écriture invisibles → texte simple ; « undefined3 » est υ3 (défaut de la source)."""
+    return re.sub(r'[\u2000-\u200f\u00a0]+', ' ', s or '').replace('undefined', 'υ').strip()
+
 lignes_et = []
 for f in stars:
     hip = f['id']
@@ -214,14 +256,14 @@ for f in stars:
     ra = (lon % 360) / 15
     if proche(lon % 360, lat):
         continue
-    n = noms_et.get(str(hip), {})
+    n = {k: propre(v) if isinstance(v, str) else v for k, v in noms_et.get(str(hip), {}).items()}
     desig = None
     if n.get('bayer'):
         desig = f"{n['bayer']} {n['c']}"
     elif n.get('flam'):
         desig = f"{n['flam']} {n['c']}"
     alias = []
-    nom = n.get('name') or desig or f'HIP {hip}'
+    nom = nom_propre(hip, n) or desig or f'HIP {hip}'
     if desig and desig != nom: alias.append(desig)
     if n.get('flam') and n.get('bayer'): alias.append(f"{n['flam']} {n['c']}")
     alias.append(f'HIP {hip}')
@@ -238,7 +280,8 @@ def ecrire(nom, meta, lignes):
 
 ecrire('openngc.json', {
     'source': 'OpenNGC (https://github.com/mattiaverga/OpenNGC) : NGC, IC et addendum',
-    'licence': 'CC-BY-SA-4.0', 'attribution': 'OpenNGC — Mattia Verga et contributeurs'}, lignes_ongc)
+    'licence': 'GPL-3.0-or-later pour le fichier combiné : données OpenNGC (CC-BY-SA-4.0, compatible à sens unique avec la GPLv3) et noms usuels complémentaires repris de Stellarium (GPL-2.0-or-later)',
+    'attribution': 'OpenNGC — Mattia Verga et contributeurs ; projet Stellarium pour une partie des noms usuels'}, lignes_ongc)
 ecrire('nebuleuses-amas.json', {
     'source': 'Catalogue d\'objets du ciel profond de Stellarium 3.23 (Sharpless, Barnard, LBN, LDN, van den Bergh, RCW, Cederblad, Collinder, Melotte, Trumpler, Stock, Ruprecht, DWB, Arp, HCG, PK)',
     'licence': 'GPL-2.0-or-later', 'attribution': 'Projet Stellarium (Alexander Wolf et contributeurs), d\'après les catalogues d\'origine'}, lignes_st)

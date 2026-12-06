@@ -17,6 +17,10 @@ export const OPTIONS_NUIT = {
   horizon: null,         // profil d'horizon local (8 valeurs, °)
 };
 
+export const SOLEIL_NUIT = -18;     // nuit astronomique
+export const SOLEIL_NAUTIQUE = -12; // repli quand le Soleil ne descend pas sous −18°
+export const ALTITUDE_MIN_BRILLANT = 20;
+
 /** Réfraction atmosphérique (°) pour une hauteur vraie h (°), formule de Sæmundsson. */
 export function refraction(hDeg) {
   if (hDeg < -1.5) return 0;
@@ -60,12 +64,18 @@ export function preparerNuit(lieu, dateStr, opts = {}) {
   }
   const milieu = new Date((debut.getTime() + fin.getTime()) / 2);
   const ill = A.Illumination(A.Body.Moon, milieu);
-  // Nuit astronomique : premier et dernier échantillon sous −18°
-  const sombres = echantillons.filter((e) => e.soleil < -18);
+  // Nuit astronomique : premier et dernier échantillon sous −18°. Aux hautes latitudes en été, le Soleil ne descend
+  // pas aussi bas : on retient alors le crépuscule nautique (−12°), ciel imparfait mais exploitable.
+  const periode = (seuil) => {
+    const sombres = echantillons.filter((e) => e.soleil < seuil);
+    return sombres.length ? { debut: sombres[0].t, fin: sombres[sombres.length - 1].t, heures: (sombres.length * o.pasMin) / 60, seuil } : null;
+  };
+  const nuitAstro = periode(SOLEIL_NUIT);
+  const nuitSombre = nuitAstro || periode(SOLEIL_NAUTIQUE);
   return {
     lieu, dateStr, debut, fin, milieu, pasMin: o.pasMin, echantillons,
     luneFraction: ill.phase_fraction, lunePhase: A.MoonPhase(milieu),
-    nuitAstro: sombres.length ? { debut: sombres[0].t, fin: sombres[sombres.length - 1].t, heures: (sombres.length * o.pasMin) / 60 } : null,
+    nuitAstro, nuitSombre, seuilSoleil: nuitSombre ? nuitSombre.seuil : SOLEIL_NUIT,
   };
 }
 
@@ -85,7 +95,9 @@ export function fenetreObservation(cible, nuit, opts = {}) {
   const lieu = nuit.lieu;
   const typeCible = cible.corps ? CORPS[cible.corps].type : cible.type;
   const brillant = ['planete', 'lune', 'soleil'].includes(typeCible);
-  const soleilMax = typeCible === 'soleil' ? 90 : brillant ? o.soleilMaxBrillant : o.soleilMax;
+  // Planètes, Lune et Soleil restent bas sur l'écliptique : on accepte 20° pour eux (poses courtes, peu sensibles au fond de ciel).
+  const altitudeMin = brillant ? Math.min(o.altitudeMin, ALTITUDE_MIN_BRILLANT) : o.altitudeMin;
+  const soleilMax = typeCible === 'soleil' ? 90 : brillant ? o.soleilMaxBrillant : Math.max(o.soleilMax, nuit.seuilSoleil ?? o.soleilMax);
   let pos = null;
   if (!cible.corps) pos = positionApparente(cible, nuit.milieu, lieu);
   const points = [];
@@ -98,7 +110,7 @@ export function fenetreObservation(cible, nuit, opts = {}) {
       ({ alt, az, ra, dec } = altAz(cible, e.t, lieu));
     }
     const sep = separation(ra, dec, e.lune.ra, e.lune.dec);
-    const horizon = Math.max(o.altitudeMin, hauteurHorizon(o.horizon, az));
+    const horizon = Math.max(altitudeMin, hauteurHorizon(o.horizon, az));
     const sombre = typeCible === 'soleil' ? alt > 0 : e.soleil < soleilMax;
     const utile = sombre && alt >= horizon;
     const lune = !brillant && luneGenante(e, sep, nuit.luneFraction, o.bandeEtroite);
@@ -127,6 +139,7 @@ export function fenetreObservation(cible, nuit, opts = {}) {
     altMax: meilleur ? meilleur.alt : Math.max(...points.map((p) => p.alt)),
     meilleurInstant: meilleur ? meilleur.t : null,
     sepLuneMin: utiles.length ? Math.min(...utiles.map((p) => p.sep)) : null,
+    altitudeMin, seuilSoleil: soleilMax,
   };
 }
 
@@ -142,7 +155,7 @@ const TYPES_ETENDUS = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire']
 export function planifierNuit({ cibles, config, nuit, options = {} }) {
   const opt = config && config.camera ? optiqueEffective(config) : null;
   const cam = config ? config.camera : null;
-  const sqm = options.sqm ?? O.BORTLE_SQM[options.bortle ?? 5];
+  const sqm = options.sqm ?? O.BORTLE_SQM[Math.min(9, Math.max(1, Math.round(+options.bortle) || 5))];
   const filtres = (config && config.filtres) || [];
   const bandeEtroite = filtres.some((f) => ['bande_etroite', 'dual_band'].includes(f.specs.type_filtre));
   let fov = null;

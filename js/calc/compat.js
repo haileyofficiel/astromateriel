@@ -1,6 +1,6 @@
 // Vérifications de compatibilité d'une configuration (constructeur, §5.2 du cahier des charges).
 // Fonctions pures : elles reçoivent les objets équipement (pas des identifiants).
-import { diagonale, echantillonnage } from './optics.js';
+import { diagonale, echantillonnage, ouvertureObjectif } from './optics.js';
 
 /** Tirage mécanique (mm) des montures d'appareils photo à baïonnette. */
 export const TIRAGES_BAIONNETTE = { EF: 44.0, F: 46.5, E: 18.0, Z: 16.0, RF: 20.0, MFT: 19.25, L: 20.0, X: 17.7 };
@@ -47,7 +47,8 @@ export function optiqueEffective(config) {
     const s = optique.specs;
     const F = config.focaleZoom && config.focaleZoom >= s.focale_min_mm && config.focaleZoom <= s.focale_max_mm
       ? config.focaleZoom : s.focale_max_mm;
-    const N = config.ouvertureObjectif && config.ouvertureObjectif >= s.ouverture_max ? config.ouvertureObjectif : s.ouverture_max;
+    const Nmin = ouvertureObjectif(s, F);
+    const N = config.ouvertureObjectif && config.ouvertureObjectif >= Nmin ? config.ouvertureObjectif : Nmin;
     return {
       focale: F, ouverture: F / N, N, obstructionPct: 0,
       cercleImage: COUVERTURE_OBJECTIF_MM[s.couverture] ?? null,
@@ -70,20 +71,24 @@ export function optiqueEffective(config) {
   };
 }
 
-/** Masse (kg) de la charge utile portée par la monture. */
+const enGrammes = (kg) => (kg == null ? null : kg * 1000);
+
+/** Masse (kg) de la charge utile portée par la monture ; `inconnus` liste les éléments dont le poids manque. */
 export function chargeUtileKg(config) {
   let g = 0;
   const parts = [];
-  const add = (label, grams) => { if (grams) { g += grams; parts.push({ label, kg: grams / 1000 }); } };
+  const inconnus = [];
+  // Un poids absent de la fiche (null) n'est pas un poids nul : l'élément est signalé comme non compté.
+  const add = (label, grams) => { if (grams) { g += grams; parts.push({ label, kg: grams / 1000 }); } else if (grams == null || Number.isNaN(grams)) inconnus.push(label); };
   if (config.camera) add(config.camera.modele, config.camera.specs.poids_g);
-  if (config.optique) add(config.optique.modele, config.optique.type === 'objectif' ? config.optique.specs.poids_g : config.optique.specs.poids_kg * 1000);
+  if (config.optique) add(config.optique.modele, config.optique.type === 'objectif' ? config.optique.specs.poids_g : enGrammes(config.optique.specs.poids_kg));
   if (config.reducteur) add(config.reducteur.modele, config.reducteur.specs.poids_g);
   if (config.guidage) add(config.guidage.modele, config.guidage.specs.poids_g);
   if (config.cameraGuidage) add(config.cameraGuidage.modele, config.cameraGuidage.specs.poids_g);
   if (config.tete && config.monture && config.monture.specs.type_monture === 'equatoriale_tracker' && config.tete.specs.type_tete === 'photo_rotule') {
-    add(config.tete.modele, config.tete.specs.poids_kg * 1000);
+    add(config.tete.modele, enGrammes(config.tete.specs.poids_kg));
   }
-  return { kg: g / 1000, detail: parts };
+  return { kg: g / 1000, detail: parts, inconnus };
 }
 
 /**
@@ -95,10 +100,12 @@ export function cheminConnexion(sortie, camera) {
   const tirageCam = camera.specs.tirage_capteur_mm;
   if (TIRAGES_BAIONNETTE[entree] !== undefined) {
     // Appareil photo : bague T (M42 ou M48 → baïonnette) qui ramène le capteur à 55 mm du filetage.
-    const viaFiletage = sortie === 'M48' || sortie === 'M42' ? [] : ADAPTATEURS_FILETAGE.filter((a) => a.de === sortie && (a.vers === 'M48' || a.vers === 'M42')).slice(0, 1).map((a) => a.nom);
-    if (sortie !== 'M48' && sortie !== 'M42' && viaFiletage.length === 0) return { ok: false };
-    const filetageBague = sortie === 'M48' ? 'M48' : 'M42';
-    return { ok: true, adaptateurs: [...viaFiletage, `Bague T ${filetageBague} → ${entree}`], tirageMin: 55 };
+    const direct = sortie === 'M48' || sortie === 'M42';
+    const via = direct ? null : ADAPTATEURS_FILETAGE.find((a) => a.de === sortie && (a.vers === 'M48' || a.vers === 'M42'));
+    if (!direct && !via) return { ok: false };
+    // La bague T se visse sur le filetage réellement présenté : celui de la sortie, ou celui de l'adaptateur.
+    const filetageBague = direct ? sortie : via.vers;
+    return { ok: true, adaptateurs: [...(via ? [via.nom] : []), `Bague T ${filetageBague} → ${entree}`], tirageMin: 55 };
   }
   if (sortie === entree) return { ok: true, adaptateurs: [], tirageMin: tirageCam ?? 0 };
   const direct = ADAPTATEURS_FILETAGE.find((a) => a.de === sortie && a.vers === entree);
@@ -190,6 +197,7 @@ export function verifierConfiguration(config) {
     const params = { charge: round1(charge.kg), capacite: cap, pct: Math.round(ratio * 100), recommande: round1(cap * MARGE_CHARGE) };
     if (ratio > 1) push('erreur', 'charge_depassee', params);
     else if (ratio > MARGE_CHARGE) push('avertissement', 'charge_marge', params);
+    else if (charge.inconnus.length) push('avertissement', 'charge_incomplete', { ...params, elements: charge.inconnus.join(', ') });
     else push('ok', 'charge_ok', params);
     if (monture.specs.type_monture === 'equatoriale_tracker' && !(tete && tete.specs.type_tete === 'equatoriale')) {
       push('avertissement', 'base_equatoriale_requise');
@@ -199,7 +207,7 @@ export function verifierConfiguration(config) {
   if (trepied) {
     const total = charge.kg + (monture ? monture.specs.poids_kg : 0) + (tete ? tete.specs.poids_kg : 0);
     if (total > trepied.specs.charge_max_kg) push('erreur', 'trepied_surcharge', { total: round1(total), capacite: trepied.specs.charge_max_kg });
-    else push('ok', 'trepied_ok', { total: round1(total), capacite: trepied.specs.charge_max_kg });
+    else if (!charge.inconnus.length) push('ok', 'trepied_ok', { total: round1(total), capacite: trepied.specs.charge_max_kg });
   }
   if (tete && tete.specs.charge_max_kg && charge.kg > tete.specs.charge_max_kg) {
     push('erreur', 'tete_surcharge', { charge: round1(charge.kg), capacite: tete.specs.charge_max_kg });
@@ -221,7 +229,7 @@ export function verifierConfiguration(config) {
   // Filtres
   for (const f of filtres) {
     if (f.specs.type_filtre === 'solaire') push('info', 'filtre_solaire', { filtre: f.modele });
-    if (optique && optique.type === 'objectif' && f.specs.formats && !f.specs.formats.includes('clip') && optique.specs.filetage_filtre_mm === null && f.specs.type_filtre !== 'solaire') {
+    if (optique && optique.type === 'objectif' && f.specs.formats && !f.specs.formats.includes('clip') && optique.specs.filetage_filtre_mm === 0 && f.specs.type_filtre !== 'solaire') {
       push('avertissement', 'filtre_objectif_sans_filetage', { filtre: f.modele });
     }
     if (f.specs.epaisseur_mm && optique && optique.type === 'telescope' && f.specs.type_filtre !== 'solaire') {

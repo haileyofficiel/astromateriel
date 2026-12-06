@@ -67,7 +67,7 @@ export function rechercherCible(cibles, requete, limite = 12) {
   const scores = [];
   for (const c of cibles) {
     let noms = nomsNormalises.get(c);
-    if (!noms) { noms = [c.nom, ...(c.alias || []), ...(c.noms_communs || [])].map(normaliser); nomsNormalises.set(c, noms); }
+    if (!noms) { noms = [c.nom, ...(c.alias || []), ...(c.noms_communs || []), ...(c.noms_fr || [])].map(normaliser); nomsNormalises.set(c, noms); }
     let score = -1;
     if (noms.some((n) => n === q)) score = 3;
     else if (noms.some((n) => n.startsWith(q))) score = 2;

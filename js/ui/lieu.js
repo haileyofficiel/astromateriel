@@ -8,6 +8,27 @@ import { BORTLE_SQM } from '../calc/optics.js';
 
 const fuseauAppareil = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 
+/** Coordonnées, fuseau, Bortle et horizon remis au propre (données importées ou reçues par lien) ; null si la position est invalide. */
+export function positionPropre(s) {
+  if (!s || typeof s !== 'object') return null;
+  const lat = typeof s.lat === 'number' ? s.lat : NaN; const lon = typeof s.lon === 'number' ? s.lon : NaN;
+  if (!(lat >= -90 && lat <= 90) || !(lon >= -180 && lon <= 180)) return null;
+  const alt = typeof s.altitude_m === 'number' && Number.isFinite(s.altitude_m) ? Math.max(-500, Math.min(9000, Math.round(s.altitude_m))) : 0;
+  const bortle = Number.isInteger(s.bortle) && s.bortle >= 1 && s.bortle <= 9 ? s.bortle : null;
+  const horizon = Array.isArray(s.horizon) && s.horizon.length === 8 && s.horizon.every((x) => typeof x === 'number' && x >= 0 && x <= 90) ? [...s.horizon] : [0, 0, 0, 0, 0, 0, 0, 0];
+  return {
+    nom: typeof s.nom === 'string' && s.nom.trim() ? s.nom.trim().slice(0, 80) : t('ma_position'), lat, lon, altitude_m: alt,
+    fuseau: typeof s.fuseau === 'string' && fuseauValide(s.fuseau) ? s.fuseau : fuseauApproximatif(lon), bortle, horizon,
+  };
+}
+
+/** Site favori importé : identifiant et position valides, sinon null. */
+export function sitePropre(s) {
+  const p = positionPropre(s);
+  if (!p || typeof s.id !== 'string' || !/^[\w-]{1,40}$/.test(s.id)) return null;
+  return { id: s.id, ...p };
+}
+
 /** Lieu effectif, prêt pour les calculs. */
 export function lieuCourant() {
   const l = state.lieu;
@@ -22,7 +43,7 @@ export function lieuCourant() {
   const bortle = +(l.bortle ?? base.bortle ?? base.bortleDefaut ?? 5);
   return {
     nom: base.nom || t('ma_position'), lat: +base.lat, lon: +base.lon, altitude_m: +(base.altitude_m || 0),
-    fuseau: fuseauValide(base.fuseau) ? base.fuseau : 'UTC', bortle, horizon: (base.horizon || l.horizon || []).map(Number),
+    fuseau: fuseauValide(base.fuseau) ? base.fuseau : 'UTC', bortle, horizon: (Array.isArray(base.horizon) ? base.horizon : Array.isArray(l.horizon) ? l.horizon : []).map((x) => +x || 0),
     bortleEstime: l.bortle == null && base.bortle == null && base.bortleDefaut == null,
   };
 }
@@ -41,12 +62,25 @@ function decalageHeures(tz) {
   return (m[1] === '-' ? -1 : 1) * (+m[2] + (+m[3] || 0) / 60);
 }
 
+/**
+ * Fuseau d'une position saisie ou pointée sur la carte : celui qu'on utilisait tant qu'il reste plausible à cette
+ * longitude, sinon le fuseau « nautique » de la longitude. Sans cela, des coordonnées à Sydney saisies depuis la
+ * France garderaient l'heure de Paris et toutes les heures affichées seraient décalées de dix heures.
+ */
+// Écart toléré entre l'heure légale et l'heure « de la longitude » : l'Espagne en été est à UTC+2 pour une
+// longitude qui donnerait UTC, la Chine occidentale à UTC+8 pour UTC+5. Au-delà de 3 h, le fuseau n'est plus crédible.
+const ECART_FUSEAU_MAX_H = 3;
+function fuseauPourPosition(lon, actuel) {
+  const approx = fuseauApproximatif(lon);
+  return fuseauValide(actuel) && Math.abs(decalageHeures(actuel) - decalageHeures(approx)) <= ECART_FUSEAU_MAX_H ? actuel : approx;
+}
+
 /** Construit le panneau ; `onChange` est appelé après toute modification du lieu. */
 export function panneauLieu(onChange) {
   const racine = h('section', { class: 'panel lieu', 'aria-labelledby': 'lieu-titre' });
   const carte = composantCarte(({ lat, lon }) => {
     const L = lieuCourant();
-    changer({ mode: 'gps', nom: t('point_carte'), lat, lon, precision_m: null, fuseau: L.fuseau, altitude_m: L.altitude_m, bortle: null });
+    changer({ mode: 'gps', nom: t('point_carte'), lat, lon, precision_m: null, fuseau: fuseauPourPosition(lon, L.fuseau), altitude_m: L.altitude_m, bortle: null });
     toast(t('carte_lieu_choisi'));
   });
   const changer = (maj, rerender = true) => {
@@ -90,14 +124,14 @@ export function panneauLieu(onChange) {
     const appliquerSaisie = () => {
       const c = parseCoordonnees(saisie.value);
       if (!c) { retour.className = 's-echec'; retour.textContent = `✗ ${t('coord_non_reconnues')}`; saisie.focus(); return; }
-      changer({ mode: 'gps', nom: t('position_perso'), lat: c.lat, lon: c.lon, precision_m: null, fuseau: l.mode === 'gps' ? l.fuseau : fuseauAppareil() });
+      changer({ mode: 'gps', nom: t('position_perso'), lat: c.lat, lon: c.lon, precision_m: null, fuseau: fuseauPourPosition(c.lon, l.mode === 'gps' ? l.fuseau : fuseauAppareil()) });
       toast(`${formatDMS(c.lat, 'lat')}, ${formatDMS(c.lon, 'lon')}`);
     };
 
     // Champs détaillés
     const num = (cle, label, attrs) => h('label', { class: 'field' }, h('span', {}, label),
       h('input', { type: 'number', inputmode: 'decimal', step: 'any', value: l.mode === 'gps' ? l[cle] : L[cle === 'altitude_m' ? 'altitude_m' : cle], disabled: !perso, ...attrs,
-        onchange: (ev) => { const v = parseFloat(ev.target.value); if (Number.isFinite(v)) changer({ [cle]: v }); } }));
+        onchange: (ev) => { const v = parseFloat(ev.target.value); if (Number.isFinite(v)) changer({ [cle]: Math.min(attrs.max, Math.max(attrs.min, v)) }); else rendre(); } }));
 
     const fuseaux = listeFuseaux();
     const listeTz = h('datalist', { id: 'liste-fuseaux' }, fuseaux.map((z) => h('option', { value: z })));
@@ -158,7 +192,7 @@ export function panneauLieu(onChange) {
     }
 
     remplir(racine,
-      h('h3', { id: 'lieu-titre' }, t('lieu_observation')),
+      h('h2', { id: 'lieu-titre' }, t('lieu_observation')),
       h('div', { class: 'row' }, h('label', { class: 'field', style: 'flex:2 1 14rem' }, h('span', {}, t('lieu')), select), btnGps),
       h('div', { class: 'row' },
         h('label', { class: 'field', style: 'flex:3 1 16rem' }, h('span', {}, t('coord_gps')), saisie),
@@ -184,7 +218,7 @@ export function panneauLieu(onChange) {
         h('label', { class: 'field', style: 'flex:2 1 14rem' }, h('span', {}, t('fuseau')), champTz),
         h('button', { type: 'button', onclick: () => changer({ fuseau: fuseauAppareil() }) }, t('fuseau_appareil')),
         listeTz) : null,
-      perso && ecartTz >= 2 ? h('p', { class: 's-limite' }, t('fuseau_a_verifier', { tz: L.fuseau, approx: decalage(tzApprox) })) : null,
+      perso && ecartTz > ECART_FUSEAU_MAX_H ? h('p', { class: 's-limite' }, t('fuseau_a_verifier', { tz: L.fuseau, approx: decalage(tzApprox) })) : null,
       h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, `${t('bortle')}${L.bortleEstime ? ` (${t('estimation')})` : ''}`), bortle)),
       horizon,
       sites,

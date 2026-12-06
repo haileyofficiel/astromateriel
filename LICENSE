@@ -20,5 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Les fichiers de données data/targets/deep-sky.json (CC-BY-SA-4.0, OpenNGC) et
-js/vendor/astronomy.js (MIT, Don Cross) restent sous leurs licences d'origine.
+Cette licence couvre le code et les données saisies par le projet. Le code tiers
+embarqué (js/vendor/, fonts/) et les données dérivées de catalogues publics
+(OpenNGC, Stellarium, Hipparcos, Lensfun) restent sous leurs licences d'origine,
+détaillées fichier par fichier dans NOTICE.md ; les textes sont dans licences/.

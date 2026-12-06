@@ -26,8 +26,97 @@ TYPES = {
     "RfN": ("nebuleuse", "reflexion"), "Neb": ("nebuleuse", None), "SNR": ("nebuleuse", "remanent_supernova"),
     "Cl+N": ("nebuleuse", "amas_et_nebuleuse"), "*Ass": ("amas_ouvert", "association"),
     "DrkN": ("nebuleuse", "sombre"), "**": ("etoile", "double"), "*": ("etoile", None),
-    "Other": ("amas_ouvert", "nuage_stellaire"), "Dup": (None, None),
+    "Other": ("amas_ouvert", "asterisme"), "Dup": (None, None),
 }
+
+# Compléments saisis à la main : OpenNGC ne donne pas toujours le nom d'usage, et ses dimensions sont
+# parfois celles de l'amas central et non de la nébuleuse que l'on photographie. « noms » passe en tête
+# des noms usuels, « fr » alimente noms_fr, « taille » et « sous_type » remplacent la valeur d'OpenNGC.
+EM, AN, RF = "emission", "amas_et_nebuleuse", "reflexion"
+COMPLEMENTS = {
+    "m1": {"fr": ["Nébuleuse du Crabe"]},
+    "m8": {"fr": ["Nébuleuse de la Lagune"], "sous_type": EM},
+    "m11": {"fr": ["Amas du Canard sauvage"]},
+    "m13": {"fr": ["Grand amas d'Hercule"]},
+    "m15": {"noms": ["Great Pegasus Cluster"]},
+    "m16": {"fr": ["Nébuleuse de l'Aigle"], "taille": [35.0, 28.0], "sous_type": AN},
+    "m17": {"noms": ["Omega Nebula", "Swan Nebula"], "fr": ["Nébuleuse Oméga"], "sous_type": EM},
+    "m20": {"fr": ["Nébuleuse Trifide"], "sous_type": EM},
+    "m22": {"noms": ["Sagittarius Cluster"]},
+    "m27": {"fr": ["Nébuleuse de l'Haltère"]},
+    "m31": {"fr": ["Galaxie d'Andromède"]},
+    "m33": {"fr": ["Galaxie du Triangle"]},
+    "m42": {"noms": ["Orion Nebula"], "fr": ["Grande nébuleuse d'Orion"]},
+    "m44": {"noms": ["Beehive Cluster"], "fr": ["Amas de la Crèche"]},
+    "m45": {"fr": ["Pléiades"]},
+    "m51": {"fr": ["Galaxie du Tourbillon"]},
+    "m57": {"fr": ["Nébuleuse de l'Anneau"]},
+    "m63": {"fr": ["Galaxie du Tournesol"]},
+    "m64": {"fr": ["Galaxie de l'Œil noir"]},
+    "m65": {"noms": ["Leo Triplet"], "fr": ["Triplet du Lion"]},
+    "m66": {"noms": ["Leo Triplet"], "fr": ["Triplet du Lion"]},
+    "m74": {"noms": ["Phantom Galaxy"], "fr": ["Galaxie du Fantôme"]},
+    "m77": {"noms": ["Cetus A"]},
+    "m81": {"fr": ["Galaxie de Bode"]},
+    "m82": {"fr": ["Galaxie du Cigare"]},
+    "m83": {"fr": ["Galaxie du Moulinet austral"]},
+    "m84": {"noms": ["Markarian's Chain"], "fr": ["Chaîne de Markarian"]},
+    "m86": {"noms": ["Markarian's Chain"], "fr": ["Chaîne de Markarian"]},
+    "m87": {"noms": ["Virgo A"]},
+    "m97": {"fr": ["Nébuleuse du Hibou"]},
+    "m101": {"noms": ["Pinwheel Galaxy"], "fr": ["Galaxie du Moulinet"]},
+    "m104": {"fr": ["Galaxie du Sombrero"]},
+    "ic1396": {"noms": ["Elephant's Trunk Nebula"], "fr": ["Nébuleuse de la Trompe d'éléphant"], "taille": [170.0, 140.0]},
+    "ic1805": {"noms": ["Heart Nebula"], "fr": ["Nébuleuse du Cœur"], "taille": [150.0, 150.0]},
+    "ic1848": {"noms": ["Soul Nebula"], "fr": ["Nébuleuse de l'Âme"], "taille": [150.0, 75.0]},
+    "ic405": {"fr": ["Nébuleuse de l'Étoile flamboyante"], "sous_type": EM},
+    "ic410": {"noms": ["Tadpoles Nebula"], "fr": ["Nébuleuse des Têtards"], "sous_type": EM},
+    # IC 434 est le rideau d'hydrogène sur lequel se découpe la Tête de Cheval (Barnard 33) ; la Flamme est NGC 2024.
+    "ic434": {"remplace": ["Horsehead Nebula", "Orion B"], "fr": ["Nébuleuse de la Tête de Cheval"]},
+    "ic443": {"noms": ["Jellyfish Nebula"], "fr": ["Nébuleuse de la Méduse"]},
+    "ic4592": {"noms": ["Blue Horsehead Nebula"]},
+    "ic5070": {"fr": ["Nébuleuse du Pélican"]},
+    "ngc104": {"noms": ["47 Tucanae"]},
+    "ngc253": {"noms": ["Sculptor Galaxy"], "fr": ["Galaxie du Sculpteur"]},
+    "ngc281": {"noms": ["Pacman Nebula"]},
+    "ngc869": {"noms": ["Double Cluster"], "fr": ["Double amas de Persée"]},
+    "ngc884": {"noms": ["Double Cluster"], "fr": ["Double amas de Persée"]},
+    "ngc1499": {"fr": ["Nébuleuse Californie"], "sous_type": EM},
+    "ngc1909": {"fr": ["Nébuleuse de la Tête de Sorcière"]},
+    "ngc2024": {"noms": ["Flame Nebula"], "fr": ["Nébuleuse de la Flamme"], "sous_type": EM},
+    "ngc2237": {"noms": ["Rosette Nebula"], "fr": ["Nébuleuse de la Rosette"], "sous_type": EM},
+    "ngc2239": {"noms": ["Rosette Cluster"]},
+    "ngc2264": {"noms": ["Cone Nebula"], "fr": ["Nébuleuse du Cône"]},
+    "ngc2359": {"noms": ["Thor's Helmet"], "fr": ["Casque de Thor"]},
+    "ngc3372": {"fr": ["Nébuleuse de la Carène"]},
+    "ngc3628": {"noms": ["Hamburger Galaxy", "Leo Triplet"], "fr": ["Triplet du Lion"]},
+    "ngc4565": {"fr": ["Galaxie de l'Aiguille"]},
+    "ngc4631": {"fr": ["Galaxie de la Baleine"]},
+    "ngc5907": {"noms": ["Splinter Galaxy"]},
+    "ngc6188": {"sous_type": EM},
+    "ngc6543": {"fr": ["Nébuleuse de l'Œil de Chat"]},
+    "ngc6888": {"fr": ["Nébuleuse du Croissant"]},
+    "ngc6946": {"fr": ["Galaxie du Feu d'artifice"]},
+    # NGC 6960 est le seul filament ouest (le « Balai de sorcière ») ; 210′ × 160′ est la taille de toute la Boucle du Cygne.
+    "ngc6960": {"noms": ["Western Veil", "Witch's Broom"], "fr": ["Dentelles du Cygne (ouest)"], "taille": [70.0, 6.0]},
+    "ngc6992": {"fr": ["Dentelles du Cygne (est)"]},
+    "ngc7000": {"fr": ["Nébuleuse de l'Amérique du Nord"], "taille": [120.0, 100.0]},
+    "ngc7023": {"fr": ["Nébuleuse de l'Iris"], "sous_type": RF},
+    "ngc7293": {"fr": ["Nébuleuse de l'Hélice"]},
+    "ngc7635": {"fr": ["Nébuleuse de la Bulle"]},
+    "ngc7789": {"noms": ["Caroline's Rose"]},
+}
+# OpenNGC découpe le Serpent en deux moitiés (Se1 : tête, Se2 : queue) ; l'abréviation de l'UAI est « Ser ».
+CONSTELLATIONS = {"Se1": "Ser", "Se2": "Ser"}
+
+def magnitude(typ, vmag, bmag):
+    """Magnitude retenue et bande. Pour quelques galaxies, la magnitude V d'OpenNGC est plus faible que B de
+    plusieurs magnitudes (NGC 253 : V 11,1 pour B 7,9), ce qui est physiquement impossible : on prend alors B."""
+    if vmag is not None and bmag is not None and typ == "galaxie" and vmag - bmag > 1.5:
+        return bmag, "B"
+    if vmag is not None:
+        return vmag, "V"
+    return (bmag, "B") if bmag is not None else (None, None)
 
 def display_name(name):
     m = re.match(r"^(NGC|IC)0*(\d+)(.*)$", name)
@@ -80,24 +169,32 @@ for r in rows:
     for ident in (r["identifiers"] or "").split(","):
         if re.match(r"^C \d+$", ident):  # catalogue Caldwell
             aliases.append("Caldwell " + ident[2:].lstrip("0"))
-    mag = r["vmag"] if r["vmag"] is not None else r["bmag"]
+    mag, bande = magnitude(typ, r["vmag"], r["bmag"])
     aliases = [a for a in aliases if not re.match(r"^M0\d", a)]
+    ident = nom.replace(" ", "").lower()
+    plus = COMPLEMENTS.get(ident, {})
+    communs = list(dict.fromkeys(plus.get("remplace") or (plus.get("noms", []) + communs)))
+    taille = [r["majax"], r["minax"] if r["minax"] is not None else r["majax"]] if r["majax"] else None
     out.append({
-        "id": nom.replace(" ", "").lower(),
+        "id": ident,
         "nom": nom,
         "noms_communs": communs,
+        "noms_fr": plus.get("fr", []),
         "alias": sorted(set(a for a in aliases if a != nom)),
-        "type": typ, "sous_type": sous,
+        "type": typ, "sous_type": plus.get("sous_type", sous),
         "ascension_droite_h": round(math.degrees(r["ra"]) / 15, 5),
         "declinaison_deg": round(math.degrees(r["dec"]), 4),
         "magnitude": mag,
-        "bande_magnitude": "V" if r["vmag"] is not None else ("B" if r["bmag"] is not None else None),
-        "taille_apparente_arcmin": [r["majax"], r["minax"] if r["minax"] is not None else r["majax"]] if r["majax"] else None,
-        "angle_position_deg": r["pa"],
-        "brillance_surface": r["sbrightn"],
-        "constellation": r["const"],
-        "source": "OpenNGC",
+        "bande_magnitude": bande,
+        "taille_apparente_arcmin": plus.get("taille", taille),
+        # l'angle de position et la brillance de surface d'OpenNGC ne valent plus pour une taille corrigée
+        "angle_position_deg": None if "taille" in plus else r["pa"],
+        "brillance_surface": None if "taille" in plus else r["sbrightn"],
+        "constellation": CONSTELLATIONS.get(r["const"], r["const"]),
+        "source": "OpenNGC" + (" ; noms usuels et dimensions complétés à la main" if plus else ""),
     })
+absents = set(COMPLEMENTS) - {c["id"] for c in out}
+assert not absents, f"compléments sans cible : {absents}"
 
 def key(t):
     m = re.match(r"^M(\d+)$", t["nom"])
@@ -105,7 +202,7 @@ def key(t):
 out.sort(key=key)
 with open(f"{out_dir}/deep-sky.json", "w") as f:
     json.dump({
-        "source": "OpenNGC (https://github.com/mattiaverga/OpenNGC), extrait via pyongc 1.2.2",
+        "source": "OpenNGC (https://github.com/mattiaverga/OpenNGC), extrait via pyongc 1.2.2 ; noms français, noms d'usage manquants et dimensions de quelques grandes nébuleuses complétés à la main",
         "licence": "CC-BY-SA-4.0",
         "attribution": "OpenNGC — Mattia Verga et contributeurs",
         "epoque": "J2000",
@@ -125,7 +222,7 @@ for line in db.strip().splitlines():
     if k in coords:  # variantes orthographiques
         coords[k]["alias"].append(name)
         continue
-    s = {"id": name.lower().replace(" ", "-"), "nom": name, "noms_communs": [], "alias": [], "type": "etoile",
+    s = {"id": name.lower().replace(" ", "-"), "nom": name, "noms_communs": [], "noms_fr": [], "alias": [], "type": "etoile",
          "sous_type": None, "type_spectral": spectral, "ascension_droite_h": round(ra_h, 6),
          "declinaison_deg": round(dec, 5), "magnitude": mag, "bande_magnitude": "V",
          "taille_apparente_arcmin": None, "angle_position_deg": None, "brillance_surface": None, "constellation": None, "source": "Hipparcos"}
@@ -136,7 +233,7 @@ FR = {"Vega": "Véga", "Betelgeuse": "Bételgeuse", "Polaris": "Étoile polaire"
       "Aldebaran": "Aldébaran", "Spica": "Épi (Spica)", "Regulus": "Régulus", "Procyon": "Procyon"}
 for s in stars:
     if s["nom"] in FR and FR[s["nom"]] != s["nom"]:
-        s["noms_communs"].append(FR[s["nom"]])
+        s["noms_fr"].append(FR[s["nom"]])
 with open(f"{out_dir}/stars.json", "w") as f:
     json.dump({
         "source": "Catalogue Hipparcos (ESA 1997, CDS I/239) ramené à J2000, noms IAU-CSN ; compilation PyEphem 4.2.1",

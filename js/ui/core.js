@@ -2,6 +2,7 @@
 // Tout le DOM issu des données est construit avec h() (textContent), jamais en innerHTML.
 import { t, locale, n, libelleEnum, libelleSpec } from '../i18n.js';
 import * as Astro from '../calc/astro.js';
+import { ouvertureObjectif } from '../calc/optics.js';
 // ---------------------------------------------------------------------------
 // Utilitaires DOM
 // ---------------------------------------------------------------------------
@@ -23,8 +24,33 @@ export function h(tag, attrs = {}, ...enfants) {
 export const $ = (sel, root = document) => root.querySelector(sel);
 
 /** Remplace le contenu d'un élément (tableaux aplatis, valeurs nulles ignorées). */
+const FOCALISABLES = 'a[href], button, input, select, textarea, summary, [tabindex]';
+/** Ce qui permet de retrouver « le même » champ après reconstruction : son id, sinon sa nature et son libellé. */
+function signatureFocus(el) {
+  if (el.id) return `#${el.id}`;
+  const etiquette = el.closest('label');
+  const texte = el.getAttribute('aria-label') || (etiquette ? (etiquette.querySelector('span') || etiquette).textContent
+    : ['A', 'BUTTON', 'SUMMARY'].includes(el.tagName) ? el.textContent : el.getAttribute('name') || '');
+  return `${el.tagName}|${el.type || ''}|${(texte || '').trim().slice(0, 60)}`;
+}
+
+/**
+ * Remplace le contenu d'un élément. Si le focus clavier s'y trouvait (liste déroulante qui reconstruit sa vue,
+ * par exemple), il est rendu au champ équivalent du nouveau contenu : sans cela il retomberait en haut de page
+ * et la navigation au clavier ou au lecteur d'écran serait à reprendre depuis le début.
+ */
 export function remplir(el, ...enfants) {
+  const actif = typeof document !== 'undefined' ? document.activeElement : null;
+  let repere = null;
+  if (actif && actif !== document.body && actif !== el && el.contains(actif)) {
+    const sig = signatureFocus(actif);
+    repere = { sig, rang: [...el.querySelectorAll(FOCALISABLES)].filter((x) => signatureFocus(x) === sig).indexOf(actif) };
+  }
   el.replaceChildren(...enfants.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
+  if (!repere || el.contains(document.activeElement)) return;
+  const memes = [...el.querySelectorAll(FOCALISABLES)].filter((x) => signatureFocus(x) === repere.sig && !x.disabled);
+  const cible = memes[repere.rang] || memes[0];
+  if (cible) cible.focus({ preventScroll: true });
 }
 
 export function toast(msg) {
@@ -36,13 +62,27 @@ export function toast(msg) {
 }
 
 export const stockage = {
+  /** Valeur stockée, ou `defaut` si elle est absente, illisible ou d'une autre nature que `defaut` (tableau, objet, texte…). */
   lire(cle, defaut) {
-    try { const v = localStorage.getItem(`astromateriel.${cle}`); return v ? JSON.parse(v) : defaut; } catch { return defaut; }
+    try {
+      const brut = localStorage.getItem(`astromateriel.${cle}`);
+      if (!brut) return defaut;
+      const v = JSON.parse(brut);
+      if (v === null || v === undefined) return defaut;
+      if (defaut !== null && defaut !== undefined && (typeof v !== typeof defaut || Array.isArray(v) !== Array.isArray(defaut))) return defaut;
+      return v;
+    } catch { return defaut; }
   },
   ecrire(cle, v) {
     try { localStorage.setItem(`astromateriel.${cle}`, JSON.stringify(v)); } catch { /* stockage indisponible */ }
   },
+  /** Objet simple, ou {} si la valeur stockée n'en est pas un (stockage abîmé, ancienne version). */
+  objet(cle) { const v = this.lire(cle, null); return estObjet(v) ? v : {}; },
+  /** Tableau, ou [] si la valeur stockée n'en est pas un. */
+  liste(cle) { const v = this.lire(cle, null); return Array.isArray(v) ? v : []; },
 };
+
+const estObjet = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 // ---------------------------------------------------------------------------
 // État
@@ -50,37 +90,101 @@ export const stockage = {
 export const TYPES = ['camera', 'telescope', 'reducteur', 'objectif', 'monture', 'trepied', 'tete', 'guidage', 'filtre'];
 export const CONFIG_VIDE = { cameraId: '', optiqueId: '', focaleZoom: null, ouvertureObjectif: null, reducteurId: '', montureId: '', trepiedId: '', teteId: '', guidageId: '', cameraGuidageId: '', filtreIds: [] };
 
+/** Configuration bien formée quel que soit ce qui est lu (stockage local, lien partagé, sauvegarde importée). */
+export function configPropre(c) {
+  const s = estObjet(c) ? c : {};
+  const id = (v) => (typeof v === 'string' ? v : '');
+  const nb = (v) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+  return {
+    cameraId: id(s.cameraId), optiqueId: id(s.optiqueId), focaleZoom: nb(s.focaleZoom), ouvertureObjectif: nb(s.ouvertureObjectif),
+    reducteurId: id(s.reducteurId), montureId: id(s.montureId), trepiedId: id(s.trepiedId), teteId: id(s.teteId),
+    guidageId: id(s.guidageId), cameraGuidageId: id(s.cameraGuidageId),
+    filtreIds: Array.isArray(s.filtreIds) ? [...new Set(s.filtreIds.filter((x) => typeof x === 'string' && x))] : [],
+  };
+}
+
 export function dateLocaleISO(d = new Date()) {
   const p = (x) => String(x).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** Date civile « AAAA-MM-JJ » réelle (pas de 31 février ni de mois 13), entre 1900 et 2100. */
+export function dateValide(v) {
+  const m = typeof v === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m || +m[1] < 1900 || +m[1] > 2100) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+}
+/** Heure locale « HH:MM » sur 24 h. */
+export function heureValide(v) { return typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v); }
+
+/**
+ * Réglages enregistrés fusionnés dans leurs valeurs par défaut. Une valeur d'une autre nature que le défaut
+ * (texte à la place d'un nombre, objet à la place d'une liste…) est ignorée : un stockage abîmé ou modifié à la
+ * main ne doit jamais casser une vue.
+ */
+export function fusionner(defauts, enregistres) {
+  const out = { ...defauts };
+  if (!estObjet(enregistres)) return out;
+  const memeNature = (v, d) => {
+    if (Array.isArray(d)) return Array.isArray(v);
+    if (estObjet(d)) return estObjet(v);
+    return typeof v === typeof d && !(typeof v === 'number' && !Number.isFinite(v));
+  };
+  for (const [k, v] of Object.entries(enregistres)) {
+    const d = defauts[k];
+    if (!(k in defauts) || d === null || memeNature(v, d)) out[k] = v;
+  }
+  return out;
+}
+
 export const state = {
   data: null,
   index: new Map(),
-  comparaison: stockage.lire('comparaison', []),
-  config: { ...CONFIG_VIDE, ...stockage.lire('config', {}) },
-  configsSauvees: stockage.lire('configs', []),
+  comparaison: stockage.liste('comparaison').filter((x) => typeof x === 'string'),
+  config: configPropre(stockage.lire('config', null)),
+  configsSauvees: stockage.liste('configs').filter((x) => estObjet(x) && typeof x.nom === 'string' && estObjet(x.config)),
   filtres: { q: '', type: '', marque: '', format: '', dMin: '', dMax: '', poidsMax: '', gamme: '' },
   diffSeules: false,
-  faisa: {
+  faisa: fusionner({
     requete: 'Vega', cibleId: 'vega', mode: 'catalogue', ra: '', dec: '', mag: '', typeCoord: 'etoile',
     lieuId: 'lyon', lat: 45.764, lon: 4.8357, fuseau: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Paris',
     date: dateLocaleISO(), heure: '23:00', poseS: 120, seeing: 3, bortle: null, guidageActif: 'auto', ep: 25, periode: 600,
-    ...stockage.lire('faisa', {}),
-  },
+  }, stockage.objet('faisa')),
   // Lieu d'observation partagé par toutes les vues (liste, GPS ou saisie libre).
-  lieu: {
+  lieu: fusionner({
     mode: 'liste', id: 'lyon', nom: 'Lyon', lat: 45.764, lon: 4.8357, altitude_m: 170, fuseau: 'Europe/Paris', bortle: null,
     horizon: [0, 0, 0, 0, 0, 0, 0, 0], precision_m: null,
-    ...stockage.lire('lieu', {}),
-  },
-  sites: stockage.lire('sites', []),
-  materielPerso: stockage.lire('materiel-perso', []),
-  possedes: stockage.lire('possedes', []),
-  planif: { types: ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire'], heuresMin: 1, champSeul: false, q: '', limite: 40, ...stockage.lire('planif', {}) },
-  cadrage: { rotation: 0, cols: 1, rows: 1, recouvrement: 15, comparerId: '', lune: false, ...stockage.lire('cadrage', {}) },
+  }, stockage.objet('lieu')),
+  sites: stockage.liste('sites').filter((x) => estObjet(x) && typeof x.id === 'string' && typeof x.nom === 'string'
+    && typeof x.lat === 'number' && Math.abs(x.lat) <= 90 && typeof x.lon === 'number' && Math.abs(x.lon) <= 180),
+  materielPerso: stockage.liste('materiel-perso').filter((x) => estObjet(x) && typeof x.id === 'string' && typeof x.type === 'string' && estObjet(x.specs)),
+  possedes: stockage.liste('possedes').filter((x) => typeof x === 'string'),
+  planif: fusionner({ types: ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire'], heuresMin: 1, champSeul: false, q: '', limite: 40 }, stockage.objet('planif')),
+  cadrage: fusionner({ rotation: 0, cols: 1, rows: 1, recouvrement: 15, comparerId: '', lune: false }, stockage.objet('cadrage')),
 };
+
+// Valeurs sans défaut fixe (date du jour, réglages du simulateur…) : contrôlées une à une.
+{
+  const { faisa: f, planif: p, cadrage: cd } = state;
+  if (!dateValide(f.date)) f.date = dateLocaleISO();
+  if (!heureValide(f.heure)) f.heure = '23:00';
+  if (p.date !== undefined && !dateValide(p.date)) delete p.date;
+  if (p.catalogue !== undefined && typeof p.catalogue !== 'string') delete p.catalogue;
+  if (cd.sim !== undefined && !estObjet(cd.sim)) delete cd.sim;
+  for (const k of ['cibleId', 'simMode', 'fond']) if (cd[k] !== undefined && typeof cd[k] !== 'string') delete cd[k];
+  for (const k of ['cibleId', 'requete', 'mode']) if (typeof f[k] !== 'string') f[k] = { cibleId: 'vega', requete: 'Vega', mode: 'catalogue' }[k];
+}
+
+// Lieu enregistré inutilisable (coordonnées ou horizon abîmés) : retour au lieu par défaut.
+{
+  const l = state.lieu;
+  const coord = (v, max) => typeof v === 'number' && Math.abs(v) <= max;
+  if (!coord(l.lat, 90) || !coord(l.lon, 180) || !['liste', 'gps', 'site'].includes(l.mode)) Object.assign(l, { mode: 'liste', id: 'lyon', nom: 'Lyon', lat: 45.764, lon: 4.8357, altitude_m: 170, fuseau: 'Europe/Paris' });
+  if (!Array.isArray(l.horizon) || l.horizon.length !== 8 || !l.horizon.every((x) => Number.isFinite(+x))) l.horizon = [0, 0, 0, 0, 0, 0, 0, 0];
+  if (l.bortle != null && !(+l.bortle >= 1 && +l.bortle <= 9)) l.bortle = null;
+  if (!Array.isArray(state.planif.types) || !state.planif.types.every((x) => typeof x === 'string')) state.planif.types = ['galaxie', 'nebuleuse', 'amas_ouvert', 'amas_globulaire'];
+}
 
 // Migration : l'ancien lieu était stocké dans state.faisa
 if (!stockage.lire('lieu', null) && state.faisa.lieuId && state.faisa.lieuId !== 'perso') state.lieu.id = state.faisa.lieuId;
@@ -141,7 +245,7 @@ export function poidsKg(e) {
 
 export function ouvertureMm(e) {
   if (e.type === 'telescope') return e.specs.ouverture_mm;
-  if (e.type === 'objectif') return e.specs.focale_max_mm / e.specs.ouverture_max;
+  if (e.type === 'objectif') return e.specs.focale_max_mm / ouvertureObjectif(e.specs, e.specs.focale_max_mm);
   return null;
 }
 
@@ -151,7 +255,7 @@ export function resumeEquipement(e) {
     case 'camera': return `${n(s.capteur.largeur_mm, 1)} × ${n(s.capteur.hauteur_mm, 1)} mm · ${n(s.pixel_um, 2)} µm · ${libelleEnum(s.format)} · ${s.couleur ? 'RVB' : 'mono'}`;
     case 'telescope': return `${s.ouverture_mm} mm · ${s.focale_mm} mm · f/${n(s.rapport_f, 1)} · ${libelleEnum(s.type_optique)}`;
     case 'reducteur': return `×${n(s.facteur, 2)} · ${libelleEnum(s.role)} · ${s.backfocus_mm} mm`;
-    case 'objectif': return `${s.focale_min_mm === s.focale_max_mm ? s.focale_max_mm : `${s.focale_min_mm}-${s.focale_max_mm}`} mm · f/${n(s.ouverture_max, 1)} · ${libelleEnum(s.couverture)}`;
+    case 'objectif': return `${s.focale_min_mm === s.focale_max_mm ? s.focale_max_mm : `${s.focale_min_mm}-${s.focale_max_mm}`} mm · f/${n(s.ouverture_max, 1)}${s.ouverture_max_tele > s.ouverture_max ? `-${n(s.ouverture_max_tele, 1)}` : ''} · ${libelleEnum(s.couverture)}`;
     case 'monture': return `${libelleEnum(s.type_monture)} · ${n(s.charge_max_kg, 1)} kg${s.goto ? ' · GoTo' : ''}`;
     case 'trepied': return `${n(s.charge_max_kg, 1)} kg · ${s.hauteur_min_cm}-${s.hauteur_max_cm} cm · ${libelleEnum(s.materiau)}`;
     case 'tete': return `${libelleEnum(s.type_tete)} · ${n(s.charge_max_kg, 1)} kg`;
@@ -171,6 +275,7 @@ export function nomComplet(e) { return `${e.marque} ${e.modele}`; }
 export function formatValeur(v, cle) {
   if (v === null || v === undefined) return '—';
   if (typeof v === 'boolean') return t(v ? 'oui' : 'non');
+  if (cle === 'filetage_filtre_mm' && v === 0) return t('sans_filetage');
   if (cle === 'resolution_px' && Array.isArray(v)) return `${v[0]} × ${v[1]}`;
   if (cle === 'bandes') return v.length ? v.map((b) => `${b.nom} ${b.centre_nm} nm / ${b.largeur_nm} nm`).join(', ') : '—';
   if (cle === 'bande_passante_nm' && Array.isArray(v)) return `${v[0]}-${v[1]} nm`;
@@ -185,7 +290,7 @@ export function specsPlates(e) {
   const out = [];
   for (const [k, v] of Object.entries(e.specs)) {
     if (v && typeof v === 'object' && !Array.isArray(v)) for (const [k2, v2] of Object.entries(v)) out.push([`${k}.${k2}`, v2]);
-    else out.push([k, v]);
+    else if (!(k === 'ouverture_max_tele' && v == null)) out.push([k, v]);
   }
   return out;
 }
@@ -232,7 +337,7 @@ export function formaterNombres(params) {
 }
 
 export function stat(label, valeur, note) {
-  return h('div', { class: 'stat' }, h('div', { class: 'label' }, label), h('div', { class: 'value' }, valeur), note ? h('div', { class: 'label' }, note) : null);
+  return h('div', { class: 'stat' }, h('div', { class: 'label' }, label), h('div', { class: 'value' }, valeur), note ? h('div', { class: 'note' }, note) : null);
 }
 
 export function utilsHeure(fuseau) {

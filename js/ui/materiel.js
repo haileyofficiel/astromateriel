@@ -2,7 +2,8 @@
 // import / export de toutes les données locales (configurations, sites, matériel).
 import { t, libelleEnum, libelleSpec } from '../i18n.js';
 import { h, remplir, toast, state, enregistrer, nomComplet, resumeEquipement, badgeStatut, ouvrirFiche, utiliserDansConfig,
-  indexerEquipements, tousEquipements, estPossede, basculerPossede, dateLocaleISO, stockage, icone } from './core.js';
+  indexerEquipements, tousEquipements, estPossede, basculerPossede, dateLocaleISO, stockage, icone, configPropre } from './core.js';
+import { sitePropre } from './lieu.js';
 
 const CONNEXIONS = ['EF', 'RF', 'F', 'Z', 'E', 'MFT', 'L', 'X', 'M42', 'M48', 'M54', 'SCT', '2"', '1.25"'];
 
@@ -22,7 +23,7 @@ const FORMULAIRES = {
     ['poids_g', 'nombre', { min: 1, max: 5000 }],
   ],
   telescope: [
-    ['type_optique', 'enum', { valeurs: ['refracteur', 'newtonien', 'schmidt_cassegrain', 'ritchey_chretien', 'maksutov_cassegrain', 'rasa'] }],
+    ['type_optique', 'enum', { valeurs: ['refracteur', 'newtonien', 'schmidt_cassegrain', 'ritchey_chretien', 'dall_kirkham', 'maksutov_cassegrain', 'rasa'] }],
     ['ouverture_mm', 'nombre', { requis: true, min: 20, max: 1000 }],
     ['focale_mm', 'nombre', { requis: true, min: 50, max: 10000 }],
     ['correction_champ', 'enum', { valeurs: ['aucune', 'integre', 'necessite_correcteur'] }],
@@ -36,6 +37,7 @@ const FORMULAIRES = {
     ['focale_min_mm', 'nombre', { requis: true, min: 5, max: 2000 }],
     ['focale_max_mm', 'nombre', { requis: true, min: 5, max: 2000 }],
     ['ouverture_max', 'nombre', { requis: true, min: 0.95, max: 16 }],
+    ['ouverture_max_tele', 'nombre', { min: 0.95, max: 32 }],
     ['couverture', 'enum', { valeurs: ['plein_format', 'aps-c', 'm43'] }],
     ['montures_disponibles', 'multi', { valeurs: ['EF', 'RF', 'F', 'Z', 'E', 'MFT', 'L', 'X'] }],
     ['poids_g', 'nombre', { min: 1, max: 10000 }],
@@ -68,7 +70,7 @@ export function construireEquipement(type, marque, modele, specs, id = null) {
     sp.capteur.nom = sp.capteur.nom || '—';
     sp.resolution_px = [Math.round((sp.capteur.largeur_mm * 1000) / sp.pixel_um), Math.round((sp.capteur.hauteur_mm * 1000) / sp.pixel_um)];
     const diag = Math.hypot(sp.capteur.largeur_mm, sp.capteur.hauteur_mm);
-    sp.format = diag > 40 ? 'plein_format' : diag > 25 ? 'aps-c' : diag > 19 ? 'm43' : 'petit';
+    sp.format = diag > 50 ? 'moyen_format' : diag > 40 ? 'plein_format' : diag > 25 ? 'aps-c' : diag > 19 ? 'm43' : 'petit';
     sp.courant_obscurite_e_s ??= null;
     sp.adc_bits ??= null;
   }
@@ -88,6 +90,29 @@ export function construireEquipement(type, marque, modele, specs, id = null) {
   };
 }
 
+/**
+ * Équipement personnel venant de l'extérieur (sauvegarde importée, lien de session) : reconstruit champ par champ
+ * d'après le formulaire de son type. Renvoie null si l'identifiant, le type ou un champ obligatoire est invalide.
+ */
+export function equipementPersoValide(e) {
+  if (!e || typeof e !== 'object' || typeof e.id !== 'string' || !/^perso-[\w-]{1,60}$/.test(e.id)) return null;
+  const def = Object.hasOwn(FORMULAIRES, e.type) ? FORMULAIRES[e.type] : null;
+  if (!def || !e.specs || typeof e.specs !== 'object') return null;
+  const specs = {};
+  for (const [cle, genre, o] of def) {
+    const v = lire(e.specs, cle);
+    if (genre === 'nombre') {
+      const ok = typeof v === 'number' && Number.isFinite(v) && v >= (o.min ?? -Infinity) && v <= (o.max ?? Infinity);
+      if (!ok && o.requis) return null;
+      ecrire(specs, cle, ok ? v : null);
+    } else if (genre === 'bool') ecrire(specs, cle, typeof v === 'boolean' ? v : Boolean(o.defaut));
+    else if (genre === 'enum') ecrire(specs, cle, o.valeurs.includes(v) ? v : (o.defaut ?? o.valeurs[0]));
+    else ecrire(specs, cle, Array.isArray(v) ? o.valeurs.filter((x) => v.includes(x)) : []);
+  }
+  const texte = (v, defaut, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : defaut);
+  return construireEquipement(e.type, texte(e.marque, t('perso'), 60), texte(e.modele, '—', 80), specs, e.id);
+}
+
 /** Export de toutes les données locales de l'utilisateur. */
 export function exporterDonnees() {
   return {
@@ -101,20 +126,22 @@ export function exporterDonnees() {
 export function importerDonnees(json) {
   if (!json || json.format !== 'astromateriel-sauvegarde') throw new Error(t('import_format'));
   const ajoutes = { configs: 0, sites: 0, materiel: 0, possedes: 0 };
-  for (const c of json.configs || []) {
-    if (c && c.nom && c.config && !state.configsSauvees.some((x) => x.nom === c.nom)) { state.configsSauvees.push(c); ajoutes.configs++; }
-  }
-  for (const s of json.sites || []) {
-    if (s && s.id && Number.isFinite(+s.lat) && Number.isFinite(+s.lon) && !state.sites.some((x) => x.id === s.id)) { state.sites.push(s); ajoutes.sites++; }
-  }
-  for (const e of json.materielPerso || []) {
-    if (e && typeof e.id === 'string' && e.id.startsWith('perso-') && FORMULAIRES[e.type] && e.specs && !state.materielPerso.some((x) => x.id === e.id)) {
-      e.source_donnees = { statut: 'utilisateur', reference: t('saisi_par_vous'), note: null };
-      state.materielPerso.push(e); ajoutes.materiel++;
+  const liste = (v) => (Array.isArray(v) ? v : []);
+  for (const c of liste(json.configs)) {
+    if (c && typeof c.nom === 'string' && c.nom.trim() && c.config && typeof c.config === 'object' && !state.configsSauvees.some((x) => x.nom === c.nom)) {
+      state.configsSauvees.push({ nom: c.nom.slice(0, 80), config: configPropre(c.config) }); ajoutes.configs++;
     }
   }
-  for (const id of json.possedes || []) {
-    if (typeof id === 'string' && !state.possedes.includes(id)) { state.possedes.push(id); ajoutes.possedes++; }
+  for (const s of liste(json.sites)) {
+    const site = sitePropre(s);
+    if (site && !state.sites.some((x) => x.id === site.id)) { state.sites.push(site); ajoutes.sites++; }
+  }
+  for (const brut of liste(json.materielPerso)) {
+    const e = equipementPersoValide(brut);
+    if (e && !state.materielPerso.some((x) => x.id === e.id)) { state.materielPerso.push(e); ajoutes.materiel++; }
+  }
+  for (const id of liste(json.possedes)) {
+    if (typeof id === 'string' && id.length <= 120 && !state.possedes.includes(id)) { state.possedes.push(id); ajoutes.possedes++; }
   }
   indexerEquipements();
   enregistrer();
@@ -136,7 +163,7 @@ function formulaire(type, existant, surFin) {
     return h('label', { class: genre === 'bool' ? 'check' : 'field' }, genre === 'bool' ? [el, ' ', label] : [label, el]);
   });
   const form = h('form', { class: 'panel materiel-form' },
-    h('h3', {}, `${existant ? t('modifier') : t('ajouter')} : ${t(`type_${type}`)}`),
+    h('h2', {}, `${existant ? t('modifier') : t('ajouter')} : ${t(`type_${type}`)}`),
     h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, `${t('marque')} *`), marque), h('label', { class: 'field' }, h('span', {}, `${t('modele')} *`), modele)),
     h('div', { class: 'grid-form' }, champs),
     h('p', { class: 'muted' }, t('perso_aide')),
@@ -212,16 +239,16 @@ export function vueMateriel(main) {
   } });
 
   remplir(main,
-    h('h2', {}, t('materiel_titre')),
+    h('h1', {}, t('materiel_titre')),
     h('p', { class: 'muted' }, t('materiel_intro')),
     h('div', { class: 'layout-2' },
-      h('section', { class: 'panel' }, h('h3', {}, t('inventaire')), liste),
+      h('section', { class: 'panel' }, h('h2', {}, t('inventaire')), liste),
       h('div', {},
-        h('section', { class: 'panel' }, h('h3', {}, t('ajouter_perso')),
+        h('section', { class: 'panel' }, h('h2', {}, t('ajouter_perso')),
           h('p', { class: 'muted' }, t('ajouter_perso_aide')),
           h('div', { class: 'row' }, Object.keys(FORMULAIRES).map((ty) => h('button', { type: 'button', onclick: () => ouvrirFormulaire(ty) }, `+ ${t(`type_${ty}`)}`)))),
         zoneForm,
-        h('section', { class: 'panel' }, h('h3', {}, t('sauvegarde')),
+        h('section', { class: 'panel' }, h('h2', {}, t('sauvegarde')),
           h('p', { class: 'muted' }, t('sauvegarde_aide', { c: state.configsSauvees.length, s: state.sites.length, m: state.materielPerso.length, p: state.possedes.length })),
           h('div', { class: 'row' },
             h('button', { type: 'button', class: 'primary', onclick: exporter }, icone('telecharger'), t('exporter')),

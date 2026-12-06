@@ -1,6 +1,6 @@
 // Simulateur de cadrage : champ du capteur dessiné sur la cible (projection gnomonique, nord en haut, est à gauche),
 // rotation de la caméra, mosaïque, objets voisins du catalogue, comparaison avec une seconde configuration.
-import { t, n } from '../i18n.js';
+import { t, n, nomsUsuels } from '../i18n.js';
 import { rechercherCible, normaliser } from '../data.js';
 import { rechercheEnLigne } from './enligne.js';
 import { optiqueEffective } from '../calc/compat.js';
@@ -55,9 +55,10 @@ function positionCible(c) {
 
 export function vueCadrage(main, params = new URLSearchParams()) {
   const cd = state.cadrage;
-  if (params.get('cible')) {
+  if (params.has('cible')) {
     const c = state.data.cibles.find((x) => x.id === params.get('cible'));
     if (c) cd.cibleId = c.id;
+    else if (params.get('cible')) toast(t('lien_cible_inconnue', { id: params.get('cible').slice(0, 40) }));
     enregistrer();
     history.replaceState(null, '', '#/cadrage');
   }
@@ -143,7 +144,10 @@ export function vueCadrage(main, params = new URLSearchParams()) {
         const el = s('ellipse', { cx: 0, cy: 0, rx: Math.max(2, (b / 2) * echelle), ry: Math.max(2, (a / 2) * echelle), class: c.id === cible.id ? 'cible' : `dso t-${c.type}`,
           transform: `translate(${X(p.x)} ${Y(p.y)}) rotate(${-(c.angle_position_deg || 0)})` });
         svg.append(el);
-        svg.append(s('text', { x: X(p.x) + 4, y: Y(p.y) - Math.max(4, (a / 2) * echelle) - 3, class: c.id === cible.id ? 'label cible-label' : 'label' }, c.nom));
+        // Étiquette au-dessus du sommet réel de l'ellipse (qui dépend de son orientation)
+        const th = ((c.angle_position_deg || 0) * Math.PI) / 180;
+        const demiHaut = Math.hypot((a / 2) * echelle * Math.cos(th), (b / 2) * echelle * Math.sin(th));
+        svg.append(s('text', { x: X(p.x) + 4, y: Y(p.y) - Math.max(4, demiHaut) - 4, class: c.id === cible.id ? 'label cible-label' : 'label' }, c.nom));
       }
     }
     if (cible.corps) {
@@ -209,10 +213,15 @@ export function vueCadrage(main, params = new URLSearchParams()) {
 
   const liste = h('datalist', { id: 'cadrage-suggestions' });
   const inputCible = h('input', { type: 'text', list: 'cadrage-suggestions', value: cible.nom, autocomplete: 'off', id: 'cadrage-cible',
-    oninput: (ev) => remplir(liste, rechercherCible(state.data.cibles, ev.target.value, 15).map((c) => h('option', { value: c.nom }, [c.nom, ...(c.noms_communs || [])].join(' — ')))),
+    oninput: (ev) => remplir(liste, rechercherCible(state.data.cibles, ev.target.value, 15).map((c) => h('option', { value: c.nom }, [c.nom, ...nomsUsuels(c)].join(' — ')))),
     onchange: (ev) => {
-      const tr = rechercherCible(state.data.cibles, ev.target.value, 1)[0];
-      if (tr) { cd.cibleId = tr.id; enregistrer(); vueCadrage(main); }
+      const q = ev.target.value.trim();
+      const tr = rechercherCible(state.data.cibles, q, 1)[0];
+      if (!tr) { if (q) toast(t('cible_inconnue', { q, nom: cible.nom })); ev.target.value = cible.nom; return; }
+      if (tr.id === cible.id) { ev.target.value = cible.nom; return; }
+      cd.cibleId = tr.id; enregistrer();
+      // Après que le focus s'est posé sur le champ suivant (voir remplir) : la vue est reconstruite sans le perdre.
+      setTimeout(() => vueCadrage(main), 0);
     } });
 
   const telecharger = () => {
@@ -291,7 +300,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     onChange: () => rendre(),
   });
   remplir(main,
-    h('h2', {}, t('cadrage_titre')),
+    h('h1', {}, t('cadrage_titre')),
     h('p', { class: 'muted' }, t('cadrage_intro')),
     h('div', { class: 'layout-2' },
       h('form', { class: 'panel', onsubmit: (ev) => ev.preventDefault() },
@@ -320,7 +329,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
           h('button', { type: 'button', class: 'primary', onclick: (ev) => explorer(ev.currentTarget) }, icone('telescope'), t('explorer_aladin')),
           h('a', { class: 'button', target: '_blank', rel: 'noopener noreferrer', href: lienAladin({ raH: positionCible(cible).ra, decDeg: positionCible(cible).dec, fovDeg: 2, hips: cd.fond || FOND_DEFAUT }) }, t('ouvrir_aladin'), icone('externe'))),
         h('div', { class: 'export-cadrage' },
-          h('span', { class: 'muted' }, t('exporter')),
+          h('span', { class: 'muted' }, t('exporter_vers')),
           h('button', { type: 'button', onclick: exporterCsv, title: t('export_csv_aide') }, icone('telecharger'), t('export_csv')),
           h('button', { type: 'button', onclick: exporterStellarium, title: t('export_ssc_aide') }, icone('telecharger'), t('export_ssc')),
           h('button', { type: 'button', onclick: copierCoordonnees }, t('copier_coord')),

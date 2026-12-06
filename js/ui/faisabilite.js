@@ -1,12 +1,12 @@
 // Vue Faisabilité : « ce matériel peut-il photographier cet objet depuis mon lieu et à cette date ? »
-import { t, locale, n } from '../i18n.js';
+import { t, locale, n, nomUsuel, nomsUsuels } from '../i18n.js';
 import { rechercherCible, normaliser } from '../data.js';
 import { rechercheEnLigne } from './enligne.js';
 import { evaluerFaisabilite } from '../calc/feasibility.js';
 import { preparerNuit } from '../calc/planning.js';
 import { hauteurHorizon } from '../calc/geo.js';
 import * as Astro from '../calc/astro.js';
-import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat, icone } from './core.js';
+import { h, remplir, state, dateValide, heureValide, configObjets, enregistrer, configPropre, nomComplet, utilsHeure, stat, toast, icone } from './core.js';
 import { panneauLieu, lieuCourant } from './lieu.js';
 import { panneauMeteo } from './meteo.js';
 import { urlImageCiel, RELEVES } from './ciel.js';
@@ -117,7 +117,7 @@ export function rendreCritere(c, u) {
     c.hypotheses && c.hypotheses.length ? [h('dt', {}, t('hypotheses')), h('dd', {}, c.hypotheses.map((x) => t(`hyp_${x.code}`, x.params || {}, u)).join(' ; '))] : null,
   ].filter(Boolean);
   return h('article', { class: `critere s-${statutAffiche}` },
-    h('header', {}, h('span', { class: 'puce', 'aria-hidden': 'true' }), h('h4', {}, t(`crit_${c.id}`)), h('span', { class: `badge s-${c.statut}` }, t(`statut_${c.statut}`))),
+    h('header', {}, h('span', { class: 'puce', 'aria-hidden': 'true' }), h('h3', {}, t(`crit_${c.id}`)), h('span', { class: `badge s-${c.statut}` }, t(`statut_${c.statut}`))),
     h('p', { class: 'critere-valeur' }, t(`val_${c.id}`, valeurs, u)),
     c.suggestion ? h('p', { class: 'sugg' }, icone('fleche'), h('span', {}, t(`sug_${c.suggestion.code}`, c.suggestion.params || {}, u))) : null,
     details.length ? h('details', { class: 'critere-details' }, h('summary', {}, t('details')), h('dl', {}, details)) : null);
@@ -132,9 +132,10 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
   if (params.get('cible')) {
     const c = state.data.cibles.find((x) => x.id === params.get('cible'));
     if (c) { f.cibleId = c.id; f.requete = c.nom; f.mode = 'catalogue'; }
+    else toast(t('lien_cible_inconnue', { id: params.get('cible').slice(0, 40) }));
   }
-  if (/^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '')) f.date = params.get('date');
-  if (/^\d{2}:\d{2}$/.test(params.get('heure') || '')) f.heure = params.get('heure');
+  if (dateValide(params.get('date'))) f.date = params.get('date');
+  if (heureValide(params.get('heure'))) f.heure = params.get('heure');
   if (params.toString()) { enregistrer(); history.replaceState(null, '', '#/faisabilite'); }
 
   const resultat = h('div', { 'aria-live': 'polite' });
@@ -174,15 +175,16 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
     remplir(resultat,
       h('div', { class: `verdict ${r.verdict}`, role: 'status' },
         h('strong', {}, t(`verdict_${r.verdict}`)),
-        h('p', {}, `${cible.nom}${cible.noms_communs && cible.noms_communs.length ? ` (${cible.noms_communs[0]})` : ''} · ${typeLabel}${r.contexte.magnitude != null ? ` · mag ${n(r.contexte.magnitude, 2)}` : ''} · ${lieu.nom} · ${f.date} ${f.heure} (${lieu.fuseau})`),
+        h('p', {}, `${cible.nom}${nomUsuel(cible) ? ` (${nomUsuel(cible)})` : ''} · ${typeLabel}${r.contexte.magnitude != null ? ` · mag ${n(r.contexte.magnitude, 2)}` : ''} · ${lieu.nom} · ${f.date} ${f.heure} (${lieu.fuseau})`),
         nbPb.length ? h('p', {}, nbPb.map((c) => `${t(`crit_${c.id}`)} : ${t(`statut_${c.statut}`)}`).join(' · ')) : null,
         h('p', { class: 'muted' }, `${t('estimation')} — ${t('temps_calcul', { ms })}`)),
       !objs.camera || !objs.optique ? h('p', { class: 'panel' }, t('config_incomplete'), ' ', h('a', { href: '#/config' }, t('nav_config'))) : null,
       // Synthèse de la nuit
       h('section', { class: 'panel' },
-        h('h3', {}, t('synthese_nuit')),
+        h('h2', {}, t('synthese_nuit')),
         h('div', { class: 'stats' },
-          stat(t('nuit_astro'), nuit.nuitAstro ? `${u.h(nuit.nuitAstro.debut)} → ${u.h(nuit.nuitAstro.fin)}` : t('pas_de_nuit'), nuit.nuitAstro ? `${n(nuit.nuitAstro.heures, 1)} h` : null),
+          stat(t(nuit.nuitAstro || !nuit.nuitSombre ? 'nuit_astro' : 'nuit_nautique'), nuit.nuitSombre ? `${u.h(nuit.nuitSombre.debut)} → ${u.h(nuit.nuitSombre.fin)}` : t('pas_de_nuit'),
+            nuit.nuitSombre ? `${n(nuit.nuitSombre.heures, 1)} h${nuit.nuitAstro ? '' : ` · ${t('nuit_nautique_note')}`}` : null),
           stat(t('lune'), `${n(nuit.luneFraction * 100, 0)} %`, t(`phase_${phaseNom(nuit.lunePhase)}`)),
           fen ? stat(t('fenetre_utile'), `${n(fen.heures, 1)} h`, `${t('dont_sans_lune')} ${n(fen.heuresSansLune, 1)} h`) : null,
           meilleur ? stat(t('meilleur_moment'), u.h(meilleur), `${n(fen.altMax, 0)}°`) : null,
@@ -212,22 +214,28 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
   const liste = h('datalist', { id: 'cibles-suggestions' });
   const remplirSuggestions = (q) => {
     remplir(liste, rechercherCible(state.data.cibles, q, 15).map((c) => h('option', { value: c.nom },
-      [c.nom, ...(c.noms_communs || [])].join(' — '))));
+      [c.nom, ...nomsUsuels(c)].join(' — '))));
   };
   const inputCible = h('input', { type: 'text', list: 'cibles-suggestions', value: f.requete, placeholder: t('cible_ph'), autocomplete: 'off', id: 'faisa-cible',
     oninput: (ev) => {
       f.requete = ev.target.value;
       remplirSuggestions(f.requete);
       const trouve = rechercherCible(state.data.cibles, f.requete, 1)[0];
-      if (trouve && [trouve.nom, ...(trouve.alias || []), ...(trouve.noms_communs || [])].some((x) => normaliser(x) === normaliser(f.requete))) {
+      if (trouve && [trouve.nom, ...(trouve.alias || []), ...(trouve.noms_communs || []), ...(trouve.noms_fr || [])].some((x) => normaliser(x) === normaliser(f.requete))) {
         f.cibleId = trouve.id; f.mode = 'catalogue'; enregistrer(); calculer();
       }
     },
     onchange: (ev) => {
-      const trouve = rechercherCible(state.data.cibles, ev.target.value, 1)[0];
+      const q = ev.target.value.trim();
+      const trouve = rechercherCible(state.data.cibles, q, 1)[0];
       if (trouve) { f.cibleId = trouve.id; f.mode = 'catalogue'; enregistrer(); }
+      // Nom inconnu : on le dit, plutôt que de laisser croire que le résultat affiché répond à la saisie.
+      const actuelle = cibleCourante();
+      avisCible.textContent = q && !trouve ? t('cible_inconnue', { q, nom: actuelle ? actuelle.nom : '—' }) : '';
+      avisCible.hidden = !avisCible.textContent;
       calculer();
     } });
+  const avisCible = h('p', { class: 'avis-champ', role: 'status', hidden: true });
   remplirSuggestions(f.requete);
 
   const coord = h('fieldset', { hidden: f.mode !== 'coord' },
@@ -250,26 +258,26 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
   };
 
   remplir(main,
-    h('h2', {}, t('faisa_titre')),
+    h('h1', {}, t('faisa_titre')),
     h('div', { class: 'layout-2' },
       h('div', {},
         h('form', { class: 'panel', onsubmit: (ev) => { ev.preventDefault(); calculer(); } },
           h('div', { class: 'row' },
-            champ(t('cible'), inputCible, { style: 'flex:2 1 14rem' }), liste,
+            champ(t('cible'), inputCible, { style: 'flex:2 1 14rem' }), liste, avisCible,
             h('label', { class: 'check' },
               h('input', { type: 'checkbox', checked: f.mode === 'coord', onchange: (ev) => { f.mode = ev.target.checked ? 'coord' : 'catalogue'; coord.hidden = !ev.target.checked; enregistrer(); calculer(); } }),
               ` ${t('cible_coord')}`)),
           rechercheEnLigne(() => inputCible.value, (c) => { f.cibleId = c.id; f.requete = c.nom; f.mode = 'catalogue'; enregistrer(); vueFaisabilite(main); }),
           coord,
           h('div', { class: 'row' },
-            champ(t('date'), h('input', { type: 'date', value: f.date, onchange: maj('date') })),
-            champ(t('heure'), h('input', { type: 'time', value: f.heure, onchange: maj('heure') })),
+            champ(t('date'), h('input', { type: 'date', value: f.date, required: true, onchange: (ev) => { if (dateValide(ev.target.value)) maj('date')(ev); else ev.target.value = f.date; } })),
+            champ(t('heure'), h('input', { type: 'time', value: f.heure, required: true, onchange: (ev) => { if (heureValide(ev.target.value)) maj('heure')(ev); else ev.target.value = f.heure; } })),
             h('button', { type: 'button', onclick: maintenant }, t('maintenant'))),
-          h('h3', {}, t('configuration')),
+          h('h2', {}, t('configuration')),
           h('p', {}, descConfig, ' — ', h('a', { href: '#/config' }, t('nav_config'))),
           state.configsSauvees.length ? champ(t('configs_sauvees'), h('select', { onchange: (ev) => {
             const sv = state.configsSauvees[+ev.target.value];
-            if (sv) { state.config = { ...CONFIG_VIDE, ...sv.config }; enregistrer(); vueFaisabilite(main); }
+            if (sv) { state.config = configPropre(sv.config); enregistrer(); vueFaisabilite(main); }
           } }, h('option', { value: '' }, t('config_courante')), state.configsSauvees.map((sv, i) => h('option', { value: i }, sv.nom)))) : null,
           h('details', { class: 'options' },
             h('summary', {}, t('options')),

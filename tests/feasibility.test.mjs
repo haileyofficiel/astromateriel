@@ -87,7 +87,7 @@ test('planète : échantillonnage planétaire et suggestion de Barlow', () => {
 
 test('grande nébuleuse dans un champ étroit : mosaïque suggérée', () => {
   const cfg = { camera: eq('zwo-asi533mc-pro'), optique: eq('celestron-c8'), monture: eq('skywatcher-eq6-r-pro') };
-  const r = evaluerFaisabilite({ config: cfg, cible: cible('ngc7000'), lieu: LYON, date: SOIREE });
+  const r = evaluerFaisabilite({ config: cfg, cible: cible('m42'), lieu: LYON, date: SOIREE });
   assert.equal(crit(r, 'cadrage').suggestion.code, 'mosaique_ou_focale_courte');
 });
 
@@ -141,4 +141,25 @@ test('fenêtre et exposition avec une nuit préparée ; horizon local qui masque
   const r2 = evaluerFaisabilite({ config, cible: cible('m31'), lieu: masque, date, nuit, options: { poseS: 120, bortle: 4 } });
   assert.equal(crit(r2, 'altitude').statut, 'echec');
   assert.equal(crit(r2, 'altitude').suggestion.code, 'masque_horizon');
+});
+
+test('cible basse : on ne conseille pas d\'attendre une culmination qui a lieu de jour', async () => {
+  const { preparerNuit } = await import('../js/calc/planning.js');
+  const lieu = { ...LYON, fuseau: 'Europe/Paris', horizon: [0, 0, 0, 0, 0, 0, 0, 0] };
+  // Véga début décembre : culmination vers 14 h locales, cible basse au nord-ouest à 23 h.
+  const hiver = heureLocaleVersUtc('2026-12-06', '23:00', 'Europe/Paris');
+  const nuit = preparerNuit(lieu, '2026-12-06');
+  const r = evaluerFaisabilite({ config: kitVega(), cible: cible('vega'), lieu, date: hiver, nuit, options: { poseS: 30, bortle: 5 } });
+  const alt = crit(r, 'altitude');
+  assert.equal(alt.statut, 'echec');
+  assert.equal(alt.suggestion.code, 'meilleur_moment_nuit');
+  assert.ok(alt.suggestion.params.altitude > 30, 'Véga est encore haute en début de nuit');
+  assert.ok(alt.suggestion.params.instant < hiver);
+  // Sans nuit préparée, le conseil signale la culmination diurne.
+  const r2 = evaluerFaisabilite({ config: kitVega(), cible: cible('vega'), lieu, date: hiver, options: { poseS: 30, bortle: 5 } });
+  assert.equal(crit(r2, 'altitude').suggestion.code, 'culmination_de_jour');
+  // En été (culmination nocturne), le conseil d'origine est conservé.
+  const ete = heureLocaleVersUtc('2026-08-15', '18:30', 'Europe/Paris');
+  const r3 = evaluerFaisabilite({ config: kitVega(), cible: cible('m31'), lieu, date: ete, options: { poseS: 30, bortle: 5 } });
+  assert.equal(crit(r3, 'altitude').suggestion.code, 'attendre_culmination');
 });

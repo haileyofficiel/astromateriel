@@ -3,27 +3,29 @@
 // Le Soleil est calculé une fois par mois (astronomy-engine) ; les cibles fixes par trigonométrie (rapide).
 import * as A from '../vendor/astronomy.js';
 import { heureLocaleVersUtc } from './astro.js';
-import { hauteurAzimut } from './planning.js';
+import { hauteurAzimut, SOLEIL_NUIT, SOLEIL_NAUTIQUE } from './planning.js';
 import { hauteurHorizon } from './geo.js';
 
 export const PAS_SAISON_MIN = 15;
 
-/** Nuits du 15 de chaque mois de `annee` : échantillons (heure sidérale locale) sous −18° de hauteur solaire. */
+/** Nuits du 15 de chaque mois de `annee` : échantillons (heure sidérale locale) de nuit astronomique (Soleil sous −18°, ou −12° à défaut). */
 export function nuitsAnnee(lieu, annee) {
   const obs = new A.Observer(lieu.lat, lieu.lon, lieu.altitude_m || 0);
   const nuits = [];
   for (let m = 0; m < 12; m++) {
     const dateStr = `${annee}-${String(m + 1).padStart(2, '0')}-15`;
     const debut = heureLocaleVersUtc(dateStr, '12:00', lieu.fuseau || 'UTC');
-    const lst = [];
+    const points = [];
     for (let k = 0; k < (24 * 60) / PAS_SAISON_MIN; k++) {
       const d = new Date(debut.getTime() + k * PAS_SAISON_MIN * 60e3);
       const time = A.MakeTime(d);
       const eq = A.Equator(A.Body.Sun, time, obs, true, true);
-      const h = A.Horizon(time, obs, eq.ra, eq.dec, 'normal').altitude;
-      if (h < -18) lst.push((A.SiderealTime(time) + lieu.lon / 15 + 48) % 24);
+      points.push({ soleil: A.Horizon(time, obs, eq.ra, eq.dec, 'normal').altitude, lst: (A.SiderealTime(time) + lieu.lon / 15 + 48) % 24 });
     }
-    nuits.push({ mois: m, lst });
+    // Sans nuit astronomique (été des hautes latitudes), on compte les heures de crépuscule nautique.
+    const nautique = !points.some((x) => x.soleil < SOLEIL_NUIT);
+    const seuil = nautique ? SOLEIL_NAUTIQUE : SOLEIL_NUIT;
+    nuits.push({ mois: m, lst: points.filter((x) => x.soleil < seuil).map((x) => x.lst), nautique });
   }
   return { lieu, annee, nuits };
 }

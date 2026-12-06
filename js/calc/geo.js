@@ -35,6 +35,15 @@ export function parseCoordonnees(saisie) {
     .replace(/º|˚/g, '°')
     .replace(/\bO\b|OUEST/g, 'W').replace(/NORD/g, 'N').replace(/SUD/g, 'S').replace(/EST/g, 'E');
 
+  // Notation « 45d45m50s » : d, m, s sont des unités (le « s » des secondes n'est pas l'hémisphère sud).
+  if (/\d\s*D\s*\d/.test(t)) {
+    t = t.replace(/(\d)\s*D(?![A-Z])/g, '$1° ').replace(/(\d)\s*M(?![A-Z])/g, "$1' ").replace(/'\s*(\d+(?:[.,]\d+)?)\s*S(?![A-Z])/g, "' $1\" ");
+  }
+
+  // Deux décimaux à point collés par une virgule : « 45.764,4.8357 »
+  const colles = t.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (colles && (colles[1].includes('.') || colles[2].includes('.'))) return valider(+colles[1], +colles[2]);
+
   // Deux nombres décimaux « à la française » séparés par un point-virgule ou un espace : « 45,764 ; 4,8357 »
   const fr = t.match(/^(-?\d+,\d+)\s*[;\s]\s*(-?\d+,\d+)$/);
   if (fr) return valider(+fr[1].replace(',', '.'), +fr[2].replace(',', '.'));
@@ -43,6 +52,11 @@ export function parseCoordonnees(saisie) {
   // Découpe en deux moitiés : par hémisphère (N/S puis E/W) ou par séparateur.
   const parties = decouper(t);
   if (!parties) return null;
+  // Longitude donnée en premier (« 4.83 E, 45.76 N ») : les lettres d'hémisphère font foi.
+  const lettre = (x) => (x.match(/(?:^|[^A-Z])([NSEW])(?![A-Z])/) || [])[1];
+  const [l0, l1] = parties.map(lettre);
+  if ((l0 === 'E' || l0 === 'W') && (l1 === 'N' || l1 === 'S')) parties.reverse();
+  else if ((l0 === 'E' || l0 === 'W') || (l1 === 'N' || l1 === 'S')) return null;
   const lat = lireAngle(parties[0], 'NS');
   const lon = lireAngle(parties[1], 'EW');
   if (lat === null || lon === null) return null;
@@ -70,11 +84,14 @@ function decouper(t) {
 /** Lit « 45°45'50.4"N », « N 45 45.84 », « -45.5 » → degrés décimaux signés. */
 function lireAngle(txt, hemis) {
   let signe = 1;
-  const h = txt.match(new RegExp(`[${hemis}]`));
-  if (h && (h[0] === 'S' || h[0] === 'W')) signe = -1;
-  const nums = (txt.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const h = txt.match(new RegExp(`(?:^|[^A-Z])([${hemis}])(?![A-Z])`));
+  if (h && (h[1] === 'S' || h[1] === 'W')) signe = -1;
+  const bruts = txt.match(/-?\d+(?:\.\d+)?/g) || [];
+  const nums = bruts.map(Number);
   if (!nums.length || nums.length > 3) return null;
-  if (nums[0] < 0) { signe = -signe; nums[0] = -nums[0]; }
+  // Le signe se lit sur le texte : « -0 7 39 » est négatif alors que −0 n'est pas inférieur à 0.
+  if (bruts[0].startsWith('-')) { signe = -signe; nums[0] = Math.abs(nums[0]); }
+  if (nums.slice(1).some((x) => x < 0)) return null;
   const [d, m = 0, sec = 0] = nums;
   if (m >= 60 || sec >= 60) return null;
   if (nums.length > 1 && !Number.isInteger(d)) return null;

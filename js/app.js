@@ -4,7 +4,7 @@ import { chargerCiblesEnLigne } from './ui/enligne.js';
 import { t, setLangue, getLangue } from './i18n.js';
 import { FORMULES, CALIBRATION_MAG, PHOTOMETRIE } from './calc/optics.js';
 import { renderApropos } from './apropos.js';
-import { h, $, remplir, stockage, state, enregistrer, CONFIG_VIDE, indexerEquipements, icone } from './ui/core.js';
+import { h, $, remplir, stockage, state, enregistrer, configPropre, indexerEquipements, icone } from './ui/core.js';
 import { vueCatalogue, vueComparer, vueConfig, majCompteur, decoderConfig } from './ui/equipement.js';
 import { vueFaisabilite } from './ui/faisabilite.js';
 import { vueCeSoir } from './ui/cesoir.js';
@@ -31,7 +31,7 @@ function route() {
   const nom = VUES[chemin] ? chemin : 'cesoir';
   const params = new URLSearchParams(query || '');
   if (nom === 'config' && params.get('c')) {
-    try { state.config = { ...CONFIG_VIDE, ...decoderConfig(params.get('c')) }; enregistrer(); } catch { /* lien invalide */ }
+    try { state.config = configPropre(decoderConfig(params.get('c'))); enregistrer(); } catch { /* lien invalide */ }
     history.replaceState(null, '', '#/config');
   }
   document.querySelectorAll('.tabs a').forEach((a) => { if (a.dataset.route === nom) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -64,10 +64,32 @@ function appliquerPreferences() {
   traduireStatique();
 }
 
+/** Bandeau « nouvelle version » : le rechargement active le service worker en attente. */
+function proposerMiseAJour(sw) {
+  if (document.getElementById('maj')) return;
+  const bandeau = h('div', { id: 'maj', class: 'maj', role: 'status' },
+    h('span', {}, t('maj_disponible')),
+    h('button', { type: 'button', class: 'primary', onclick: () => {
+      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+      sw.postMessage('activer');
+    } }, t('maj_recharger')),
+    h('button', { type: 'button', class: 'link', onclick: () => bandeau.remove() }, t('maj_plus_tard')));
+  document.body.append(bandeau);
+}
+
 function enregistrerServiceWorker() {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
-  if (location.hostname === 'localhost' && !location.search.includes('sw=1')) return; // pas de cache en développement local
-  navigator.serviceWorker.register('./sw.js').catch(() => { /* mode hors ligne indisponible */ });
+  // Pas de cache en développement local, sauf demande explicite (?sw=1).
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && !location.search.includes('sw=1')) return;
+  navigator.serviceWorker.register('./sw.js').then((reg) => {
+    // Une version « en attente » n'existe que si une version précédente contrôle déjà la page.
+    const surveiller = (sw) => sw && sw.addEventListener('statechange', () => {
+      if (sw.state === 'installed' && navigator.serviceWorker.controller) proposerMiseAJour(sw);
+    });
+    if (reg.waiting && navigator.serviceWorker.controller) proposerMiseAJour(reg.waiting);
+    surveiller(reg.installing);
+    reg.addEventListener('updatefound', () => surveiller(reg.installing));
+  }).catch(() => { /* mode hors ligne indisponible */ });
 }
 
 async function init() {

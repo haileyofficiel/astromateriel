@@ -6,8 +6,9 @@ const BLOC = 2880;
 function valeurCarte(brut) {
   const v = brut.trim();
   if (v.startsWith("'")) {
-    const fin = v.indexOf("'", 1);
-    return v.slice(1, fin < 0 ? undefined : fin).replace(/''/g, "'").trim();
+    // La chaîne se termine à la première apostrophe non doublée (« '' » est une apostrophe littérale).
+    const m = v.match(/^'((?:[^']|'')*)'/);
+    return (m ? m[1] : v.slice(1)).replace(/''/g, "'").trim();
   }
   const sansCommentaire = v.split('/')[0].trim();
   if (sansCommentaire === 'T') return true;

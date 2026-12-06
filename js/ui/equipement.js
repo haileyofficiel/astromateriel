@@ -2,8 +2,8 @@
 import { t, locale, n, libelleEnum, libelleSpec, SENS_MEILLEUR } from '../i18n.js';
 import { normaliser } from '../data.js';
 import { verifierConfiguration, optiqueEffective, chargeUtileKg } from '../calc/compat.js';
-import { fovDeg, echantillonnage } from '../calc/optics.js';
-import { h, $, remplir, toast, state, eq, configObjets, enregistrer, TYPES, CONFIG_VIDE, poidsKg, ouvertureMm, resumeEquipement,
+import { fovDeg, echantillonnage, ouvertureObjectif } from '../calc/optics.js';
+import { h, $, remplir, toast, state, eq, configObjets, enregistrer, TYPES, configPropre, poidsKg, ouvertureMm, resumeEquipement,
   badgeStatut, nomComplet, formatValeur, specsPlates, ouvrirFiche, utiliserDansConfig, formaterNombres, stat,
   tousEquipements, estPossede, basculerPossede, stockage, icone } from './core.js';
 // ---------------------------------------------------------------------------
@@ -12,6 +12,7 @@ import { h, $, remplir, toast, state, eq, configObjets, enregistrer, TYPES, CONF
 function filtrerCatalogue() {
   const f = state.filtres;
   const q = normaliser(f.q);
+  const ordre = (e) => TYPES.indexOf(e.type);
   return tousEquipements().filter((e) => {
     if (f.possede && !estPossede(e.id)) return false;
     if (f.type && e.type !== f.type) return false;
@@ -28,7 +29,7 @@ function filtrerCatalogue() {
       if (!texte.includes(q)) return false;
     }
     return true;
-  });
+  }).sort((a, b) => ordre(a) - ordre(b) || a.marque.localeCompare(b.marque) || a.modele.localeCompare(b.modele, undefined, { numeric: true }));
 }
 
 function basculerComparaison(id, coche) {
@@ -60,15 +61,15 @@ export function vueCatalogue(main) {
     const liste = tous.slice(0, limite);
     remplir(resultats, 
       h('p', { class: 'muted' }, t('resultats', { n: tous.length })),
-      liste.length === 0 ? h('p', {}, t('aucun_resultat')) : h('div', { class: 'table-wrap' }, h('table', {},
+      liste.length === 0 ? h('p', {}, t('aucun_resultat')) : h('div', { class: 'table-wrap' }, h('table', { class: 'cartes catalogue' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t('filtre_type')), h('th', { scope: 'col' }, t('modele')), h('th', { scope: 'col' }, t('caracteristique')),
           h('th', { scope: 'col' }, t('statut_donnees')), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Actions')))),
         h('tbody', {}, liste.map((e) => h('tr', {},
-          h('td', {}, t(`type_${e.type}`)),
-          h('td', {}, h('strong', {}, e.marque), ' ', e.modele),
-          h('td', {}, resumeEquipement(e)),
-          h('td', {}, badgeStatut(e)),
-          h('td', {},
+          h('td', { class: 'type' }, t(`type_${e.type}`)),
+          h('th', { scope: 'row', class: 'cible' }, h('strong', {}, e.marque), ' ', e.modele),
+          h('td', { class: 'large' }, resumeEquipement(e)),
+          h('td', { class: 'large' }, badgeStatut(e)),
+          h('td', { class: 'actions' },
             h('div', { class: 'row' },
               h('button', { type: 'button', onclick: () => ouvrirFiche(e) }, t('fiche')),
               h('label', { class: 'row', style: 'gap:.3rem;align-items:center' },
@@ -83,6 +84,7 @@ export function vueCatalogue(main) {
     );
   };
   const rendreBarre = () => {
+    barre.hidden = state.comparaison.length === 0;
     remplir(barre, 
       h('span', {}, t('selection_comparaison', { n: state.comparaison.length })),
       h('a', { href: '#/comparer' }, t('voir_comparaison')),
@@ -95,7 +97,7 @@ export function vueCatalogue(main) {
   const select = (cle, options) => h('select', { onchange: maj(cle) }, options.map(([v, l]) => h('option', { value: v, selected: f[cle] === v }, l)));
 
   remplir(main, 
-    h('h2', {}, t('nav_catalogue')),
+    h('h1', {}, t('nav_catalogue')),
     h('form', { class: 'panel filters', role: 'search', onsubmit: (ev) => ev.preventDefault() },
       champ(t('recherche'), h('input', { type: 'search', value: f.q, placeholder: t('recherche_ph'), oninput: maj('q') })),
       champ(t('filtre_type'), select('type', [['', t('tous')], ...TYPES.map((x) => [x, t(`type_${x}`)])])),
@@ -120,7 +122,7 @@ export function vueCatalogue(main) {
 export function vueComparer(main) {
   const items = state.comparaison.map(eq).filter(Boolean);
   if (items.length < 2) {
-    remplir(main, h('h2', {}, t('comparer_titre')), h('p', {}, t('comparer_vide')),
+    remplir(main, h('h1', {}, t('comparer_titre')), h('p', {}, t('comparer_vide')),
       items.length ? h('p', {}, items.map(nomComplet).join(', ')) : null, h('a', { href: '#/catalogue' }, t('nav_catalogue')));
     return;
   }
@@ -156,7 +158,7 @@ export function vueComparer(main) {
     remplir(tbody, ...lignes);
   };
   remplir(main, 
-    h('h2', {}, t('comparer_titre')),
+    h('h1', {}, t('comparer_titre')),
     h('label', { class: 'row', style: 'align-items:center;margin-bottom:.75rem' },
       h('input', { type: 'checkbox', checked: state.diffSeules, onchange: (ev) => { state.diffSeules = ev.target.checked; rendre(); } }), t('differences_seules')),
     h('div', { class: 'table-wrap panel' }, h('table', {},
@@ -186,14 +188,15 @@ export function resumeConfig(objs) {
     );
   }
   const charge = chargeUtileKg(objs);
-  if (charge.kg > 0) {
+  if (charge.kg > 0 || charge.inconnus.length) {
     const cap = objs.monture ? objs.monture.specs.charge_max_kg : null;
     const pct = cap ? charge.kg / cap : null;
     blocs.push(h('div', { class: 'stat' }, h('div', { class: 'label' }, t('charge_utile')),
-      h('div', { class: 'value' }, `${n(charge.kg, 2)} kg${cap ? ` / ${n(cap, 1)} kg` : ''}`),
+      h('div', { class: 'value' }, `${charge.inconnus.length ? '≥ ' : ''}${n(charge.kg, 2)} kg${cap ? ` / ${n(cap, 1)} kg` : ''}`),
       pct !== null ? h('div', { class: `meter ${pct > 1 ? 'fail' : pct > 0.5 ? 'warn' : ''}`, role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(pct * 100), 'aria-label': t('charge_utile') },
         h('span', { style: `width:${Math.min(100, pct * 100)}%` })) : null,
-      h('div', { class: 'label' }, t('hors_poids'))));
+      h('div', { class: 'note' }, t('hors_poids')),
+      charge.inconnus.length ? h('div', { class: 'note s-limite' }, t('poids_inconnu', { elements: charge.inconnus.join(', ') })) : null));
   }
   return h('div', { class: 'summary-grid' }, blocs);
 }
@@ -264,9 +267,11 @@ export function vueConfig(main) {
         h('input', { type: 'number', min: s.focale_min_mm, max: s.focale_max_mm, value: c.focaleZoom ?? s.focale_max_mm, inputmode: 'numeric',
           onchange: (ev) => { c.focaleZoom = Math.min(s.focale_max_mm, Math.max(s.focale_min_mm, +ev.target.value)); enregistrer(); majPanneaux(); } })));
     }
-    etapes.push(h('label', { class: 'field' }, h('span', {}, `${t('etape_ouverture')} (≥ f/${s.ouverture_max})`),
-      h('input', { type: 'number', min: s.ouverture_max, max: 22, step: 0.1, value: c.ouvertureObjectif ?? s.ouverture_max, inputmode: 'decimal',
-        onchange: (ev) => { c.ouvertureObjectif = Math.max(s.ouverture_max, +ev.target.value); enregistrer(); majPanneaux(); } })));
+    // Zoom à ouverture glissante : l'ouverture maximale dépend de la focale réglée.
+    const nMin = ouvertureObjectif(s, c.focaleZoom ?? s.focale_max_mm);
+    etapes.push(h('label', { class: 'field' }, h('span', {}, `${t('etape_ouverture')} (≥ f/${nMin})`),
+      h('input', { type: 'number', min: nMin, max: 22, step: 0.1, value: Math.max(nMin, c.ouvertureObjectif ?? nMin), inputmode: 'decimal',
+        onchange: (ev) => { c.ouvertureObjectif = Math.min(22, Math.max(nMin, +ev.target.value || nMin)); enregistrer(); majPanneaux(); } })));
   }
   if (optique && optique.type === 'telescope') {
     const compatibles = parType('reducteur').filter((r) => r.specs.telescopes_compatibles.includes(optique.id));
@@ -292,32 +297,32 @@ export function vueConfig(main) {
     remplir(sauvees, state.configsSauvees.length ? h('ul', { class: 'checks' }, state.configsSauvees.map((s, i) => h('li', {},
       h('strong', {}, s.nom),
       h('div', { class: 'row' },
-        h('button', { type: 'button', onclick: () => { state.config = { ...CONFIG_VIDE, ...s.config }; enregistrer(); vueConfig(main); } }, t('charger')),
+        h('button', { type: 'button', onclick: () => { state.config = configPropre(s.config); enregistrer(); vueConfig(main); } }, t('charger')),
         h('button', { type: 'button', onclick: () => { state.configsSauvees.splice(i, 1); enregistrer(); rendreSauvees(); } }, t('supprimer')))))) : h('p', { class: 'muted' }, '—'));
   };
 
   remplir(main, 
-    h('h2', {}, t('config_titre')),
+    h('h1', {}, t('config_titre')),
     h('p', { class: 'muted' }, t('config_intro')),
     h('div', { class: 'layout-2' },
       h('form', { class: 'panel steps', onsubmit: (ev) => ev.preventDefault() }, etapes),
       h('div', {},
-        h('section', { class: 'panel', 'aria-labelledby': 'resume-titre' }, h('h3', { id: 'resume-titre' }, t('resume')), resume),
-        h('section', { class: 'panel', 'aria-labelledby': 'verif-titre' }, h('h3', { id: 'verif-titre' }, t('verifications')), verifs),
+        h('section', { class: 'panel', 'aria-labelledby': 'resume-titre' }, h('h2', { id: 'resume-titre' }, t('resume')), resume),
+        h('section', { class: 'panel', 'aria-labelledby': 'verif-titre' }, h('h2', { id: 'verif-titre' }, t('verifications')), verifs),
         h('section', { class: 'panel' },
           h('div', { class: 'row' }, nomInput,
             h('button', { type: 'button', onclick: () => {
               const nom = nomInput.value.trim() || `Configuration ${state.configsSauvees.length + 1}`;
-              state.configsSauvees.push({ nom, config: { ...state.config } });
+              state.configsSauvees.push({ nom, config: configPropre(state.config) });
               enregistrer(); rendreSauvees(); toast(t('config_sauvee'));
             } }, t('sauvegarder')),
             h('button', { type: 'button', onclick: async () => {
               const url = `${location.origin}${location.pathname}#/config?c=${encoderConfig(state.config)}`;
               try { await navigator.clipboard.writeText(url); toast(t('lien_copie')); } catch { prompt(t('partager'), url); }
             } }, t('partager')),
-            h('button', { type: 'button', onclick: () => { state.config = { ...CONFIG_VIDE, filtreIds: [] }; enregistrer(); vueConfig(main); } }, t('reinitialiser'))),
+            h('button', { type: 'button', onclick: () => { state.config = configPropre(); enregistrer(); vueConfig(main); } }, t('reinitialiser'))),
           h('p', {}, h('a', { href: '#/faisabilite' }, `${t('tester_faisabilite')} →`)),
-          h('h3', {}, t('configs_sauvees')), sauvees))),
+          h('h2', {}, t('configs_sauvees')), sauvees))),
   );
   majPanneaux();
   rendreSauvees();

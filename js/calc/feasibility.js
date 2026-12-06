@@ -6,8 +6,11 @@ import * as O from './optics.js';
 import * as S from './astro.js';
 import { optiqueEffective } from './compat.js';
 import { fenetreObservation } from './planning.js';
-import { estimerExposition } from './exposure.js';
+import { estimerExposition, PUITS_SUPPOSE_E } from './exposure.js';
 import { hauteurHorizon } from './geo.js';
+
+const PANNEAUX_MAX_CONSEIL = 36;  // au-delà, une mosaïque n'est plus un conseil réaliste
+const FOCALE_MAX_CONSEIL = 4000;  // focale la plus longue qu'on ose conseiller (mm)
 
 export const OPTIONS_DEFAUT = {
   poseS: 120,           // pose unitaire souhaitée
@@ -47,7 +50,11 @@ export function modeSuivi(config, guidageActif) {
 }
 
 export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nuit = null }) {
-  const o = { ...OPTIONS_DEFAUT, ...options };
+  const o = { ...OPTIONS_DEFAUT };
+  for (const [k, v] of Object.entries(options)) if (v !== undefined) o[k] = v; // une option absente ne remplace pas le défaut
+  o.bortle = Math.min(9, Math.max(1, Math.round(+o.bortle) || OPTIONS_DEFAUT.bortle));
+  if (!(o.poseS > 0)) o.poseS = OPTIONS_DEFAUT.poseS;
+  if (!(o.seeing > 0)) o.seeing = OPTIONS_DEFAUT.seeing;
   const sqm = o.sqm ?? O.BORTLE_SQM[o.bortle];
   const criteres = [];
   const add = (c) => { criteres.push(c); return c; };
@@ -117,11 +124,15 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
       if (remplissage > SEUILS.cadrageMax) {
         statut = 'limite';
         const panneaux = Math.ceil(a / (fov.l * 0.8)) * Math.ceil(b / (fov.h * 0.8));
-        const focaleConseil = Math.round(opt.focale * SEUILS.cadrageMax / remplissage / 10) * 10;
-        suggestion = { code: 'mosaique_ou_focale_courte', params: { panneaux, focale: focaleConseil } };
+        const focaleConseil = opt.focale * SEUILS.cadrageMax / remplissage;
+        // Au-delà d'une mosaïque raisonnable, on ne chiffre plus les panneaux : la cible réclame une tout autre focale.
+        suggestion = panneaux > PANNEAUX_MAX_CONSEIL
+          ? { code: 'cible_tres_etendue', params: { focale: Math.max(5, focaleConseil < 100 ? Math.round(focaleConseil) : Math.round(focaleConseil / 10) * 10) } }
+          : { code: 'mosaique_ou_focale_courte', params: { panneaux, focale: Math.max(10, Math.round(focaleConseil / 10) * 10) } };
       } else if (remplissage < SEUILS.cadrageMin && etendu) {
         statut = 'limite';
-        suggestion = { code: 'focale_plus_longue', params: { focale: Math.round(opt.focale * SEUILS.remplissageCible / remplissage / 50) * 50 } };
+        const focaleConseil = Math.round(opt.focale * SEUILS.remplissageCible / remplissage / 50) * 50;
+        suggestion = focaleConseil > FOCALE_MAX_CONSEIL ? { code: 'cible_tres_petite', params: { focale: FOCALE_MAX_CONSEIL } } : { code: 'focale_plus_longue', params: { focale: focaleConseil } };
       }
       add({ id: 'cadrage', statut, valeurs: { tailleA: taille[0], tailleB: taille[1] || taille[0], remplissage, fovL: fov.l, fovH: fov.h }, formule: null, suggestion });
     }
@@ -129,33 +140,43 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
 
   // 2. Visibilité
   const vis = S.visibilite(cible, date, lieu);
+  // Fenêtre d'observation de la nuit (si la nuit a été préparée par l'appelant)
+  const fenetre = nuit ? fenetreObservation(cible, nuit, { horizon: lieu.horizon, altitudeMin: SEUILS.altitudeOk, bandeEtroite }) : null;
+  // Conseil quand la cible est trop basse : attendre la culmination n'a de sens que si elle a lieu de nuit.
+  const conseilHauteur = () => {
+    const params = { culmination: vis.culmination, altitude: vis.altitudeCulmination };
+    if (brillant || !vis.culmination || S.soleil(vis.culmination, lieu).alt <= SEUILS.soleilNautique) return { code: 'attendre_culmination', params };
+    if (fenetre && fenetre.meilleurInstant) return { code: 'meilleur_moment_nuit', params: { instant: fenetre.meilleurInstant, altitude: fenetre.altMax } };
+    return { code: 'culmination_de_jour', params };
+  };
   {
     let statut = 'ok';
     let suggestion = null;
     let masque = null;
     if (vis.jamaisVisible || pos.alt < 0) {
       statut = 'bloquant';
-      suggestion = vis.jamaisVisible ? { code: 'jamais_visible' } : { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
+      suggestion = vis.jamaisVisible ? { code: cible.corps ? 'non_leve_a_cette_date' : 'jamais_visible' } : conseilHauteur();
     } else if (lieu.horizon && pos.alt < hauteurHorizon(lieu.horizon, pos.az)) {
       statut = 'echec';
       masque = hauteurHorizon(lieu.horizon, pos.az);
       suggestion = { code: 'masque_horizon', params: { hauteur: masque } };
     } else if (pos.alt < SEUILS.altitudeMin) {
       statut = 'echec';
-      suggestion = { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
+      suggestion = conseilHauteur();
     } else if (pos.alt < SEUILS.altitudeOk) {
       statut = 'limite';
-      if (vis.altitudeCulmination > pos.alt + 5) suggestion = { code: 'attendre_culmination', params: { culmination: vis.culmination, altitude: vis.altitudeCulmination } };
+      if (vis.altitudeCulmination > pos.alt + 5) {
+        const conseil = conseilHauteur();
+        // Ne proposer un autre moment de la nuit que s'il est nettement meilleur que l'instant choisi.
+        if (conseil.code !== 'meilleur_moment_nuit' || conseil.params.altitude > pos.alt + 5) suggestion = conseil;
+      }
     }
     add({ id: 'altitude', groupe: 'visibilite', statut, valeurs: { masque, alt: pos.alt, az: pos.az, lever: vis.lever, coucher: vis.coucher, culmination: vis.culmination,
-      altCulmination: vis.altitudeCulmination, circumpolaire: vis.circumpolaire, jamaisVisible: vis.jamaisVisible, min: SEUILS.altitudeMin, okDes: SEUILS.altitudeOk },
+      altCulmination: vis.altitudeCulmination, circumpolaire: vis.circumpolaire, jamaisVisible: vis.jamaisVisible, mobile: Boolean(cible.corps), min: SEUILS.altitudeMin, okDes: SEUILS.altitudeOk },
     formule: 'h = asin(sin φ sin δ + cos φ cos δ cos H)', hypotheses: [{ code: 'refraction' }], suggestion });
   }
 
-  // Fenêtre d'observation de la nuit (si la nuit a été préparée par l'appelant)
-  let fenetre = null;
-  if (nuit) {
-    fenetre = fenetreObservation(cible, nuit, { horizon: lieu.horizon, altitudeMin: SEUILS.altitudeOk, bandeEtroite });
+  if (fenetre) {
     let statut = 'ok';
     if (fenetre.heures === 0) statut = 'echec';
     else if (fenetre.heures < SEUILS.fenetreOk) statut = 'limite';
@@ -167,8 +188,9 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
     }
     add({ id: 'fenetre', groupe: 'visibilite', statut, valeurs: { heures: fenetre.heures, heuresSansLune: fenetre.heuresSansLune,
       intervalles: fenetre.intervalles, intervallesSansLune: fenetre.intervallesSansLune, altMax: fenetre.altMax, ok: SEUILS.fenetreOk,
-      altMin: SEUILS.altitudeOk, horizon: Boolean(lieu.horizon && lieu.horizon.some((x) => +x > 0)) },
-    formule: null, hypotheses: [{ code: 'fenetre_conditions', params: { altMin: SEUILS.altitudeOk } }], suggestion });
+      altMin: fenetre.altitudeMin, horizon: Boolean(lieu.horizon && lieu.horizon.some((x) => +x > 0)) },
+    formule: null, hypotheses: [{ code: 'fenetre_conditions', params: { altMin: fenetre.altitudeMin } },
+      ...(nuit.nuitSombre && !nuit.nuitAstro && !brillant ? [{ code: 'nuit_nautique' }] : [])], suggestion });
   }
 
   // Obscurité du ciel (hauteur du Soleil)
@@ -209,6 +231,8 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
     const npf = O.poseMaxNPF({ N: opt.N, pixelUm: cam.specs.pixel_um, focalMm: opt.focale, decDeg: dec });
     let vitesse;
     let tMax;
+    let tMaxLimite = null;
+    let amplitude = Infinity;
     let formule;
     const hypotheses = [];
     if (brillant) {
@@ -225,13 +249,17 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
         else if (config.monture.specs.periode_vis_s == null) hypotheses.push({ code: 'periode_supposee', params: { periode: per } });
         hypotheses.push({ code: 'mise_en_station_parfaite' });
         vitesse = O.vitesseSuivi(ep, per);
-        tMax = O.poseMaxPourTrainee(vitesse, ech, SEUILS.traineeOk);
+        // L'erreur périodique est bornée : la dérive ne dépasse jamais son amplitude crête à crête (2 × EP).
+        amplitude = 2 * ep;
+        tMax = amplitude <= SEUILS.traineeOk * ech ? Infinity : O.poseMaxPourTrainee(vitesse, ech, SEUILS.traineeOk);
+        tMaxLimite = amplitude <= SEUILS.traineeMax * ech ? Infinity : O.poseMaxPourTrainee(vitesse, ech, SEUILS.traineeMax);
         formule = O.FORMULES.vitesseSuivi;
         if (mode === 'altaz') {
           const w = O.rotationChamp({ latDeg: lieu.lat, azDeg: pos.az, altDeg: pos.alt });
           const rayonPx = Math.hypot(cam.specs.resolution_px[0], cam.specs.resolution_px[1]) / 2;
           const tRot = 1 / (w * rayonPx);
           if (tRot < tMax) tMax = tRot;
+          tMaxLimite = Math.min(tMaxLimite, tRot * (SEUILS.traineeMax / SEUILS.traineeOk));
           formule += ` ; ${O.FORMULES.rotationChamp}`;
           hypotheses.push({ code: 'rotation_champ', params: { tRot } });
         }
@@ -241,8 +269,8 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
         formule = null;
         hypotheses.push({ code: 'guidage_rms', params: { rms: o.rmsGuidage } });
       }
-      const traineeRaw = mode === 'guide' ? o.rmsGuidage / ech : O.traineePx(vitesse, t, ech);
-      const tMaxLimite = mode === 'guide' ? Infinity : tMax * (SEUILS.traineeMax / SEUILS.traineeOk);
+      const traineeRaw = mode === 'guide' ? o.rmsGuidage / ech : Math.min(O.traineePx(vitesse, t, ech), amplitude / ech);
+      if (tMaxLimite === null) tMaxLimite = mode === 'guide' ? Infinity : tMax * (SEUILS.traineeMax / SEUILS.traineeOk);
       let statutPose = t <= tMax ? 'ok' : (t <= tMaxLimite ? 'limite' : 'echec');
       let suggestionPose = null;
       if (statutPose !== 'ok') {
@@ -254,20 +282,23 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
       let statutTr = 'ok';
       if (traineeRaw > SEUILS.traineeMax) statutTr = 'echec';
       else if (traineeRaw > SEUILS.traineeOk) statutTr = 'limite';
+      // Sur trépied fixe, la règle NPF fait foi : elle tolère une trainée de quelques pixels, jugée invisible
+      // à l'échelle de l'image. Le statut de la trainée suit donc celui de la pose, pour ne pas la contredire.
+      if (mode === 'fixe') statutTr = statutPose;
       add({ id: 'trainee', groupe: 'suivi', statut: mode === 'guide' && statutTr === 'echec' ? 'limite' : statutTr,
-        valeurs: { mode, trainee: traineeRaw, vitesse, poseS: t, ech, ok: SEUILS.traineeOk, max: SEUILS.traineeMax },
+        valeurs: { mode, trainee: traineeRaw, vitesse, poseS: t, ech, ok: SEUILS.traineeOk, max: SEUILS.traineeMax, admiseNpf: mode === 'fixe' && statutPose === 'ok' && traineeRaw > SEUILS.traineeOk },
         formule: mode === 'guide' ? 'flou ≈ RMS / É' : `${O.FORMULES.trainee} ; ${mode === 'fixe' ? O.FORMULES.vitesseFixe : O.FORMULES.vitesseSuivi}`,
-        suggestion: statutTr === 'ok' ? null : (mode === 'guide' ? { code: 'ameliorer_guidage' } : { code: 'pose_plus_courte', params: { tMax: O.poseMaxPourTrainee(vitesse, ech, SEUILS.traineeOk) } }) });
+        suggestion: statutTr === 'ok' ? null : (mode === 'guide' ? { code: 'ameliorer_guidage' } : { code: 'pose_plus_courte', params: { tMax: mode === 'fixe' ? npf : Math.min(tMax, O.poseMaxPourTrainee(vitesse, ech, SEUILS.traineeOk)) } }) });
     }
 
     // 6. Détection / saturation
     const fwhm = O.fwhmPx(o.seeing, ech);
     const puits = cam.specs.capacite_puits_e;
     const puitsSuppose = puits == null;
-    const puitsE = puits ?? 40000;
+    const puitsE = puits ?? PUITS_SUPPOSE_E;
     if (typeCible === 'etoile' || (!etendu && !brillant && magnitude !== null)) {
       const mLim = O.magnitudeLimite({ D_mm: opt.ouverture, poseS: t, sqm });
-      const marge = mLim - magnitude;
+      const marge = magnitude === null ? null : mLim - magnitude;
       let statut = 'ok';
       if (magnitude === null) statut = 'info';
       else if (marge < 0) statut = 'bloquant';
@@ -291,7 +322,7 @@ export function evaluerFaisabilite({ config, cible, lieu, date, options = {}, nu
       if (bs === null) {
         add({ id: 'brillance', statut: 'info', valeurs: { bs: null, sqm }, formule: O.FORMULES.brillanceSurface });
       } else {
-        const emission = typeCible === 'nebuleuse' && ['emission', 'remanent_supernova', 'planetaire', 'amas_et_nebuleuse'].includes(cible.sous_type);
+        const emission = O.estNebuleuseEmission(typeCible, cible.sous_type);
         const gain = bandeEtroite && emission ? SEUILS.gainBandeEtroite : 0;
         const ecart = bs - sqm - gain;
         let statut = 'ok';

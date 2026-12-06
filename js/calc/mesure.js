@@ -8,7 +8,9 @@ export function statsFond(d, w, h) {
   const x0 = Math.floor(w * 0.1); const x1 = Math.ceil(w * 0.9); const y0 = Math.floor(h * 0.1); const y1 = Math.ceil(h * 0.9);
   const pas = Math.max(1, Math.floor(Math.sqrt(((x1 - x0) * (y1 - y0)) / 250000)));
   const v = [];
-  for (let y = y0; y < y1; y += pas) for (let x = x0; x < x1; x += pas) v.push(d[y * w + x]);
+  // Les pixels non finis (NaN des images flottantes recadrées ou alignées) sont ignorés.
+  for (let y = y0; y < y1; y += pas) for (let x = x0; x < x1; x += pas) { const z = d[y * w + x]; if (Number.isFinite(z)) v.push(z); }
+  if (!v.length) return { med: 0, sigma: 0, min: 0, max: 0, vide: true };
   v.sort((a, b) => a - b);
   const med = v[Math.floor(v.length / 2)];
   const dev = v.map((x) => Math.abs(x - med)).sort((a, b) => a - b);
@@ -45,17 +47,21 @@ export function superpixel(d, w, h) {
 export function mesurerEtoiles(d, w, h, { med, sigma }, { saturation = Infinity, seuil = 12, max = 250 } = {}) {
   const lim = med + seuil * Math.max(sigma, 1e-6);
   const cand = [];
-  let saturees = 0;
+  const plateaux = [];
   const bord = 12;
   for (let y = bord; y < h - bord; y++) {
     const o = y * w;
     for (let x = bord; x < w - bord; x++) {
       const v = d[o + x];
-      if (v < lim) continue;
+      if (!(v >= lim)) continue; // sous le seuil, ou pixel non fini
       let maxLocal = true;
       for (let dy = -2; dy <= 2 && maxLocal; dy++) for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && d[o + dy * w + x + dx] > v) { maxLocal = false; break; }
       if (!maxLocal) continue;
-      if (v >= saturation) { saturees++; continue; }
+      if (v >= saturation) {
+        // Une étoile saturée forme un plateau de plusieurs pixels : elle n'est comptée qu'une fois.
+        if (!plateaux.some((s) => Math.abs(s.x - x) < 14 && Math.abs(s.y - y) < 14)) plateaux.push({ x, y });
+        continue;
+      }
       cand.push({ x, y, pic: v });
     }
   }
@@ -64,6 +70,7 @@ export function mesurerEtoiles(d, w, h, { med, sigma }, { saturation = Infinity,
   for (const c of cand) {
     if (retenues.length >= max) break;
     if (retenues.some((r) => Math.abs(r.x - c.x) < 14 && Math.abs(r.y - c.y) < 14)) continue;
+    if (plateaux.some((s) => Math.abs(s.x - c.x) < 14 && Math.abs(s.y - c.y) < 14)) continue; // halo d'une étoile saturée
     // FWHM : aire au-dessus de la mi-hauteur ; forme : moments pondérés au-dessus de 15 % du pic (plus de pixels, moins biaisé)
     const moitie = med + (c.pic - med) / 2;
     const bas = med + Math.max(0.15 * (c.pic - med), 3 * sigma);
@@ -86,7 +93,7 @@ export function mesurerEtoiles(d, w, h, { med, sigma }, { saturation = Infinity,
     retenues.push({ x: c.x + mx, y: c.y + my, pic: c.pic, fwhm: 2 * Math.sqrt(A / Math.PI), elongation: Math.sqrt(l1 / l2), angle: (Math.atan2(2 * cxy, a - b) / 2) * 180 / Math.PI });
   }
   const mediane = (arr) => { if (!arr.length) return null; const s = [...arr].sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
-  return { etoiles: retenues, saturees, fwhmPx: mediane(retenues.map((e) => e.fwhm)), elongation: mediane(retenues.map((e) => e.elongation)) };
+  return { etoiles: retenues, saturees: plateaux.length, fwhmPx: mediane(retenues.map((e) => e.fwhm)), elongation: mediane(retenues.map((e) => e.elongation)) };
 }
 
 /** Mesure complète d'une image lue par lireFITS. */
@@ -94,7 +101,8 @@ export function mesurerImage(img, { bayer = false } = {}) {
   const { donnees: d, largeur: w, hauteur: h } = img;
   const fond = statsFond(d, w, h);
   const can = facteurCAN(d, img.entiers);
-  const saturation = img.bitpix === 16 ? 0.97 * 65535 : img.bitpix === 8 ? 250 : 0.97 * fond.max;
+  // Images flottantes ou 32 bits : pas de niveau de saturation connu (le maximum mesuré est celui de l'étoile la plus brillante).
+  const saturation = img.bitpix === 16 ? 0.97 * 65535 : img.bitpix === 8 ? 250 : Infinity;
   let etoiles;
   if (bayer) {
     const sp = superpixel(d, w, h);
@@ -112,6 +120,7 @@ export function mesurerImage(img, { bayer = false } = {}) {
 export function interpreter(m, { p, gain, biais = 0, poseS, can = 1 }) {
   const g = gain / can; // e⁻ par ADU du fichier
   const ech = O.echantillonnage(p.pixel * p.binning, p.focale);
+  if (!(poseS > 0) || !(gain > 0)) throw new RangeError('pose et gain doivent être positifs');
   const fondE = Math.max(0, (m.med - biais) * g) / poseS; // e⁻/s/px
   const ref = fluxSurface(p, 0, ech);
   const sqm = fondE > 0 ? -2.5 * Math.log10(fondE / ref) : null;

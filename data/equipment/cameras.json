@@ -460,7 +460,7 @@
           4144,
           2822
         ],
-        "format": "4/3\"",
+        "format": "m43",
         "couleur": true,
         "refroidie": true,
         "bruit_lecture_e": 1.2,

@@ -23,6 +23,10 @@ Toutes les formules sont implémentées dans `js/calc/` et vérifiées par les t
 
 Trainée = v × t / É ; alerte au-delà de 1 px, échec au-delà de 2 px. Si l'erreur périodique de la monture n'est pas documentée : ±25″ sur 600 s supposés (modifiable dans l'interface).
 
+- **Trépied fixe** : le statut suit la règle NPF, pas le seuil de 1 px. Une pose qui respecte NPF est acceptée même si la dérive calculée dépasse 1 px (la règle tolère un léger allongement, invisible à l'échelle de l'image) ; la valeur affichée le précise.
+- **Suivi non guidé** : l'erreur périodique est bornée, la dérive ne dépasse jamais son amplitude crête à crête 2 × EP. La trainée est donc min(v × t, 2 EP) / É, et la pose n'est plus limitée dès que 2 EP tient dans la tolérance (courtes focales).
+- **Zoom à ouverture glissante** (« f/3,5-5,6 ») : l'ouverture maximale à la focale réglée est interpolée linéairement en log(focale) entre les deux extrémités, faute de courbe constructeur.
+
 **Cas de référence** (exemple du cahier des charges) : Sony A7 III (5,93 µm) + 135 mm f/2, Star Adventurer 2i, Véga (δ ≈ 38,8°), Lyon, 15 août 2026 à 23 h :
 - É = 206,265 × 5,93 / 135 = **9,06 ″/px**, champ **15,02° × 10,07°** ;
 - NPF sur trépied fixe : (35 × 2 + 30 × 5,93) / (135 × cos 38,8°) = **2,36 s** ;
@@ -45,6 +49,9 @@ Positions apparentes, lever/coucher, culmination, phase et éclairement lunaires
 La nuit « du soir au lendemain » est échantillonnée toutes les 5 minutes de midi à midi (heure locale du lieu). Pour chaque échantillon : heure sidérale locale, hauteur du Soleil et position de la Lune (astronomy-engine). Les objets fixes utilisent leur position apparente au milieu de la nuit et l'angle horaire H = TSL − α : h = asin(sin φ sin δ + cos φ cos δ cos H), réfraction de Sæmundsson ajoutée (écart < 0,2° avec astronomy-engine, testé).
 
 - Instant **utile** : Soleil < −18° (−6° pour la Lune et les planètes) et h ≥ max(30°, horizon local(Az)). L'horizon local est interpolé linéairement entre 8 directions.
+- **Nuits sans nuit astronomique** (été aux latitudes élevées) : si le Soleil ne descend pas sous −18°, le seuil retenu est le crépuscule nautique (−12°) et l'hypothèse est affichée ; sans cela, aucune cible ne serait proposée de mai à juillet au nord de 49°.
+- **Lune et planètes** : hauteur minimale ramenée à 20° (elles restent basses sous nos latitudes et se photographient en poses très courtes).
+- Le conseil « attendre la culmination » n'est donné que si la culmination a lieu de nuit ; sinon, c'est le meilleur moment de la fenêtre nocturne qui est proposé.
 - **Lune gênante** : levée et (séparation < 30° avec éclairement > 25 %, ou éclairement > 50 % sans filtre bande étroite).
 - Critère **Fenêtre** : ≥ 2 h utiles = OK, 0 < durée < 2 h = limite, aucune = échec (groupé avec « Altitude » pour le verdict).
 - **Score « Ce soir »** : durée sans Lune min(1, h/4) × 50 + cadrage (25 si 15–80 % du champ, dégressif sinon ; 12,5 si inconnu) + accessibilité (objets étendus : 25 si BS − SQM ≤ 3, 0 au-delà de 5,5, linéaire entre ; étoiles : 25).
@@ -74,7 +81,7 @@ Mode actif dès que la pose unitaire est ≤ 0,1 s. Turbulence effective après 
 
 ## Saison
 
-Soleil échantillonné toutes les 15 min la nuit du 15 de chaque mois (astronomy-engine) ; nuit noire = Soleil sous −18°. Pour chaque mois, heures où la cible est au-dessus de max(30°, horizon local). Mois favorables : heures ≥ max(1 h, 0,6 × maximum) ; « de saison » si le mois courant est favorable.
+Soleil échantillonné toutes les 15 min la nuit du 15 de chaque mois (astronomy-engine) ; nuit noire = Soleil sous −18° (−12° les mois où il ne descend pas aussi bas, signalé dans le tableau). Pour chaque mois, heures où la cible est au-dessus de max(30°, horizon local). Mois favorables : heures ≥ max(1 h, 0,6 × maximum) ; « de saison » si le mois courant est favorable.
 
 ## Export du cadrage
 

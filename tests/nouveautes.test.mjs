@@ -89,9 +89,40 @@ test('session : aller-retour du lien (texte accentué), refus des liens invalide
   const s = { v: 1, cible: 'm42', titre: 'Nébuleuse d’Orion — essai', config: { cameraId: 'x' }, lieu: { lat: 45.76, lon: 4.84 } };
   const code = encoderSession(s);
   assert.match(code, /^[A-Za-z0-9_-]+$/);
-  assert.deepEqual(decoderSession(code), s);
+  const r = decoderSession(code);
+  assert.equal(r.titre, s.titre);
+  assert.equal(r.cible, 'm42');
+  assert.equal(r.config.cameraId, 'x');
+  assert.deepEqual(r.config.filtreIds, []);
+  assert.equal(r.lieu.lat, 45.76);
+  assert.deepEqual(decoderSession(encoderSession(r)), r, 'une session nettoyée est stable');
   assert.throws(() => decoderSession('nimportequoi'));
   assert.throws(() => decoderSession(encoderSession({ v: 99, cible: 'm42' })));
+  assert.throws(() => decoderSession(encoderSession({ v: 1, cible: 7 })));
+});
+
+test('session reçue : les champs malformés sont écartés ou bornés', () => {
+  const r = decoderSession(encoderSession({
+    v: 1, cible: 'en-ligne-x', titre: 9, note: 'n'.repeat(5000), date: '2026-13-45', heure: '25:00',
+    cibleObjet: { id: 'en-ligne-autre', nom: 'X', ascension_droite_h: 1, declinaison_deg: 2 },
+    lieu: { lat: 'abc', lon: 4 }, config: { cameraId: 5, filtreIds: 'x', focaleZoom: '200' },
+    perso: [null, { id: 'zwo-asi2600mc-pro', type: 'camera', specs: {} }, { id: 'perso-camera-1', type: 'camera', specs: { capteur: { largeur_mm: 'grand' } } },
+      { id: 'perso-camera-2', type: 'camera', marque: 'M', modele: 'C', specs: { capteur: { largeur_mm: 23.5, hauteur_mm: 15.7 }, pixel_um: 3.76, bruit_lecture_e: 'x' } }],
+    cadrage: { rotation: 'z', cols: 500, rows: -3, recouvrement: 900, sim: { focale: 500, '__proto__x': 1, 'a b': 2, pixel: {} }, simMode: 'autre' },
+    faisa: { poseS: -1, seeing: '2.5', guidageActif: {} },
+  }));
+  assert.equal(r.titre, '');
+  assert.equal(r.note.length, 1000);
+  assert.equal(r.date, '');
+  assert.equal(r.heure, '');
+  assert.equal(r.cibleObjet, undefined, "l'objet joint doit correspondre à la cible");
+  assert.equal(r.lieu, null);
+  assert.deepEqual(r.config, { cameraId: '', optiqueId: '', focaleZoom: null, ouvertureObjectif: null, reducteurId: '', montureId: '', trepiedId: '', teteId: '', guidageId: '', cameraGuidageId: '', filtreIds: [] });
+  assert.deepEqual(r.perso.map((e) => e.id), ['perso-camera-2']);
+  assert.equal(r.perso[0].specs.bruit_lecture_e, null);
+  assert.deepEqual(r.perso[0].specs.resolution_px, [6250, 4176]);
+  assert.deepEqual(r.cadrage, { rotation: 0, cols: 8, rows: 1, recouvrement: 50, fond: undefined, sim: { focale: 500 }, simMode: undefined });
+  assert.deepEqual(r.faisa, { seeing: 2.5 });
 });
 
 function imageTest({ w = 200, h = 160, fond = 1000, sigmaBruit = 8, fwhm = 3, etoiles = 25, echelle = 1, graine = 3 }) {

@@ -16,7 +16,7 @@
     "charge_max_sans_contrepoids_kg": null,
     "poids_kg": 25.0,
     "erreur_periodique_arcsec": null,
-    "periode_vis_s": 479,
+    "periode_vis_s": 198,
     "alimentation": "12 V",
     "port_autoguidage": true
    },
@@ -25,7 +25,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -54,7 +54,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -83,7 +83,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -112,7 +112,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -141,7 +141,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -170,7 +170,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -199,7 +199,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -228,7 +228,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -257,7 +257,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -286,7 +286,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -315,7 +315,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -344,7 +344,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -373,7 +373,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -402,7 +402,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -431,7 +431,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -460,7 +460,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -489,7 +489,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -518,7 +518,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -536,7 +536,7 @@
     "suivi": true,
     "charge_max_kg": 25,
     "charge_max_sans_contrepoids_kg": null,
-    "poids_kg": 17.0,
+    "poids_kg": 20.0,
     "erreur_periodique_arcsec": null,
     "periode_vis_s": null,
     "alimentation": "12 V",
@@ -547,7 +547,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -565,7 +565,7 @@
     "suivi": true,
     "charge_max_kg": 34,
     "charge_max_sans_contrepoids_kg": null,
-    "poids_kg": 20.0,
+    "poids_kg": 24.0,
     "erreur_periodique_arcsec": null,
     "periode_vis_s": null,
     "alimentation": "12 V",
@@ -576,7 +576,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -605,7 +605,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -634,7 +634,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -663,7 +663,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -692,7 +692,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -721,7 +721,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -750,7 +750,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -766,9 +766,9 @@
     "type_monture": "equatoriale",
     "goto": true,
     "suivi": true,
-    "charge_max_kg": 20,
-    "charge_max_sans_contrepoids_kg": 10,
-    "poids_kg": 4.2,
+    "charge_max_kg": 30,
+    "charge_max_sans_contrepoids_kg": 20,
+    "poids_kg": 6.4,
     "erreur_periodique_arcsec": null,
     "periode_vis_s": null,
     "alimentation": "12 V",
@@ -779,7 +779,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -795,9 +795,9 @@
     "type_monture": "equatoriale",
     "goto": true,
     "suivi": true,
-    "charge_max_kg": 22,
+    "charge_max_kg": 17,
     "charge_max_sans_contrepoids_kg": null,
-    "poids_kg": 17.0,
+    "poids_kg": 13.3,
     "erreur_periodique_arcsec": null,
     "periode_vis_s": null,
     "alimentation": "12 V",
@@ -808,7 +808,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"
@@ -837,7 +837,7 @@
    },
    "source_donnees": {
     "statut": "a_verifier",
-    "reference": "Fiche technique constructeur (saisie groupée)",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
     "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
    },
    "date_verification": "2026-12-06"

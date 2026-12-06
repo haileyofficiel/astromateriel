@@ -14,7 +14,7 @@ Application statique (HTML + JavaScript modules, sans étape de build). Tous les
 | **Partager une session** | Fiche de session (cible, cadrage, configuration, lieu, date, note) encodée **dans le lien** (`#/session?d=…`) : rien n'est stocké sur un serveur. Précision du lieu au choix (~1 km, ~100 m, exacte), matériel personnel inclus, partage natif du téléphone, impression, import en un clic chez le destinataire. |
 | **Calibration** | Import d'une **pose brute FITS** (8/16/32 bits, flottants, cubes RVB, matrice de Bayer) lue dans le navigateur : fond de ciel, bruit, étoiles détectées (FWHM, élongation), puis **SQM réel du site**, **turbulence** et bruit de lecture apparent. Les valeurs s'appliquent à la simulation, à la faisabilité et à la classe de Bortle du lieu ; historique des mesures. |
 | **Mon matériel** | Inventaire (« J'ai » dans le catalogue), équipements personnels absents du catalogue (caméra, télescope, objectif, monture), filtre « mon matériel uniquement » dans la configuration, export / import JSON de toutes les données locales. |
-| **Catalogue** | **≈ 1 250 équipements** sur 9 types : 187 caméras (astro par capteur, reflex et hybrides), 109 télescopes, 884 objectifs (base Lensfun), 39 montures (caméras, télescopes, réducteurs/correcteurs, objectifs, montures, trépieds, têtes, guidage, filtres). Recherche texte, filtres (type, marque, format de capteur, ouverture, poids, gamme de prix), fiche détaillée avec source, statut et date de vérification, lien vers le site du constructeur. |
+| **Catalogue** | **≈ 1 240 équipements** sur 9 types : 187 caméras (astro par capteur, reflex et hybrides), 109 télescopes, 878 objectifs (base Lensfun), 39 montures (caméras, télescopes, réducteurs/correcteurs, objectifs, montures, trépieds, têtes, guidage, filtres). Recherche texte, filtres (type, marque, format de capteur, ouverture, poids, gamme de prix), fiche détaillée avec source, statut et date de vérification, lien vers le site du constructeur. |
 | **Comparer** | Tableau côte à côte de 2 à 4 éléments, lignes différentes surlignées, valeur la plus favorable marquée ★, filtre « différences seulement ». |
 | **Configuration** | Constructeur pas à pas (caméra → optique → réducteur → monture → trépied → tête → guidage → filtres). Vérifications automatiques : filetage / baïonnette et bagues nécessaires, tirage (backfocus) et entretoises, cercle image vs capteur, vignetage du filetage, charge vs capacité (marge 50 %), trépied et tête, échantillonnage du guidage. Sauvegarde locale et lien de partage. |
 | **Faisabilité** | Cible (nom, alias, nom commun ou coordonnées), lieu, date/heure locale (bouton « Maintenant »), synthèse de la nuit (nuit noire, Lune, fenêtre utile, meilleur moment, pose optimale, intégration), fenêtre d'observation tenant compte de l'horizon local, estimation d'exposition (pose unitaire optimale, intégration pour un RSB visé, stockage), hypothèses (pose, seeing, Bortle, guidage, erreur périodique). Critères : champ, échantillonnage, cadrage, altitude / lever / culmination / coucher, obscurité du ciel, Lune (phase, séparation), pose maximale et trainée (trépied fixe NPF, suivi non guidé, rotation de champ alt-az, guidage), magnitude limite, saturation, brillance de surface, échantillonnage planétaire, sécurité solaire. Verdict *Faisable / Faisable avec précautions / Non recommandé*, avec formule, hypothèses et suggestion pour chaque critère, et courbe d'altitude de la nuit, puis **heures favorables mois par mois** sur l'année. |
@@ -26,7 +26,7 @@ Application statique (HTML + JavaScript modules, sans étape de build). Tous les
 
 **Météo** à la demande (Open-Meteo, sans clé) : nuages bas / moyens / hauts, température, point de rosée (risque de buée), humidité et vent pour les heures de la nuit. Rien n'est envoyé tant que l'on n'a pas cliqué ; les coordonnées sont arrondies à 0,01°.
 
-**Hors ligne** : application web installable (manifeste + service worker) ; après une première visite, tout fonctionne sans réseau sur le terrain, sauf la météo.
+**Hors ligne** : application web installable (manifeste + service worker) ; après une première visite, les calculs, les catalogues, la faisabilité, le classement de la nuit et le cadrage schématique fonctionnent sans réseau. Restent en ligne : la météo, les images réelles du ciel et Aladin Lite, les fonds de carte et la recherche SIMBAD. Quand une nouvelle version est publiée, un bandeau propose de recharger la page.
 
 Accessibilité : navigation au clavier, lien d'évitement, contrastes, `aria-live` sur les résultats ; thèmes **sombre**, **vision nocturne (rouge)** et **clair** ; interface **français / anglais** ; mise en page adaptée au téléphone.
 
@@ -50,7 +50,7 @@ Le workflow `.github/workflows/pages.yml` valide les données, lance les tests p
 2. Sur un dépôt **privé**, GitHub Pages nécessite un abonnement GitHub Pro, Team ou Enterprise ; sinon, rendre le dépôt public.
 3. Relancer le workflow (*Actions → Publication GitHub Pages → Run workflow*). L'adresse est de la forme `https://<utilisateur>.github.io/astromateriel/`.
 
-Seuls `index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, `css/`, `js/`, `data/` et `LICENSE` sont publiés. Après toute modification d'un fichier servi, incrémentez `VERSION` dans `sw.js` (un test vérifie que chaque fichier est bien pré-caché). Tous les chemins sont relatifs : le site fonctionne dans le sous-dossier `/astromateriel/`.
+Seuls `index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, `fonts/`, `css/`, `js/`, `data/`, `LICENSE`, `NOTICE.md` et `licences/` sont publiés. Après toute modification d'un fichier servi, lancez `npm run sw` : la liste de pré-cache et la `VERSION` de `sw.js` (une empreinte du contenu) sont régénérées, et un test échoue si elles ne sont pas à jour. Tous les chemins sont relatifs : le site fonctionne dans le sous-dossier `/astromateriel/`.
 
 ```bash
 npm run check
@@ -75,14 +75,17 @@ index.html, css/, js/
   js/calc/fits.js         lecture / écriture FITS sans dépendance
   js/calc/mesure.js       mesures sur une pose réelle (fond, bruit, FWHM, élongation, SQM)
   js/ui/enligne.js        recherche d'objets en ligne (SIMBAD, CDS)
+  js/ui/ciel.js           images du ciel (hips2fits, Aladin Lite)
   js/ui/*.js              vues (core, lieu, cesoir, faisabilite, cadrage, simulation, saison, session, carte, calibration, equipement, materiel, meteo)
-  sw.js, manifest.webmanifest, icons/   application installable et hors ligne
+  sw.js, manifest.webmanifest, icons/, fonts/   application installable et hors ligne, police Inter
   js/vendor/astronomy.js  astronomy-engine 2.1.19 (MIT, Don Cross)
   js/vendor/leaflet/      Leaflet 1.9.4 (BSD-2-Clause), carte du lieu
 data/equipment/*.json     catalogue de matériel (un fichier par type)
 data/targets/*.json       cibles : sélection (Système solaire, étoiles brillantes, Messier/NGC/IC choisis) et catalogue étendu
                           (openngc.json, nebuleuses-amas.json, etoiles-hipparcos.json : format compact champs + lignes)
-scripts/build/            régénération des catalogues (extract_catalogues.py, generer_materiel.py) et du service worker (maj-sw.mjs)
+scripts/build/            régénération des cibles (extract_targets.py, extract_catalogues.py), du matériel (generer_materiel.py)
+                          et du service worker (maj-sw.mjs, « npm run sw »)
+NOTICE.md, licences/      origine et licence de chaque composant et fichier de données
 data/locations.json       lieux prédéfinis
 schemas/                  schémas JSON (validés par scripts/validate-data.mjs)
 tests/                    tests unitaires (cas calculés à la main)
@@ -91,19 +94,19 @@ docs/formules.md          formules, hypothèses et cas de référence
 
 ## Données : à lire avant de s'y fier
 
-- **Toutes les fiches de matériel sont au statut `a_verifier`**. Les ~1 180 fiches ajoutées en lot (caméras générées depuis une table des capteurs, boîtiers, télescopes, montures, objectifs Lensfun sans poids ni filetage) sont les plus à revérifier. Les 75 fiches d'origine ont été saisies depuis les fiches techniques des constructeurs mais **n'ont pas encore été revérifiées** une à une sur les sites officiels. Plusieurs valeurs sont particulièrement à confirmer (poids des têtes de monture, cercles image corrigés, tirages requis, capacités des trépieds). L'interface les signale par un badge « À vérifier ». Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour passer une fiche au statut `constructeur`, `verifie_communautaire` ou `mesure`.
+- **Toutes les fiches de matériel sont au statut `a_verifier`**. Les ~1 160 fiches ajoutées en lot (caméras générées depuis une table des capteurs, boîtiers, télescopes, montures, objectifs Lensfun sans poids ni filetage) sont les plus à revérifier. Les 75 fiches d'origine ont été saisies depuis les fiches techniques des constructeurs mais **n'ont pas encore été revérifiées** une à une sur les sites officiels. Plusieurs valeurs sont particulièrement à confirmer (poids des têtes de monture, cercles image corrigés, tirages requis, capacités des trépieds). L'interface les signale par un badge « À vérifier ». Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour passer une fiche au statut `constructeur`, `verifie_communautaire` ou `mesure`.
 - Les modèles photométriques (magnitude limite, saturation, brillance de surface) sont des **estimations simples à calibrer** sur des sessions réelles ; les constantes sont dans `js/calc/optics.js` et affichées dans l'application.
 - La « gamme de prix » est indicative ; il n'y a ni prix en temps réel ni vente.
 
 ## Licences
 
-- Code : MIT.
-- `js/vendor/astronomy.js` : astronomy-engine, MIT © Don Cross.
-- `js/vendor/leaflet/` : Leaflet 1.9.4, BSD-2-Clause © Volodymyr Agafonkin, CloudMade. Fonds de carte © OpenStreetMap / CARTO ; éclairage nocturne VIIRS Black Marble, NASA EOSDIS GIBS.
+Le code est sous licence **MIT**. Le code tiers embarqué et les données dérivées de catalogues publics gardent leur licence d'origine ; le détail fichier par fichier est dans [`NOTICE.md`](NOTICE.md), les textes dans `licences/`.
+
+- `js/vendor/astronomy.js` : astronomy-engine, MIT © Don Cross. `js/vendor/leaflet/` : Leaflet 1.9.4, BSD-2-Clause. `fonts/` : Inter, SIL OFL 1.1.
 - `data/targets/deep-sky.json` : dérivé d'OpenNGC (© Mattia Verga et contributeurs), **CC-BY-SA-4.0**.
-- `data/targets/openngc.json` : OpenNGC complet (NGC, IC, addendum), **CC-BY-SA-4.0**.
-- `data/targets/nebuleuses-amas.json` : extrait du catalogue d'objets du ciel profond de Stellarium (Sharpless, Barnard, LBN, LDN, van den Bergh, RCW, Cederblad, Collinder, Melotte, Trumpler, Stock, Ruprecht, DWB, Arp, HCG, PK), **GPL-2.0-or-later** © projet Stellarium.
-- `data/targets/etoiles-hipparcos.json` : étoiles jusqu'à la magnitude 6 (Hipparcos, ESA) via d3-celestial, BSD-3-Clause © Olaf Frohn.
+- `data/targets/openngc.json` : OpenNGC complet (CC-BY-SA-4.0) complété de noms usuels de Stellarium ; fichier combiné sous **GPL-3.0-or-later**.
+- `data/targets/nebuleuses-amas.json` : extrait du catalogue du ciel profond de Stellarium, **GPL-2.0-or-later**.
+- `data/targets/etoiles-hipparcos.json` : Hipparcos (ESA) via d3-celestial, BSD-3-Clause © Olaf Frohn. `data/targets/stars.json` : Hipparcos et noms IAU-CSN via PyEphem.
 - `data/equipment/objectifs-lensfun.json` : dérivé de la base Lensfun, **CC-BY-SA-3.0**.
-- `data/targets/stars.json` : catalogue Hipparcos (ESA 1997, CDS I/239) et noms IAU-CSN, via la compilation de PyEphem.
+- Fonds de carte © OpenStreetMap / CARTO ; éclairage nocturne VIIRS Black Marble, NASA EOSDIS GIBS ; images du ciel et SIMBAD : CDS, Strasbourg.
 - Les marques citées appartiennent à leurs propriétaires ; aucune image n'est copiée (liens vers les constructeurs).

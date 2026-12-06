@@ -4,6 +4,9 @@
 import { optiqueEffective } from './compat.js';
 import * as O from './optics.js';
 
+/** Capacité de puits supposée (e⁻) quand la fiche de la caméra ne la donne pas. */
+export const PUITS_SUPPOSE_E = 40000;
+
 export const HYPOTHESES_EXPO = {
   fluxZeroParNm: 1.005e8,   // photons/s/m²/nm pour une source de magnitude 0 (bande V), spectre supposé plat
   largeurLargeBande: 300,   // nm (400–700 nm) sans filtre ou avec un filtre UV/IR
@@ -76,7 +79,8 @@ export function estimerExposition({ config, cible, sqm, options = {} }, h = HYPO
   const B = fluxSurfaciqueParPixel({ ...commun, mag: sqm }, h);
   const tOpt = poseOptimale(RN, B, h.facteurGlover);
   const tPlafond = options.tMax ?? null;
-  const tConseille = Math.max(1, tPlafond ? Math.min(tOpt, tPlafond) : tOpt);
+  // Au moins 1 s, sauf si le suivi impose moins : la pose conseillée ne dépasse jamais le plafond.
+  const tConseille = tPlafond ? Math.min(Math.max(1, tOpt), tPlafond) : Math.max(1, tOpt);
 
   // Pose réellement utilisée pour le plan d'acquisition : celle de l'utilisateur, sinon la pose conseillée.
   const tPose = options.poseS ?? tConseille;

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { racine, equipements } from './helpers.mjs';
 import { developperCibles, FICHIERS_CIBLES, rechercherCible, ciblesCatalogue } from '../js/data.js';
-import { typeDepuisSimbad, requeteAdql, lireReponseTap, lireReponseSesame, cibleDepuisSimbad } from '../js/ui/enligne.js';
+import { typeDepuisSimbad, requeteAdql, lireReponseTap, lireReponseSesame, cibleDepuisSimbad, cibleEnLigneValide } from '../js/ui/enligne.js';
 
 const lire = (f) => JSON.parse(fs.readFileSync(path.join(racine, `data/targets/${f}.json`), 'utf8'));
 const toutes = FICHIERS_CIBLES.flatMap((f) => developperCibles(lire(f)));
@@ -68,4 +68,18 @@ test('matériel élargi : plus d\'un millier de fiches cohérentes', () => {
   assert.ok(obj.length > 500);
   for (const o of obj) assert.ok(o.specs.focale_min_mm <= o.specs.focale_max_mm && o.specs.ouverture_max >= 0.7 && o.specs.montures_disponibles.length, o.id);
   assert.ok(equipements.some((e) => e.id === 'qhyccd-qhy268c') && equipements.some((e) => e.id === 'askar-fra500'));
+});
+
+test('cibles en ligne : une cible issue de SIMBAD est valide, les objets malformés sont refusés', () => {
+  const c = cibleDepuisSimbad({ nom: 'NAME Sombrero Galaxy', ra: 189.9976, dec: -11.6231, otype: 'G', majAx: 8.7, minAx: 3.5, angle: 90, V: 8 }, 'sombrero');
+  assert.deepEqual(cibleEnLigneValide(c), c);
+  assert.deepEqual(cibleEnLigneValide(JSON.parse(JSON.stringify(c))), c);
+  for (const mauvais of [null, 'x', [], { id: 'm31', nom: 'M31', ascension_droite_h: 0, declinaison_deg: 0 }, { ...c, nom: '' }, { ...c, ascension_droite_h: '12' },
+    { ...c, declinaison_deg: 120 }, { ...c, ascension_droite_h: NaN }, { ...c, id: 'en-ligne-<img>' }]) assert.equal(cibleEnLigneValide(mauvais), null);
+  const nettoyee = cibleEnLigneValide({ ...c, type: 'inconnu', magnitude: 'brillant', taille_apparente_arcmin: [5], noms_communs: 'x', alias: [1, 'a'] });
+  assert.equal(nettoyee.type, 'nebuleuse');
+  assert.equal(nettoyee.magnitude, null);
+  assert.equal(nettoyee.taille_apparente_arcmin, null);
+  assert.deepEqual(nettoyee.noms_communs, []);
+  assert.deepEqual(nettoyee.alias, ['a']);
 });

@@ -34,6 +34,7 @@ const fr = {
   lien_copie: 'Lien copié dans le presse-papiers.', configs_sauvees: 'Configurations sauvegardées', charger: 'Charger', supprimer: 'Supprimer',
   config_sauvee: 'Configuration sauvegardée.', reinitialiser: 'Réinitialiser', tester_faisabilite: 'Tester une cible avec cette configuration',
   hors_poids: 'hors queues d\'aronde, colliers, câbles et contrepoids',
+  poids_inconnu: (p) => `poids inconnu, non compté : ${p.elements}`, sans_filetage: 'aucun (lentille frontale bombée)',
   // Faisabilité
   faisa_titre: 'Ce matériel peut-il photographier cet objet ?', cible: 'Cible', cible_ph: 'Vega, M31, NGC 7000, Jupiter…', ou_coordonnees: 'ou coordonnées (J2000)',
   ad: 'Ascension droite (h)', dec: 'Déclinaison (°)', mag: 'Magnitude', lieu: 'Lieu', lieu_perso: 'Coordonnées personnalisées', latitude: 'Latitude (°)', longitude: 'Longitude (°, est +)',
@@ -42,7 +43,10 @@ const fr = {
   ep: 'Erreur périodique supposée (± ″)', periode: 'Période de la vis (s)', verifier: 'Vérifier', cible_coord: 'Cible par coordonnées',
   verdict_faisable: 'Faisable', verdict_precautions: 'Faisable avec précautions', verdict_non_recommande: 'Non recommandé',
   config_incomplete: 'Choisissez au moins une caméra et une optique dans l\'onglet Configuration pour obtenir les calculs de champ, d\'échantillonnage et de pose.',
+  maj_disponible: 'Une nouvelle version du site est prête.', maj_recharger: 'Recharger', maj_plus_tard: 'Plus tard',
   cible_introuvable: 'Cible introuvable : choisissez une proposition ou saisissez des coordonnées.',
+  lien_cible_inconnue: (p) => `Ce lien désigne un objet absent du catalogue (« ${p.id} ») : l'objet affiché n'a pas changé.`,
+  cible_inconnue: (p) => `Aucun objet nommé « ${p.q} » dans le catalogue : le résultat affiché reste celui de ${p.nom}. Essayez la recherche en ligne ci-dessous.`,
   formule: 'Formule', hypotheses: 'Hypothèses', suggestion: 'Suggestion', valeur: 'Valeur', limite_lbl: 'Limite',
   courbe_titre: 'Altitude pendant la nuit', courbe_cible: 'Cible', courbe_lune: 'Lune', courbe_nuit: 'Nuit astronomique', courbe_session: 'Heure choisie',
   temps_calcul: (p) => `Calcul effectué en ${p.ms} ms.`,
@@ -62,7 +66,7 @@ const fr = {
   lim_echantillonnage_planetaire: (p, u) => `f/D optimal ≈ ${u.n(p.nOptMin, 1)} à ${u.n(p.nOptMax, 1)} ; disque ≥ 30 px conseillé`,
   val_cadrage: (p, u) => `cible ${u.n(p.tailleA, 1)}′ × ${u.n(p.tailleB, 1)}′ ; occupe ${u.n(p.remplissage * 100, 0)} % du champ`,
   lim_cadrage: () => 'entre 10 % et 90 % du champ',
-  val_altitude: (p, u) => `${u.n(p.alt, 1)}° (azimut ${u.n(p.az, 0)}°) — ${p.jamaisVisible ? 'jamais visible depuis cette latitude' : p.circumpolaire ? 'circumpolaire' : `lever ${u.h(p.lever)}, coucher ${u.h(p.coucher)}`} ; culmination ${u.h(p.culmination)} à ${u.n(p.altCulmination, 1)}°`,
+  val_altitude: (p, u) => `${u.n(p.alt, 1)}° (azimut ${u.n(p.az, 0)}°) — ${p.jamaisVisible ? (p.mobile ? 'ne se lève pas à cette date sous cette latitude' : 'jamais visible depuis cette latitude') : p.circumpolaire ? 'circumpolaire' : `lever ${u.h(p.lever)}, coucher ${u.h(p.coucher)}`} ; culmination ${u.h(p.culmination)} à ${u.n(p.altCulmination, 1)}°`,
   lim_altitude: (p) => `≥ ${p.okDes}° conseillé, < ${p.min}° déconseillé (turbulence, extinction)`,
   val_obscurite: (p, u) => `Soleil à ${u.n(p.altSoleil, 1)}° ; nuit astronomique ${u.h(p.debutNuit)} → ${u.h(p.finNuit)}`,
   lim_obscurite: () => 'Soleil sous −18° (nuit noire) ; −12° à −18° = crépuscule astronomique',
@@ -71,7 +75,7 @@ const fr = {
   lim_lune: (p) => `séparation ≥ ${p.seuil}° ; gêne si Lune levée et éclairée à plus de 50 %${p.bandeEtroite ? ' (atténuée par le filtre bande étroite)' : ''}`,
   val_pose: (p, u) => (p.planetaire ? `cible brillante : poses courtes / vidéo (NPF pour référence : ${u.n(p.npf, 1)} s)` : `pose de ${u.n(p.poseS, 0)} s ; maximum estimé ${p.tMax === Infinity ? 'non limité par le suivi' : `${u.n(p.tMax, 1)} s`} (${{ fixe: 'trépied fixe, règle NPF', suivi: 'monture à suivi non guidée', altaz: 'monture alt-azimutale', guide: 'monture guidée' }[p.mode]})`),
   lim_pose: (p, u) => (p.mode === 'guide' ? 'limité par la qualité du guidage' : `≤ ${u.n(p.tMax, 1)} s (1 px) ; ≤ ${u.n(p.tMaxLimite, 1)} s acceptable (2 px)`),
-  val_trainee: (p, u) => (p.mode === 'guide' ? `flou de guidage ≈ ${u.n(p.trainee, 2)} px` : `${u.n(p.trainee, 2)} px en ${u.n(p.poseS, 0)} s (vitesse ${u.n(p.vitesse, 3)} ″/s, ${u.n(p.ech, 2)} ″/px)`),
+  val_trainee: (p, u) => (p.mode === 'guide' ? `flou de guidage ≈ ${u.n(p.trainee, 2)} px` : `${u.n(p.trainee, 2)} px en ${u.n(p.poseS, 0)} s (vitesse ${u.n(p.vitesse, 3)} ″/s, ${u.n(p.ech, 2)} ″/px)${p.admiseNpf ? ' — admise par la règle NPF' : ''}`),
   lim_trainee: (p) => `≤ ${p.ok} px ; alerte au-delà, échec au-delà de ${p.max} px`,
   val_detection: (p, u) => `magnitude ${u.n(p.magnitude, 2)} ; magnitude limite estimée ${u.n(p.mLim, 1)} (marge ${u.n(p.marge, 1)})`,
   lim_detection: () => 'marge ≥ 1 magnitude',
@@ -85,8 +89,13 @@ const fr = {
   sug_binning_ou_reducteur: (p) => `Sur-échantillonnage : binning ${p.bin}×${p.bin} ou réducteur de focale.`,
   sug_mosaique_ou_focale_courte: (p) => `La cible dépasse le champ : mosaïque d'environ ${p.panneaux} panneaux ou focale d'environ ${p.focale} mm.`,
   sug_focale_plus_longue: (p) => `La cible est petite dans le champ : passez à une focale d'environ ${p.focale} mm.`,
+  sug_cible_tres_etendue: (p) => `La cible est bien plus grande que le champ : cadrez-en une partie, ou utilisez une focale d'environ ${p.focale} mm ou moins.`,
+  sug_cible_tres_petite: (p) => `La cible est minuscule dans le champ : même à ${p.focale} mm de focale elle resterait petite ; elle relève de l'imagerie à très haute résolution.`,
   sug_jamais_visible: () => 'Cette cible ne se lève jamais à cette latitude : choisissez un autre lieu.',
+  sug_non_leve_a_cette_date: () => 'Cet astre ne se lève pas à cette date sous cette latitude : choisissez une autre période de l\'année.',
   sug_attendre_culmination: (p, u) => `Attendez la culmination vers ${u.h(p.culmination)} (${u.n(p.altitude, 0)}°) ou choisissez une autre date.`,
+  sug_meilleur_moment_nuit: (p, u) => `Cette nuit, la cible est au plus haut vers ${u.h(p.instant)} (${u.n(p.altitude, 0)}°) ; elle culmine de jour en cette saison.`,
+  sug_culmination_de_jour: (p, u) => `La cible culmine de jour (${u.h(p.culmination)}) en cette saison : choisissez une autre date.`,
   sug_attendre_nuit: (p, u) => (p.debut ? `Attendez la nuit astronomique (${u.h(p.debut)}).` : 'Pas de nuit astronomique à cette date et latitude.'),
   sug_autre_nuit: () => 'Choisissez une nuit sans Lune ou une heure où elle est couchée.',
   sug_filtre_bande_etroite_ou_autre_nuit: () => 'Choisissez une nuit sans Lune, ou utilisez un filtre bande étroite pour les nébuleuses en émission.',
@@ -130,6 +139,7 @@ const fr = {
   cmp_charge_depassee: (p) => `Charge utile ${p.charge} kg supérieure à la capacité de la monture (${p.capacite} kg).`,
   cmp_charge_marge: (p) => `Charge utile ${p.charge} kg = ${p.pct} % de la capacité : au-delà des 50 % recommandés en astrophoto (${p.recommande} kg).`,
   cmp_charge_ok: (p) => `Charge utile ${p.charge} kg = ${p.pct} % de la capacité (${p.capacite} kg).`,
+  cmp_charge_incomplete: (p) => `Charge utile d'au moins ${p.charge} kg (capacité ${p.capacite} kg) : poids inconnu pour ${p.elements}. Ajoutez-le à la main avant de conclure.`,
   cmp_base_equatoriale_requise: () => 'Monture de type tracker : ajoutez une base équatoriale (tête) pour la mise en station.',
   cmp_rotation_champ_altaz: () => 'Monture alt-azimutale : la rotation de champ limite la durée des poses.',
   cmp_trepied_surcharge: (p) => `Trépied surchargé : ${p.total} kg pour ${p.capacite} kg admissibles.`,
@@ -185,6 +195,7 @@ const en = {
   lien_copie: 'Link copied to clipboard.', configs_sauvees: 'Saved configurations', charger: 'Load', supprimer: 'Delete',
   config_sauvee: 'Configuration saved.', reinitialiser: 'Reset', tester_faisabilite: 'Test a target with this configuration',
   hors_poids: 'excluding dovetails, rings, cables and counterweights',
+  poids_inconnu: (p) => `unknown weight, not counted: ${p.elements}`, sans_filetage: 'none (bulbous front element)',
   faisa_titre: 'Can this gear photograph this object?', cible: 'Target', cible_ph: 'Vega, M31, NGC 7000, Jupiter…', ou_coordonnees: 'or coordinates (J2000)',
   ad: 'Right ascension (h)', dec: 'Declination (°)', mag: 'Magnitude', lieu: 'Location', lieu_perso: 'Custom coordinates', latitude: 'Latitude (°)', longitude: 'Longitude (°, east +)',
   fuseau: 'Time zone', date: 'Date', heure: 'Local time', configuration: 'Configuration', config_courante: 'Current configuration',
@@ -192,7 +203,10 @@ const en = {
   ep: 'Assumed periodic error (± ″)', periode: 'Worm period (s)', verifier: 'Check', cible_coord: 'Target by coordinates',
   verdict_faisable: 'Feasible', verdict_precautions: 'Feasible with precautions', verdict_non_recommande: 'Not recommended',
   config_incomplete: 'Choose at least a camera and an optic in the Configuration tab to get field, image scale and exposure results.',
+  maj_disponible: 'A new version of the site is ready.', maj_recharger: 'Reload', maj_plus_tard: 'Later',
   cible_introuvable: 'Target not found: pick a suggestion or enter coordinates.',
+  lien_cible_inconnue: (p) => `This link points to an object that is not in the catalogue (“${p.id}”): the object shown has not changed.`,
+  cible_inconnue: (p) => `No object named “${p.q}” in the catalogue: the result shown is still for ${p.nom}. Try the online lookup below.`,
   formule: 'Formula', hypotheses: 'Assumptions', suggestion: 'Suggestion', valeur: 'Value', limite_lbl: 'Limit',
   courbe_titre: 'Altitude during the night', courbe_cible: 'Target', courbe_lune: 'Moon', courbe_nuit: 'Astronomical night', courbe_session: 'Chosen time',
   temps_calcul: (p) => `Computed in ${p.ms} ms.`,
@@ -210,7 +224,7 @@ const en = {
   lim_echantillonnage_planetaire: (p, u) => `optimal f-ratio ≈ ${u.n(p.nOptMin, 1)} to ${u.n(p.nOptMax, 1)}; disc ≥ 30 px advised`,
   val_cadrage: (p, u) => `target ${u.n(p.tailleA, 1)}′ × ${u.n(p.tailleB, 1)}′; fills ${u.n(p.remplissage * 100, 0)} % of the field`,
   lim_cadrage: () => 'between 10 % and 90 % of the field',
-  val_altitude: (p, u) => `${u.n(p.alt, 1)}° (azimuth ${u.n(p.az, 0)}°) — ${p.jamaisVisible ? 'never rises at this latitude' : p.circumpolaire ? 'circumpolar' : `rises ${u.h(p.lever)}, sets ${u.h(p.coucher)}`}; transit ${u.h(p.culmination)} at ${u.n(p.altCulmination, 1)}°`,
+  val_altitude: (p, u) => `${u.n(p.alt, 1)}° (azimuth ${u.n(p.az, 0)}°) — ${p.jamaisVisible ? (p.mobile ? 'does not rise on this date at this latitude' : 'never rises at this latitude') : p.circumpolaire ? 'circumpolar' : `rises ${u.h(p.lever)}, sets ${u.h(p.coucher)}`}; transit ${u.h(p.culmination)} at ${u.n(p.altCulmination, 1)}°`,
   lim_altitude: (p) => `≥ ${p.okDes}° advised, < ${p.min}° discouraged (seeing, extinction)`,
   val_obscurite: (p, u) => `Sun at ${u.n(p.altSoleil, 1)}°; astronomical night ${u.h(p.debutNuit)} → ${u.h(p.finNuit)}`,
   lim_obscurite: () => 'Sun below −18° (full darkness); −12° to −18° = astronomical twilight',
@@ -219,7 +233,7 @@ const en = {
   lim_lune: (p) => `separation ≥ ${p.seuil}°; interference when up and more than 50 % lit${p.bandeEtroite ? ' (mitigated by the narrowband filter)' : ''}`,
   val_pose: (p, u) => (p.planetaire ? `bright target: short exposures / video (NPF for reference: ${u.n(p.npf, 1)} s)` : `${u.n(p.poseS, 0)} s exposure; estimated maximum ${p.tMax === Infinity ? 'not limited by tracking' : `${u.n(p.tMax, 1)} s`} (${{ fixe: 'fixed tripod, NPF rule', suivi: 'unguided tracking mount', altaz: 'alt-azimuth mount', guide: 'guided mount' }[p.mode]})`),
   lim_pose: (p, u) => (p.mode === 'guide' ? 'limited by guiding quality' : `≤ ${u.n(p.tMax, 1)} s (1 px); ≤ ${u.n(p.tMaxLimite, 1)} s acceptable (2 px)`),
-  val_trainee: (p, u) => (p.mode === 'guide' ? `guiding blur ≈ ${u.n(p.trainee, 2)} px` : `${u.n(p.trainee, 2)} px in ${u.n(p.poseS, 0)} s (rate ${u.n(p.vitesse, 3)} ″/s, ${u.n(p.ech, 2)} ″/px)`),
+  val_trainee: (p, u) => (p.mode === 'guide' ? `guiding blur ≈ ${u.n(p.trainee, 2)} px` : `${u.n(p.trainee, 2)} px in ${u.n(p.poseS, 0)} s (rate ${u.n(p.vitesse, 3)} ″/s, ${u.n(p.ech, 2)} ″/px)${p.admiseNpf ? ' — within the NPF rule' : ''}`),
   lim_trainee: (p) => `≤ ${p.ok} px; warning above, fail above ${p.max} px`,
   val_detection: (p, u) => `magnitude ${u.n(p.magnitude, 2)}; estimated limiting magnitude ${u.n(p.mLim, 1)} (margin ${u.n(p.marge, 1)})`,
   lim_detection: () => 'margin ≥ 1 magnitude',
@@ -232,8 +246,13 @@ const en = {
   sug_binning_ou_reducteur: (p) => `Oversampled: use ${p.bin}×${p.bin} binning or a focal reducer.`,
   sug_mosaique_ou_focale_courte: (p) => `The target exceeds the field: mosaic of about ${p.panneaux} panels or a focal length of about ${p.focale} mm.`,
   sug_focale_plus_longue: (p) => `The target is small in the field: move to a focal length of about ${p.focale} mm.`,
+  sug_cible_tres_etendue: (p) => `The target is far larger than the field: frame part of it, or use a focal length of about ${p.focale} mm or less.`,
+  sug_cible_tres_petite: (p) => `The target is tiny in the field: even at ${p.focale} mm it would stay small; it calls for very high resolution imaging.`,
   sug_jamais_visible: () => 'This target never rises at this latitude: choose another site.',
+  sug_non_leve_a_cette_date: () => 'This body does not rise on this date at this latitude: choose another time of year.',
   sug_attendre_culmination: (p, u) => `Wait for transit around ${u.h(p.culmination)} (${u.n(p.altitude, 0)}°) or choose another date.`,
+  sug_meilleur_moment_nuit: (p, u) => `Tonight the target is highest around ${u.h(p.instant)} (${u.n(p.altitude, 0)}°); it transits in daylight at this time of year.`,
+  sug_culmination_de_jour: (p, u) => `The target transits in daylight (${u.h(p.culmination)}) at this time of year: choose another date.`,
   sug_attendre_nuit: (p, u) => (p.debut ? `Wait for astronomical night (${u.h(p.debut)}).` : 'No astronomical night at this date and latitude.'),
   sug_autre_nuit: () => 'Pick a moonless night or a time when the Moon has set.',
   sug_filtre_bande_etroite_ou_autre_nuit: () => 'Pick a moonless night, or use a narrowband filter for emission nebulae.',
@@ -274,6 +293,7 @@ const en = {
   cmp_charge_depassee: (p) => `Payload ${p.charge} kg exceeds the mount capacity (${p.capacite} kg).`,
   cmp_charge_marge: (p) => `Payload ${p.charge} kg = ${p.pct} % of capacity: above the 50 % recommended for imaging (${p.recommande} kg).`,
   cmp_charge_ok: (p) => `Payload ${p.charge} kg = ${p.pct} % of capacity (${p.capacite} kg).`,
+  cmp_charge_incomplete: (p) => `Payload of at least ${p.charge} kg (capacity ${p.capacite} kg): unknown weight for ${p.elements}. Add it by hand before concluding.`,
   cmp_base_equatoriale_requise: () => 'Tracker-type mount: add an equatorial wedge (head) for polar alignment.',
   cmp_rotation_champ_altaz: () => 'Alt-azimuth mount: field rotation limits exposure length.',
   cmp_trepied_surcharge: (p) => `Tripod overloaded: ${p.total} kg for ${p.capacite} kg rated.`,
@@ -308,7 +328,7 @@ export const LIBELLES_SPECS = {
     cercle_image_mm: 'Cercle image corrigé (mm)', backfocus_mm: 'Tirage requis (mm)', course_mise_au_point_mm: 'Course de mise au point (mm)', obstruction_pct: 'Obstruction (%)',
     connexion_sortie: 'Connexion de sortie', poids_kg: 'Poids (kg)', longueur_mm: 'Longueur (mm)',
     role: 'Rôle', facteur: 'Facteur', telescopes_compatibles: 'Télescopes compatibles', connexion_entree: 'Connexion d\'entrée',
-    focale_min_mm: 'Focale min (mm)', focale_max_mm: 'Focale max (mm)', ouverture_max: 'Ouverture max (f/)', couverture: 'Couverture', montures_disponibles: 'Montures disponibles', filetage_filtre_mm: 'Filetage filtre (mm)',
+    focale_min_mm: 'Focale min (mm)', focale_max_mm: 'Focale max (mm)', ouverture_max: 'Ouverture max (f/)', ouverture_max_tele: 'Ouverture max à la focale longue (f/)', couverture: 'Couverture', montures_disponibles: 'Montures disponibles', filetage_filtre_mm: 'Filetage filtre (mm)',
     type_monture: 'Type de monture', goto: 'GoTo', suivi: 'Suivi', charge_max_kg: 'Charge max (kg)', charge_max_sans_contrepoids_kg: 'Charge sans contrepoids (kg)',
     erreur_periodique_arcsec: 'Erreur périodique (± ″)', periode_vis_s: 'Période de vis (s)', alimentation: 'Alimentation', port_autoguidage: 'Port d\'autoguidage',
     hauteur_min_cm: 'Hauteur min (cm)', hauteur_max_cm: 'Hauteur max (cm)', materiau: 'Matériau', connexion_tete: 'Connexion tête',
@@ -324,7 +344,7 @@ export const LIBELLES_SPECS = {
     cercle_image_mm: 'Corrected image circle (mm)', backfocus_mm: 'Required back focus (mm)', course_mise_au_point_mm: 'Focuser travel (mm)', obstruction_pct: 'Obstruction (%)',
     connexion_sortie: 'Output connection', poids_kg: 'Weight (kg)', longueur_mm: 'Length (mm)',
     role: 'Role', facteur: 'Factor', telescopes_compatibles: 'Compatible telescopes', connexion_entree: 'Input connection',
-    focale_min_mm: 'Min focal length (mm)', focale_max_mm: 'Max focal length (mm)', ouverture_max: 'Max aperture (f/)', couverture: 'Coverage', montures_disponibles: 'Available mounts', filetage_filtre_mm: 'Filter thread (mm)',
+    focale_min_mm: 'Min focal length (mm)', focale_max_mm: 'Max focal length (mm)', ouverture_max: 'Max aperture (f/)', ouverture_max_tele: 'Max aperture at the long end (f/)', couverture: 'Coverage', montures_disponibles: 'Available mounts', filetage_filtre_mm: 'Filter thread (mm)',
     type_monture: 'Mount type', goto: 'GoTo', suivi: 'Tracking', charge_max_kg: 'Max payload (kg)', charge_max_sans_contrepoids_kg: 'Payload without counterweight (kg)',
     erreur_periodique_arcsec: 'Periodic error (± ″)', periode_vis_s: 'Worm period (s)', alimentation: 'Power', port_autoguidage: 'Autoguide port',
     hauteur_min_cm: 'Min height (cm)', hauteur_max_cm: 'Max height (cm)', materiau: 'Material', connexion_tete: 'Head connection',
@@ -337,7 +357,7 @@ export const LIBELLES_SPECS = {
 export const SENS_MEILLEUR = {
   bruit_lecture_e: -1, capacite_puits_e: 1, courant_obscurite_e_s: -1, adc_bits: 1, poids_g: -1, poids_kg: -1,
   ouverture_mm: 1, cercle_image_mm: 1, charge_max_kg: 1, charge_max_sans_contrepoids_kg: 1, erreur_periodique_arcsec: -1,
-  'capteur.largeur_mm': 1, 'capteur.hauteur_mm': 1, ouverture_max: -1, rapport_f: -1, hauteur_max_cm: 1,
+  'capteur.largeur_mm': 1, 'capteur.hauteur_mm': 1, ouverture_max: -1, ouverture_max_tele: -1, rapport_f: -1, hauteur_max_cm: 1,
 };
 
 Object.assign(fr, FR_VUES);
@@ -350,6 +370,15 @@ export function setLangue(l) {
   if (typeof document !== 'undefined') document.documentElement.lang = langue;
 }
 export function getLangue() { return langue; }
+/** Vrai si la clé a une traduction dans la langue donnée (utilisé par les tests). */
+export function cleExiste(cle, l = langue) { return DICT[l] !== undefined && DICT[l][cle] !== undefined; }
+/** Noms d'usage d'une cible, ceux de la langue affichée en tête (« Nébuleuse d'Orion » en français, « Orion Nebula » sinon). */
+export function nomsUsuels(cible) {
+  const fr = cible.noms_fr || [];
+  const autres = cible.noms_communs || [];
+  return langue === 'fr' ? [...fr, ...autres] : autres;
+}
+export function nomUsuel(cible) { return nomsUsuels(cible)[0] ?? null; }
 export function locale() { return langue === 'fr' ? 'fr-FR' : 'en-GB'; }
 
 /** Traduit une clé ; si le message est une fonction, l'appelle avec (params, utils). */
@@ -374,10 +403,10 @@ export const ENUMS = {
   fr: {
     reflex: 'Reflex', hybride: 'Hybride', astro_cmos: 'Caméra astro CMOS', astro_ccd: 'Caméra astro CCD',
     refracteur: 'Réfracteur (lunette)', newtonien: 'Newtonien', schmidt_cassegrain: 'Schmidt-Cassegrain', ritchey_chretien: 'Ritchey-Chrétien',
-    maksutov_cassegrain: 'Maksutov-Cassegrain', rasa: 'Astrographe Rowe-Ackermann (RASA)',
+    dall_kirkham: 'Dall-Kirkham corrigé', maksutov_cassegrain: 'Maksutov-Cassegrain', rasa: 'Astrographe Rowe-Ackermann (RASA)',
     aucune: 'Aucune', integre: 'Intégrée', necessite_correcteur: 'Correcteur/aplanisseur nécessaire',
     reducteur: 'Réducteur', correcteur: 'Correcteur de coma', aplanisseur: 'Aplanisseur',
-    plein_format: 'Plein format (24 × 36)', 'aps-c': 'APS-C', m43: 'Micro 4/3',
+    moyen_format: 'Moyen format', plein_format: 'Plein format (24 × 36)', 'aps-c': 'APS-C', m43: '4/3 et Micro 4/3', petit: 'Petit capteur',
     equatoriale: 'Équatoriale', equatoriale_tracker: 'Équatoriale (tracker photo)', altaz: 'Alt-azimutale',
     photo_rotule: 'Rotule photo', lunette_guide: 'Lunette-guide', diviseur_hors_axe: 'Diviseur optique hors axe',
     dual_band: 'Bi-bande', pollution_lumineuse: 'Antipollution lumineuse', uv_ir: 'UV/IR-cut', bande_etroite: 'Bande étroite', solaire: 'Solaire',
@@ -386,10 +415,10 @@ export const ENUMS = {
   en: {
     reflex: 'DSLR', hybride: 'Mirrorless', astro_cmos: 'Astro CMOS camera', astro_ccd: 'Astro CCD camera',
     refracteur: 'Refractor', newtonien: 'Newtonian', schmidt_cassegrain: 'Schmidt-Cassegrain', ritchey_chretien: 'Ritchey-Chrétien',
-    maksutov_cassegrain: 'Maksutov-Cassegrain', rasa: 'Rowe-Ackermann astrograph (RASA)',
+    dall_kirkham: 'Corrected Dall-Kirkham', maksutov_cassegrain: 'Maksutov-Cassegrain', rasa: 'Rowe-Ackermann astrograph (RASA)',
     aucune: 'None', integre: 'Built-in', necessite_correcteur: 'Corrector/flattener required',
     reducteur: 'Reducer', correcteur: 'Coma corrector', aplanisseur: 'Flattener',
-    plein_format: 'Full frame', 'aps-c': 'APS-C', m43: 'Micro Four Thirds',
+    moyen_format: 'Medium format', plein_format: 'Full frame', 'aps-c': 'APS-C', m43: 'Four Thirds / MFT', petit: 'Small sensor',
     equatoriale: 'Equatorial', equatoriale_tracker: 'Equatorial (star tracker)', altaz: 'Alt-azimuth',
     photo_rotule: 'Ball head', lunette_guide: 'Guide scope', diviseur_hors_axe: 'Off-axis guider',
     dual_band: 'Dual band', pollution_lumineuse: 'Light pollution', uv_ir: 'UV/IR cut', bande_etroite: 'Narrowband', solaire: 'Solar',

@@ -78,8 +78,11 @@ export function visibilite(cible, date, lieu) {
   // Seuils géométriques (sans réfraction) pour l'information « circumpolaire / jamais visible ».
   const circumpolaire = lat >= 0 ? pos.dec > 90 - lat : pos.dec < -90 - lat;
   const jamaisVisible = lat >= 0 ? pos.dec < lat - 90 : pos.dec > 90 + lat;
-  const lever = jamaisVisible || circumpolaire ? null : A.SearchRiseSet(body, obs, +1, debut, 1.5);
-  const coucher = jamaisVisible || circumpolaire ? null : A.SearchRiseSet(body, obs, -1, lever ? lever.date : debut, 1.5);
+  // Prochain coucher, puis le lever qui le précède : cible levée → lever passé et coucher à venir ;
+  // cible couchée → prochain lever et coucher suivant.
+  const sansLever = jamaisVisible || circumpolaire;
+  const coucher = sansLever ? null : A.SearchRiseSet(body, obs, -1, date, 2);
+  const lever = sansLever ? null : A.SearchRiseSet(body, obs, +1, coucher ? new Date(coucher.date.getTime() - 24.9 * 3600e3) : debut, 2);
   const culm = A.SearchHourAngle(body, obs, 0, debut, +1);
   return {
     circumpolaire,
@@ -119,8 +122,13 @@ export function soleil(date, lieu) {
 export function nuitAstronomique(date, lieu) {
   const obs = observer(lieu);
   const debutRecherche = new Date(date.getTime() - 18 * 3600e3);
-  const debut = A.SearchAltitude(A.Body.Sun, obs, -1, debutRecherche, 1.5, -18);
-  const fin = debut ? A.SearchAltitude(A.Body.Sun, obs, +1, debut.date, 1.5, -18) : null;
+  let debut = A.SearchAltitude(A.Body.Sun, obs, -1, debutRecherche, 1.5, -18);
+  let fin = debut ? A.SearchAltitude(A.Body.Sun, obs, +1, debut.date, 1.5, -18) : null;
+  // Nuit déjà terminée (on est en journée) : c'est la nuit suivante qui est demandée.
+  if (fin && fin.date < date) {
+    debut = A.SearchAltitude(A.Body.Sun, obs, -1, date, 1.5, -18);
+    fin = debut ? A.SearchAltitude(A.Body.Sun, obs, +1, debut.date, 1.5, -18) : null;
+  }
   return { debut: debut ? debut.date : null, fin: fin ? fin.date : null };
 }
 

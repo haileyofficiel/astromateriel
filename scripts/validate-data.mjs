@@ -27,6 +27,8 @@ for (const f of fs.readdirSync(path.join(racine, 'data/equipment')).filter((x) =
 }
 
 // Règles de cohérence au-delà du schéma
+/** Caractères invisibles (espaces fines, de largeur nulle, de contrôle) ou résidus de génération dans un libellé. */
+const texteDouteux = (v) => typeof v === 'string' && (/[\u0000-\u001f\u007f-\u009f\u2000-\u200f\u2028-\u202e\u2060\ufeff]/.test(v) || /undefined|\bnull\b|\bNaN\b/.test(v) || v !== v.trim() || / {2}/.test(v));
 const ids = new Map();
 for (const e of equipements) {
   if (ids.has(e.id)) err(e._fichier, `identifiant en double « ${e.id} » (aussi dans ${ids.get(e.id)})`);
@@ -39,6 +41,12 @@ for (const e of equipements) {
     if (Math.abs(pxL - s.pixel_um) / s.pixel_um > 0.05) err(e._fichier, `${e.id} : pixel_um (${s.pixel_um}) incohérent avec largeur/résolution (${pxL.toFixed(2)} µm)`);
   }
   if (e.type === 'objectif' && s.focale_min_mm > s.focale_max_mm) err(e._fichier, `${e.id} : focale_min > focale_max`);
+  if (e.type === 'objectif' && s.ouverture_max_tele != null) {
+    if (!(s.focale_max_mm > s.focale_min_mm)) err(e._fichier, `${e.id} : ouverture_max_tele sur une focale fixe`);
+    if (!(s.ouverture_max_tele > s.ouverture_max)) err(e._fichier, `${e.id} : ouverture_max_tele (${s.ouverture_max_tele}) doit dépasser ouverture_max (${s.ouverture_max})`);
+  }
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.id)) err(e._fichier, `${e.id} : identifiant hors du format « minuscules-chiffres-tirets »`);
+  for (const [champ, v] of [['marque', e.marque], ['modele', e.modele]]) if (texteDouteux(v)) err(e._fichier, `${e.id} : ${champ} contient un caractère invisible ou un texte parasite`);
   if (e.type === 'trepied' && s.hauteur_min_cm > s.hauteur_max_cm) err(e._fichier, `${e.id} : hauteur_min > hauteur_max`);
 }
 for (const e of equipements.filter((x) => x.type === 'reducteur')) {
@@ -56,6 +64,8 @@ for (const f of fs.readdirSync(path.join(racine, 'data/targets')).filter((x) => 
   for (const c of d.cibles) {
     if (idsCibles.has(c.id)) err(p, `identifiant de cible en double « ${c.id} »`);
     idsCibles.add(c.id);
+    for (const nom of [c.nom, ...(c.noms_communs || []), ...(c.noms_fr || [])]) if (texteDouteux(nom)) err(p, `${c.id} : nom « ${nom} » contient un caractère invisible ou un texte parasite`);
+    if (c.ra_deg < 0 || c.ra_deg >= 360 || c.dec_deg < -90 || c.dec_deg > 90) err(p, `${c.id} : coordonnées hors limites`);
     nbCibles += 1;
   }
 }

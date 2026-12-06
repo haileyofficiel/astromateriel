@@ -172,3 +172,25 @@ export function diametreApparent(rayonKm, distanceUA) {
   const KM_PAR_UA = 1.495978707e8;
   return (2 * Math.atan(rayonKm / (distanceUA * KM_PAR_UA))) / RAD * 3600;
 }
+
+/** Sous-types de nébuleuses dont la lumière vient surtout de raies d'émission (Hα, OIII, SII). */
+/**
+ * Ouverture maximale (nombre f/) d'un objectif à une focale donnée. Pour un zoom à ouverture glissante
+ * (« f/3.5-5.6 »), l'ouverture se ferme à mesure que la focale s'allonge ; faute de courbe constructeur, on
+ * interpole linéairement en log(focale) entre les deux extrémités.
+ */
+export function ouvertureObjectif(specs, focaleMm) {
+  const large = specs.ouverture_max;
+  const tele = specs.ouverture_max_tele;
+  if (!(tele > large) || !(specs.focale_max_mm > specs.focale_min_mm)) return large;
+  const F = Math.min(specs.focale_max_mm, Math.max(specs.focale_min_mm, focaleMm ?? specs.focale_max_mm));
+  const x = Math.log(F / specs.focale_min_mm) / Math.log(specs.focale_max_mm / specs.focale_min_mm);
+  return Math.round((large + (tele - large) * x) * 10) / 10;
+}
+
+export const SOUS_TYPES_EMISSION = ['emission', 'remanent_supernova', 'planetaire', 'amas_et_nebuleuse'];
+
+/** La cible émet-elle en raies (et profite donc d'un filtre à bande étroite) ? */
+export function estNebuleuseEmission(type, sousType) {
+  return type === 'nebuleuse' && SOUS_TYPES_EMISSION.includes(sousType);
+}

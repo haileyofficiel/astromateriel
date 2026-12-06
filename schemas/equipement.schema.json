@@ -305,6 +305,7 @@
                       "newtonien",
                       "schmidt_cassegrain",
                       "ritchey_chretien",
+                      "dall_kirkham",
                       "maksutov_cassegrain",
                       "rasa"
                     ]
@@ -530,6 +531,11 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "ouverture_max_tele": {
+                    "description": "Zoom à ouverture glissante : ouverture maximale à la focale la plus longue (absent si l'ouverture est constante).",
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
                   "couverture": {
                     "enum": [
                       "plein_format",
@@ -568,11 +574,12 @@
                     "exclusiveMinimum": 0
                   },
                   "filetage_filtre_mm": {
+                    "description": "Diamètre du filetage de filtre ; 0 = pas de filetage, null = inconnu",
                     "type": [
                       "number",
                       "null"
                     ],
-                    "exclusiveMinimum": 0
+                    "minimum": 0
                   }
                 }
               }

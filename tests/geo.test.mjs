@@ -20,6 +20,16 @@ const cas = [
   ['https://www.openstreetmap.org/#map=15/45.764/4.8357', LYON],
   ['https://www.openstreetmap.org/?mlat=45.764&mlon=4.8357', LYON],
   ['geo:45.764,4.8357', LYON],
+  ['45.764,4.8357', LYON],
+  ['-33.86,151.21', { lat: -33.86, lon: 151.21 }],
+  ['51 30 26, -0 7 39', { lat: 51.50722, lon: -0.1275 }],
+  ['44 50 16, -0 34 45', { lat: 44.83778, lon: -0.57917 }],
+  ['45d45m50s N 4d50m08s E', { lat: 45.76389, lon: 4.83556 }],
+  ['33d51m24s S 151d12m55s E', { lat: -33.85667, lon: 151.21528 }],
+  ['4.8357 E, 45.764 N', LYON],
+  ['E 4.8357 N 45.764', LYON],
+  ['4°50\'8.5"E 45°45\'50.4"N', { lat: 45.764, lon: 4.83569 }],
+  ['45, 5', { lat: 45, lon: 5 }],
 ];
 
 test('parseCoordonnees : formats décimaux, DMS, liens de cartes', () => {
@@ -32,7 +42,7 @@ test('parseCoordonnees : formats décimaux, DMS, liens de cartes', () => {
 });
 
 test('parseCoordonnees : refuse les saisies invalides', () => {
-  for (const s of ['', 'Lyon', '95, 10', '45, 200', '45°70\'N 4°E', '1 2 3']) assert.equal(parseCoordonnees(s), null, s);
+  for (const s of ['', 'Lyon', '95, 10', '45, 200', '45°70\'N 4°E', '1 2 3', '45 -30 10, 4 50 8', 'E 4.8, 45.7', '45.7 E 4.8 E']) assert.equal(parseCoordonnees(s), null, s);
 });
 
 test('formatDMS et fuseau approximatif', () => {

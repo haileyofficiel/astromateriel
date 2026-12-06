@@ -4,7 +4,7 @@
 // puis un étirement automatique comparable à celui des logiciels de traitement.
 // Fonctions pures (testables sous Node) ; le dessin dans un <canvas> est fait par js/ui/simulation.js.
 import { optiqueEffective } from './compat.js';
-import { HYPOTHESES_EXPO, fluxSurfaciqueParPixel, poseOptimale, rsb } from './exposure.js';
+import { HYPOTHESES_EXPO, PUITS_SUPPOSE_E, fluxSurfaciqueParPixel, poseOptimale, rsb } from './exposure.js';
 import * as O from './optics.js';
 
 const RAD = Math.PI / 180;
@@ -66,7 +66,7 @@ export function parametresDepuisConfig(objs, contexte = {}) {
     const s = cam.specs;
     Object.assign(p, { largeur: s.capteur.largeur_mm, hauteur: s.capteur.hauteur_mm, pixel: s.pixel_um, couleur: Boolean(s.couleur) });
     if (s.bruit_lecture_e != null) p.rn = s.bruit_lecture_e; else { p.rn = HYPOTHESES_EXPO.bruitLectureDefaut; supposes.push('rn'); }
-    if (s.capacite_puits_e != null) p.puits = s.capacite_puits_e; else { p.puits = 30000; supposes.push('puits'); }
+    if (s.capacite_puits_e != null) p.puits = s.capacite_puits_e; else { p.puits = PUITS_SUPPOSE_E; supposes.push('puits'); }
     if (s.courant_obscurite_e_s != null) p.dark = s.courant_obscurite_e_s;
     else { p.dark = s.refroidie ? HYPOTHESES_EXPO.courantObscuriteRefroidi : HYPOTHESES_EXPO.courantObscuriteChaud; supposes.push('dark'); }
     p.qe = Math.round(HYPOTHESES_EXPO.qe * 100);
@@ -75,9 +75,11 @@ export function parametresDepuisConfig(objs, contexte = {}) {
   p.filtre = filtreDepuisConfig(objs.filtres || []);
   const m = objs.monture;
   // Sans monture dans une configuration existante : trépied fixe ; sans configuration du tout : monture guidée générique.
-  if (m) p.suivi = m.specs.suivi === false ? 'fixe' : objs.guidage ? 'guide' : 'suivi';
+  // Mêmes règles que la faisabilité (modeSuivi) : pas d'autoguidage sans port ni sur une monture alt-azimutale.
+  if (m) p.suivi = m.specs.suivi === false ? 'fixe' : objs.guidage && m.specs.port_autoguidage !== false && m.specs.type_monture !== 'altaz' ? 'guide' : 'suivi';
   else if (cam || opt) p.suivi = 'fixe';
   if (m && m.specs.erreur_periodique_arcsec != null) p.ep = m.specs.erreur_periodique_arcsec;
+  if (m && m.specs.periode_vis_s != null) p.periode = m.specs.periode_vis_s;
   for (const k of ['sqm', 'seeing', 'poseS', 'suivi']) if (contexte[k] != null) p[k] = contexte[k];
   return { params: p, supposes };
 }
@@ -145,8 +147,8 @@ export function traineeArcsec(p, decDeg) {
 }
 
 /** Facteur appliqué au signal d'une cible en bande étroite (raies d'émission concentrées dans le filtre). */
-export function gainEmission(p, typeCible) {
-  return FILTRES_SIM[p.filtre].bande !== 'large' && typeCible === 'nebuleuse' ? 8 : 1;
+export function gainEmission(p, typeCible, sousType) {
+  return FILTRES_SIM[p.filtre].bande !== 'large' && O.estNebuleuseEmission(typeCible, sousType) ? 8 : 1;
 }
 
 function hyp(p) { return { ...HYPOTHESES_EXPO, qe: p.qe / 100 }; }
@@ -170,7 +172,7 @@ export function bilanSimulation(p, cible = {}, decDeg = 0) {
   let bs = cible.brillance_surface ?? null;
   const taille = cible.taille_apparente_arcmin;
   if (bs == null && cible.magnitude != null && taille && taille[0]) bs = O.brillanceSurface(cible.magnitude, taille[0], taille[1] || taille[0]);
-  const S = bs != null ? fluxSurface(p, bs, g.ech) * gainEmission(p, cible.type) : null;
+  const S = bs != null ? fluxSurface(p, bs, g.ech) * gainEmission(p, cible.type, cible.sous_type) : null;
   const T = p.poseS * posesEmpilees(p);
   const fwhm = fwhmArcsec(p);
   const fPx = fwhm / g.ech;
@@ -384,7 +386,7 @@ export function teinteCiel(sqm) {
  * Simulation complète. `source` : { cote, plans: [R, G, B] (Float32, unités relatives où 1 ≙ brillance `mag1`
  * mag/″² sur un pixel de P″), psf (″), mag1 }. Retourne { rgba, w, h }.
  */
-export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mode = 'traite', typeCible = null, graine = 7, brillant = false }) {
+export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mode = 'traite', typeCible = null, sousType = null, graine = 7, brillant = false }) {
   const { w, h, P, k } = plan;
   const cote = source.cote;
   const facteur = P / source.P;
@@ -397,7 +399,7 @@ export function simulerImage({ source, plan, p, decDeg = 0, rotationDeg = 0, mod
   const t = p.poseS;
   const N = mode === 'brut' ? 1 : posesEmpilees(p);
   const f = FILTRES_SIM[p.filtre];
-  const fluxUnite = fluxSurface(p, source.mag1, P) * gainEmission(p, typeCible);
+  const fluxUnite = fluxSurface(p, source.mag1, P) * gainEmission(p, typeCible, sousType);
   const fondBase = fluxSurface(p, p.sqm, P) * f.ciel;
   const teinte = teinteCiel(p.sqm);
   const rnd = aleatoire(graine);
