@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { developperCibles } from '../js/data.js';
 
 const racine = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lire = (p) => JSON.parse(fs.readFileSync(path.join(racine, p), 'utf8'));
@@ -48,7 +49,9 @@ let nbCibles = 0;
 const idsCibles = new Set();
 for (const f of fs.readdirSync(path.join(racine, 'data/targets')).filter((x) => x.endsWith('.json')).sort()) {
   const p = `data/targets/${f}`;
-  const d = lire(p);
+  const brut = lire(p);
+  const d = { ...brut, cibles: developperCibles(brut).map(({ etendu, ...c }) => c) };
+  delete d.champs; delete d.lignes;
   if (!validerCibles(d)) for (const e of validerCibles.errors.slice(0, 20)) err(p, `${e.instancePath} ${e.message}`);
   for (const c of d.cibles) {
     if (idsCibles.has(c.id)) err(p, `identifiant de cible en double « ${c.id} »`);

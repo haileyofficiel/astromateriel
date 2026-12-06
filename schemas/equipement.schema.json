@@ -16,6 +16,15 @@
       "items": {
         "$ref": "#/$defs/equipement"
       }
+    },
+    "source": {
+      "type": "string"
+    },
+    "licence": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -73,7 +82,8 @@
             "entree",
             "moyen",
             "avance",
-            "haut"
+            "haut",
+            null
           ]
         },
         "usage": {
@@ -551,7 +561,10 @@
                     "minItems": 1
                   },
                   "poids_g": {
-                    "type": "number",
+                    "type": [
+                      "number",
+                      "null"
+                    ],
                     "exclusiveMinimum": 0
                   },
                   "filetage_filtre_mm": {

@@ -1,7 +1,7 @@
 // Vue « Ce soir » : classement de toutes les cibles du catalogue pour une nuit, un lieu et une configuration.
 import { t, n } from '../i18n.js';
 import { saisonCible, nomMois } from './saison.js';
-import { normaliser } from '../data.js';
+import { normaliser, ciblesCatalogue } from '../data.js';
 import { preparerNuit, planifierNuit } from '../calc/planning.js';
 import { h, remplir, state, configObjets, enregistrer, CONFIG_VIDE, nomComplet, utilsHeure, stat, dateLocaleISO } from './core.js';
 import { panneauLieu, lieuCourant } from './lieu.js';
@@ -20,11 +20,13 @@ export function vueCeSoir(main) {
   const calculer = () => {
     const lieu = lieuCourant();
     const objs = configObjets();
-    const cle = JSON.stringify([p.date, lieu.lat, lieu.lon, lieu.fuseau, lieu.bortle, lieu.horizon, state.config]);
+    const cle = JSON.stringify([p.catalogue || 'selection', p.date, lieu.lat, lieu.lon, lieu.fuseau, lieu.bortle, lieu.horizon, state.config]);
     const t0 = performance.now();
     if (!cache || cache.cle !== cle) {
       const nuit = preparerNuit(lieu, p.date);
-      const liste = planifierNuit({ cibles: state.data.cibles, config: objs, nuit, options: { bortle: lieu.bortle, horizon: lieu.horizon } });
+      // Pré-filtre : objets qui ne dépassent jamais 10° de hauteur à cette latitude
+      const cibles = ciblesCatalogue(state.data.cibles, p.catalogue || 'selection').filter((c) => c.corps || 90 - Math.abs(lieu.lat - c.declinaison_deg) >= 10);
+      const liste = planifierNuit({ cibles, config: objs, nuit, options: { bortle: lieu.bortle, horizon: lieu.horizon } });
       cache = { cle, nuit, liste };
     }
     const ms = Math.round(performance.now() - t0);
@@ -130,6 +132,8 @@ export function vueCeSoir(main) {
                 p.types = ev.target.checked ? [...p.types, ty] : p.types.filter((x) => x !== ty);
                 p.limite = 40; enregistrer(); calculer();
               } }), ` ${t(`cible_type_${ty}`)}`)))),
+          champ(t('catalogue_classe'), h('select', { onchange: majP('catalogue') }, ['selection', 'notables', 'tout'].map((x) =>
+            h('option', { value: x, selected: (p.catalogue || 'selection') === x }, t(`catalogue_${x}`, { n: ciblesCatalogue(state.data.cibles, x).length.toLocaleString() }))))),
           h('div', { class: 'row' },
             champ(t('heures_min'), h('input', { type: 'number', min: 0, max: 12, step: 0.5, value: p.heuresMin, inputmode: 'decimal', onchange: majP('heuresMin', Number) })),
             champ(t('trier_par'), h('select', { onchange: majP('tri') }, TRIS.map((x) => h('option', { value: x, selected: (p.tri || 'score') === x }, t(`tri_${x}`))))),

@@ -1,0 +1,846 @@
+{
+ "schema": "../../schemas/equipement.schema.json",
+ "equipements": [
+  {
+   "id": "sky-watcher-eq8-r-pro",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "EQ8-R Pro",
+   "annee": 2017,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 50,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 25.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": 479,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-cq350-pro",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "CQ350 Pro",
+   "annee": 2022,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 35,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 16.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-az-eq6-gt",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "AZ-EQ6 GT",
+   "annee": 2012,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 20,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 15.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": 479,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-az-eq5-gt",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "AZ-EQ5 GT",
+   "annee": 2016,
+   "gamme_prix": "moyen",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 15,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 8.6,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-eq5-pro",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "EQ5 Pro",
+   "annee": 2008,
+   "gamme_prix": "entree",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 9,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 6.5,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-wave-100i",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "Wave 100i",
+   "annee": 2023,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 15,
+    "charge_max_sans_contrepoids_kg": 10,
+    "poids_kg": 4.5,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-wave-150i",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "Wave 150i",
+   "annee": 2023,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 25,
+    "charge_max_sans_contrepoids_kg": 15,
+    "poids_kg": 6.2,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sky-watcher-star-adventurer-mini",
+   "type": "monture",
+   "marque": "Sky-Watcher",
+   "modele": "Star Adventurer Mini",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "type_monture": "equatoriale_tracker",
+    "goto": false,
+    "suivi": true,
+    "charge_max_kg": 3,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 0.65,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "Piles AA / USB",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.skywatcher.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-gem28",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "GEM28",
+   "annee": 2020,
+   "gamme_prix": "moyen",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 12.7,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 4.7,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-gem45",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "GEM45",
+   "annee": 2018,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 20,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 6.8,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-cem26",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "CEM26",
+   "annee": 2019,
+   "gamme_prix": "moyen",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 12.2,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 4.5,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-cem70",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "CEM70",
+   "annee": 2019,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 31.8,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 13.6,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-cem120",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "CEM120",
+   "annee": 2017,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 52,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 23.6,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-hem27",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "HEM27",
+   "annee": 2022,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 20,
+    "charge_max_sans_contrepoids_kg": 13.5,
+    "poids_kg": 4.4,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-hae29",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "HAE29",
+   "annee": 2022,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 18,
+    "charge_max_sans_contrepoids_kg": 13.5,
+    "poids_kg": 4.1,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ioptron-skytracker-pro",
+   "type": "monture",
+   "marque": "iOptron",
+   "modele": "SkyTracker Pro",
+   "annee": 2016,
+   "gamme_prix": "entree",
+   "specs": {
+    "type_monture": "equatoriale_tracker",
+    "goto": false,
+    "suivi": true,
+    "charge_max_kg": 3,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 1.2,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "Batterie interne",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.ioptron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "zwo-am3",
+   "type": "monture",
+   "marque": "ZWO",
+   "modele": "AM3",
+   "annee": 2023,
+   "gamme_prix": "moyen",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 13,
+    "charge_max_sans_contrepoids_kg": 8,
+    "poids_kg": 3.9,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.zwoastro.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "zwo-am5n",
+   "type": "monture",
+   "marque": "ZWO",
+   "modele": "AM5N",
+   "annee": 2024,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 20,
+    "charge_max_sans_contrepoids_kg": 15,
+    "poids_kg": 5.5,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.zwoastro.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "celestron-cgx",
+   "type": "monture",
+   "marque": "Celestron",
+   "modele": "CGX",
+   "annee": 2016,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 25,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 17.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.celestron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "celestron-cgx-l",
+   "type": "monture",
+   "marque": "Celestron",
+   "modele": "CGX-L",
+   "annee": 2016,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 34,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 20.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.celestron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "celestron-cgem-ii",
+   "type": "monture",
+   "marque": "Celestron",
+   "modele": "CGEM II",
+   "annee": 2015,
+   "gamme_prix": "moyen",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 18,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 14.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.celestron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "rainbow-astro-rst-135",
+   "type": "monture",
+   "marque": "Rainbow Astro",
+   "modele": "RST-135",
+   "annee": 2020,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 13.5,
+    "charge_max_sans_contrepoids_kg": 13.5,
+    "poids_kg": 3.4,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://rainbowastro.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "losmandy-g11",
+   "type": "monture",
+   "marque": "Losmandy",
+   "modele": "G11",
+   "annee": 2000,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 27,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 16.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": 240,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.losmandy.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "10micron-gm1000-hps",
+   "type": "monture",
+   "marque": "10Micron",
+   "modele": "GM1000 HPS",
+   "annee": 2012,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 25,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 19.5,
+    "erreur_periodique_arcsec": 1,
+    "periode_vis_s": null,
+    "alimentation": "24 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.10micron.eu"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "10micron-gm2000-hps-ii",
+   "type": "monture",
+   "marque": "10Micron",
+   "modele": "GM2000 HPS II",
+   "annee": 2014,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 50,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 30.0,
+    "erreur_periodique_arcsec": 1,
+    "periode_vis_s": null,
+    "alimentation": "24 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.10micron.eu"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "software-bisque-paramount-myt",
+   "type": "monture",
+   "marque": "Software Bisque",
+   "modele": "Paramount MyT",
+   "annee": 2013,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 22.7,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 13.6,
+    "erreur_periodique_arcsec": 5,
+    "periode_vis_s": null,
+    "alimentation": "24 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.bisque.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pegasus-astro-nyx-101",
+   "type": "monture",
+   "marque": "Pegasus Astro",
+   "modele": "NYX-101",
+   "annee": 2023,
+   "gamme_prix": "avance",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 20,
+    "charge_max_sans_contrepoids_kg": 10,
+    "poids_kg": 4.2,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://pegasusastro.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "vixen-sxp2",
+   "type": "monture",
+   "marque": "Vixen",
+   "modele": "SXP2",
+   "annee": 2019,
+   "gamme_prix": "haut",
+   "specs": {
+    "type_monture": "equatoriale",
+    "goto": true,
+    "suivi": true,
+    "charge_max_kg": 22,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 17.0,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "12 V",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.vixenoptics.co.jp"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "vixen-polarie-u",
+   "type": "monture",
+   "marque": "Vixen",
+   "modele": "Polarie U",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "type_monture": "equatoriale_tracker",
+    "goto": false,
+    "suivi": true,
+    "charge_max_kg": 2.5,
+    "charge_max_sans_contrepoids_kg": null,
+    "poids_kg": 0.74,
+    "erreur_periodique_arcsec": null,
+    "periode_vis_s": null,
+    "alimentation": "Batterie interne / USB",
+    "port_autoguidage": true
+   },
+   "liens": {
+    "constructeur": "https://www.vixenoptics.co.jp"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Fiche technique constructeur (saisie groupée)",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  }
+ ]
+}

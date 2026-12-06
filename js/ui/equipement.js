@@ -54,10 +54,12 @@ export function vueCatalogue(main) {
   const resultats = h('div', { 'aria-live': 'polite' });
   const barre = h('div', { class: 'compare-bar' });
 
+  let limite = 100;
   const rendreResultats = () => {
-    const liste = filtrerCatalogue();
+    const tous = filtrerCatalogue();
+    const liste = tous.slice(0, limite);
     remplir(resultats, 
-      h('p', { class: 'muted' }, t('resultats', { n: liste.length })),
+      h('p', { class: 'muted' }, t('resultats', { n: tous.length })),
       liste.length === 0 ? h('p', {}, t('aucun_resultat')) : h('div', { class: 'table-wrap' }, h('table', {},
         h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t('filtre_type')), h('th', { scope: 'col' }, t('modele')), h('th', { scope: 'col' }, t('caracteristique')),
           h('th', { scope: 'col' }, t('statut_donnees')), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Actions')))),
@@ -77,6 +79,7 @@ export function vueCatalogue(main) {
               e.id.startsWith('perso-') ? null : h('button', { type: 'button', class: `link possede${estPossede(e.id) ? ' on' : ''}`, 'aria-pressed': String(estPossede(e.id)),
                 title: t(estPossede(e.id) ? 'retirer_inventaire' : 'ajouter_inventaire'),
                 onclick: (ev) => { basculerPossede(e.id); const on = estPossede(e.id); ev.currentTarget.classList.toggle('on', on); ev.currentTarget.setAttribute('aria-pressed', String(on)); ev.currentTarget.title = t(on ? 'retirer_inventaire' : 'ajouter_inventaire'); } }, icone('etoile'), t('je_possede'))))))))),
+      tous.length > liste.length ? h('p', {}, h('button', { type: 'button', onclick: () => { limite += 100; rendreResultats(); } }, t('afficher_plus', { n: tous.length - liste.length }))) : null,
     );
   };
   const rendreBarre = () => {
@@ -88,7 +91,7 @@ export function vueCatalogue(main) {
   };
 
   const champ = (label, el) => h('label', { class: 'field' }, h('span', {}, label), el);
-  const maj = (cle) => (ev) => { f[cle] = ev.target.value; rendreResultats(); };
+  const maj = (cle) => (ev) => { f[cle] = ev.target.value; limite = 100; rendreResultats(); };
   const select = (cle, options) => h('select', { onchange: maj(cle) }, options.map(([v, l]) => h('option', { value: v, selected: f[cle] === v }, l)));
 
   remplir(main, 
@@ -231,9 +234,18 @@ export function vueConfig(main) {
     enregistrer();
     if (rerender) vueConfig(main); else majPanneaux();
   };
+  // Options regroupées par marque (catalogue de plus d'un millier d'éléments)
+  const groupes = (liste, cle, prefixe = '') => {
+    const parMarque = new Map();
+    for (const e of [...liste].sort((a, b) => a.marque.localeCompare(b.marque) || a.modele.localeCompare(b.modele, undefined, { numeric: true }))) {
+      if (!parMarque.has(e.marque)) parMarque.set(e.marque, []);
+      parMarque.get(e.marque).push(e);
+    }
+    return [...parMarque].map(([m, l]) => h('optgroup', { label: `${prefixe}${m}` },
+      l.map((e) => h('option', { value: e.id, selected: c[cle] === e.id }, `${e.modele} — ${resumeEquipement(e)}`))));
+  };
   const choix = (label, cle, liste, rerender = false, vide = t('aucun')) => h('label', { class: 'field' }, h('span', {}, label),
-    h('select', { onchange: changer(cle, rerender) }, h('option', { value: '' }, vide),
-      liste.map((e) => h('option', { value: e.id, selected: c[cle] === e.id }, `${nomComplet(e)} — ${resumeEquipement(e)}`))));
+    h('select', { onchange: changer(cle, rerender) }, h('option', { value: '' }, vide), groupes(liste, cle)));
 
   const etapes = [
     state.possedes.length + state.materielPerso.length ? h('label', { class: 'check' },
@@ -242,8 +254,8 @@ export function vueConfig(main) {
     choix(t('etape_camera'), 'cameraId', parType('camera').filter((e) => e.usage !== 'guidage'), false, t('choisir')),
     h('label', { class: 'field' }, h('span', {}, t('etape_optique')),
       h('select', { onchange: changer('optiqueId', true) }, h('option', { value: '' }, t('choisir')),
-        h('optgroup', { label: t('type_telescope') }, parType('telescope').map((e) => h('option', { value: e.id, selected: c.optiqueId === e.id }, `${nomComplet(e)} — ${resumeEquipement(e)}`))),
-        h('optgroup', { label: t('type_objectif') }, parType('objectif').map((e) => h('option', { value: e.id, selected: c.optiqueId === e.id }, `${nomComplet(e)} — ${resumeEquipement(e)}`))))),
+        groupes(parType('telescope'), 'optiqueId', `${t('type_telescope')} · `),
+        groupes(parType('objectif'), 'optiqueId', `${t('type_objectif')} · `))),
   ];
   if (optique && optique.type === 'objectif') {
     const s = optique.specs;

@@ -195,5 +195,7 @@ export function planifierNuit({ cibles, config, nuit, options = {} }) {
       composantes: { duree: sDuree, cadrage: sCadrage, acces: sAcces },
     });
   }
-  return out.sort((a, b) => b.score - a.score || b.fenetre.heuresSansLune - a.fenetre.heuresSansLune);
+  // À score égal : la sélection d'abord, puis les objets les plus brillants, puis la durée
+  const mag = (x) => (x.magnitude != null ? x.magnitude : 15);
+  return out.sort((a, b) => b.score - a.score || (a.cible.etendu ? 1 : 0) - (b.cible.etendu ? 1 : 0) || mag(a) - mag(b) || b.fenetre.heuresSansLune - a.fenetre.heuresSansLune);
 }

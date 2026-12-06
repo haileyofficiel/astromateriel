@@ -1,7 +1,7 @@
 // Service worker : fonctionnement hors ligne (terrain sans réseau).
 // Pré-cache de l'application et des données, puis « stale-while-revalidate » pour les fichiers du site.
 // Les requêtes vers d'autres domaines (météo) ne sont jamais mises en cache.
-const VERSION = 'astromateriel-v6';
+const VERSION = 'astromateriel-v8';
 const FICHIERS = [
   './',
   './index.html',
@@ -35,6 +35,7 @@ const FICHIERS = [
   './js/ui/cesoir.js',
   './js/ui/ciel.js',
   './js/ui/core.js',
+  './js/ui/enligne.js',
   './js/ui/equipement.js',
   './js/ui/faisabilite.js',
   './js/ui/lieu.js',
@@ -52,17 +53,24 @@ const FICHIERS = [
   './js/vendor/leaflet/images/marker-shadow.png',
   './js/vendor/leaflet/leaflet.css',
   './js/vendor/leaflet/leaflet.js',
+  './data/equipment/cameras-catalogue.json',
   './data/equipment/cameras.json',
   './data/equipment/filtres.json',
   './data/equipment/guidage.json',
+  './data/equipment/montures-catalogue.json',
   './data/equipment/montures.json',
+  './data/equipment/objectifs-lensfun.json',
   './data/equipment/objectifs.json',
   './data/equipment/reducteurs.json',
+  './data/equipment/telescopes-catalogue.json',
   './data/equipment/telescopes.json',
   './data/equipment/tetes.json',
   './data/equipment/trepieds.json',
   './data/locations.json',
   './data/targets/deep-sky.json',
+  './data/targets/etoiles-hipparcos.json',
+  './data/targets/nebuleuses-amas.json',
+  './data/targets/openngc.json',
   './data/targets/solar-system.json',
   './data/targets/stars.json',
 ];

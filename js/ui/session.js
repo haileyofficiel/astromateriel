@@ -6,6 +6,7 @@ import { lieuCourant } from './lieu.js';
 import { parametresCadrage } from './simulation.js';
 import { geometrie, posesEmpilees } from '../calc/simulation.js';
 import { formatRA, formatDec } from '../calc/export.js';
+import { ajouterCibleEnLigne } from './enligne.js';
 
 export const VERSION_SESSION = 1;
 
@@ -39,7 +40,9 @@ export function creerSession({ titre = '', note = '', precisionLieu = 2 } = {}) 
   const cd = state.cadrage;
   return {
     v: VERSION_SESSION, titre: titre.slice(0, 120), note: note.slice(0, 1000),
-    cible: state.cadrage.cibleId || state.faisa.cibleId, date: state.faisa.date, heure: state.faisa.heure,
+    cible: state.cadrage.cibleId || state.faisa.cibleId,
+    cibleObjet: (() => { const id = state.cadrage.cibleId || state.faisa.cibleId; const o = state.data.cibles.find((x) => x.id === id); return o && o.enLigne ? o : undefined; })(),
+    date: state.faisa.date, heure: state.faisa.heure,
     lieu: { nom: L.nom, lat: Math.round(L.lat * f) / f, lon: Math.round(L.lon * f) / f, altitude_m: Math.round(L.altitude_m), fuseau: L.fuseau, bortle: L.bortle, horizon: L.horizon },
     config: c, perso,
     cadrage: { rotation: +cd.rotation || 0, cols: +cd.cols || 1, rows: +cd.rows || 1, recouvrement: +cd.recouvrement || 0, fond: cd.fond, sim: cd.sim || {}, simMode: cd.simMode },
@@ -53,6 +56,7 @@ export function lienSession(session) {
 
 /** Importe la session dans l'espace de l'utilisateur. */
 export function importerSession(s) {
+  if (s.cibleObjet && s.cibleObjet.id === s.cible && /^en-ligne-/.test(s.cible)) ajouterCibleEnLigne({ ...s.cibleObjet, enLigne: true });
   for (const e of s.perso || []) if (!state.materielPerso.some((x) => x.id === e.id)) state.materielPerso.push(e);
   indexerEquipements();
   state.config = { ...CONFIG_VIDE, ...s.config };

@@ -587,3 +587,9 @@ textarea { width: 100%; resize: vertical; }
 .depot:hover, .depot.survol { border-color: var(--accent); background: var(--accent-soft); }
 .calib-apercu { width: 100%; height: auto; display: block; border-radius: 10px; background: var(--sky); }
 [data-theme="rouge"] .calib-apercu { filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(.6); }
+
+/* Recherche en ligne (SIMBAD) */
+.enligne-aide { margin: .25rem 0 .5rem; font-size: .85rem; }
+.enligne-liste { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .35rem; }
+.enligne-liste li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.enligne-liste .muted { font-size: .85rem; }

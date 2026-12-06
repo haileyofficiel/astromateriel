@@ -1,6 +1,7 @@
 // Vue Faisabilité : « ce matériel peut-il photographier cet objet depuis mon lieu et à cette date ? »
 import { t, locale, n } from '../i18n.js';
 import { rechercherCible, normaliser } from '../data.js';
+import { rechercheEnLigne } from './enligne.js';
 import { evaluerFaisabilite } from '../calc/feasibility.js';
 import { preparerNuit } from '../calc/planning.js';
 import { hauteurHorizon } from '../calc/geo.js';
@@ -258,6 +259,7 @@ export function vueFaisabilite(main, params = new URLSearchParams()) {
             h('label', { class: 'check' },
               h('input', { type: 'checkbox', checked: f.mode === 'coord', onchange: (ev) => { f.mode = ev.target.checked ? 'coord' : 'catalogue'; coord.hidden = !ev.target.checked; enregistrer(); calculer(); } }),
               ` ${t('cible_coord')}`)),
+          rechercheEnLigne(() => inputCible.value, (c) => { f.cibleId = c.id; f.requete = c.nom; f.mode = 'catalogue'; enregistrer(); vueFaisabilite(main); }),
           coord,
           h('div', { class: 'row' },
             champ(t('date'), h('input', { type: 'date', value: f.date, onchange: maj('date') })),

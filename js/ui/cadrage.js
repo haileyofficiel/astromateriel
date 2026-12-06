@@ -2,6 +2,7 @@
 // rotation de la caméra, mosaïque, objets voisins du catalogue, comparaison avec une seconde configuration.
 import { t, n } from '../i18n.js';
 import { rechercherCible, normaliser } from '../data.js';
+import { rechercheEnLigne } from './enligne.js';
 import { optiqueEffective } from '../calc/compat.js';
 import { fovDeg, echantillonnage } from '../calc/optics.js';
 import * as Astro from '../calc/astro.js';
@@ -118,11 +119,24 @@ export function vueCadrage(main, params = new URLSearchParams()) {
       if (!p || Math.abs(p.x) > rayon || Math.abs(p.y) > rayon) continue;
       voisins.push({ c, p });
     }
+    // Catalogue étendu : sélection toujours affichée ; objets étendus limités aux plus visibles (éclat, taille
+    // utile à l'échelle du champ), 25 au plus, pour garder un schéma lisible.
+    const champArcmin = etendue * 60;
+    const utile = (c) => {
+      if (!c.etendu || c.id === cible.id) return true;
+      if (c.type === 'etoile') return (c.magnitude ?? 9) <= 5.5;
+      const taille = c.taille_apparente_arcmin ? c.taille_apparente_arcmin[0] : 0;
+      return (c.magnitude != null && c.magnitude <= 12) || (c.sous_type !== 'sombre' && taille >= champArcmin * 0.03 && taille <= champArcmin * 0.8);
+    };
+    const rang = (c) => (c.magnitude != null ? c.magnitude : 14) - Math.min(4, (c.taille_apparente_arcmin ? c.taille_apparente_arcmin[0] : 0) / Math.max(1, champArcmin) * 8);
+    const base = voisins.filter((v) => !v.c.etendu || v.c.id === cible.id);
+    const etendus = voisins.filter((v) => v.c.etendu && v.c.id !== cible.id && utile(v.c)).sort((a, b) => rang(a.c) - rang(b.c)).slice(0, 25);
+    voisins.length = 0; voisins.push(...base, ...etendus);
     for (const { c, p } of (cd.objets || !hips ? voisins : voisins.filter((v) => v.c.id === cible.id))) {
       if (c.type === 'etoile') {
         const r = Math.max(1.5, 6 - (c.magnitude ?? 5));
         svg.append(s('circle', { cx: X(p.x), cy: Y(p.y), r, class: 'etoile' }));
-        if (c.id !== cible.id) svg.append(s('text', { x: X(p.x) + r + 2, y: Y(p.y) + 4, class: 'label' }, c.nom));
+        if (c.id !== cible.id && !/^HIP /.test(c.nom)) svg.append(s('text', { x: X(p.x) + r + 2, y: Y(p.y) + 4, class: 'label' }, c.nom));
       } else {
         const a = (c.taille_apparente_arcmin && c.taille_apparente_arcmin[0] ? c.taille_apparente_arcmin[0] : 2) / 60;
         const b = (c.taille_apparente_arcmin && c.taille_apparente_arcmin[1] ? c.taille_apparente_arcmin[1] : a * 60) / 60;
@@ -282,6 +296,7 @@ export function vueCadrage(main, params = new URLSearchParams()) {
     h('div', { class: 'layout-2' },
       h('form', { class: 'panel', onsubmit: (ev) => ev.preventDefault() },
         champ(t('cible'), inputCible), liste,
+        rechercheEnLigne(() => inputCible.value, (c) => { cd.cibleId = c.id; enregistrer(); vueCadrage(main); }),
         h('p', {}, h('strong', {}, `${t('configuration')} : `), [objs.camera, objs.optique, objs.reducteur].filter(Boolean).map(nomComplet).join(' + ') || t('sim_appareil_generique'),
           ' ', badgeModif, ' — ', h('button', { type: 'button', class: 'link', onclick: () => document.getElementById('sim-parametres')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, t('sim_reglages'))),
         champ(`${t('rotation')} `, h('div', { class: 'row' }, h('input', { type: 'range', min: -90, max: 90, step: 1, value: cd.rotation || 0, oninput: maj('rotation') }), sortieRot)),

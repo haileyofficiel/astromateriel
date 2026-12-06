@@ -1,5 +1,6 @@
 // Point d'entrée : préférences, chargement des données, routage entre les vues.
 import { chargerDonnees } from './data.js';
+import { chargerCiblesEnLigne } from './ui/enligne.js';
 import { t, setLangue, getLangue } from './i18n.js';
 import { FORMULES, CALIBRATION_MAG, PHOTOMETRIE } from './calc/optics.js';
 import { renderApropos } from './apropos.js';
@@ -80,6 +81,7 @@ async function init() {
     remplir($('#main'), h('p', { class: 'verdict non_recommande' }, t('erreur_chargement'), h('br'), String(err.message || err)));
     return;
   }
+  chargerCiblesEnLigne();
   indexerEquipements();
   state.comparaison = state.comparaison.filter((id) => state.index.has(id));
   majCompteur();
