@@ -260,3 +260,31 @@ test('objectifs Lensfun : couverture, ouverture glissante et identifiants cohér
   assert.ok(glissants.length > 100, 'les zooms à ouverture glissante gardent leurs deux ouvertures');
   for (const e of glissants) assert.ok(e.specs.ouverture_max_tele > e.specs.ouverture_max && e.specs.focale_max_mm > e.specs.focale_min_mm, e.id);
 });
+
+test('boîtiers : Canon EOS 350D présent, baïonnettes et tirages cohérents, bagues d\'adaptation réalistes', async () => {
+  const { TIRAGES_BAIONNETTE, connexionObjectif } = await import('../js/calc/compat.js');
+  const c350 = eq('canon-eos-350d');
+  assert.deepEqual(c350.specs.resolution_px, [3456, 2304]);
+  assert.equal(c350.specs.adc_bits, 12);
+  assert.equal(c350.specs.connexion, 'EF');
+  proche(assert, c350.specs.pixel_um, 6.42, 0.02);
+  const boitiers = fs.readdirSync(path.join(racine, 'data/equipment')).filter((f) => f.startsWith('cameras'))
+    .flatMap((f) => JSON.parse(fs.readFileSync(path.join(racine, 'data/equipment', f), 'utf8')).equipements)
+    .filter((e) => ['reflex', 'hybride'].includes(e.specs.categorie));
+  assert.ok(boitiers.length >= 250, `${boitiers.length} boîtiers`);
+  for (const b of boitiers) {
+    assert.equal(b.specs.tirage_capteur_mm, TIRAGES_BAIONNETTE[b.specs.connexion], `${b.id} : tirage de la baïonnette ${b.specs.connexion}`);
+    const [w, h] = [b.specs.capteur.largeur_mm, b.specs.capteur.hauteur_mm];
+    const attendu = w > 30 ? 'plein_format' : w < 20 ? 'm43' : 'aps-c';
+    assert.equal(b.specs.format, attendu, b.id);
+    assert.ok(Math.abs((w * 1000) / b.specs.resolution_px[0] - (h * 1000) / b.specs.resolution_px[1]) < 0.15, `${b.id} : pixels carrés`);
+  }
+  const objectif = (montures) => ({ specs: { montures_disponibles: montures } });
+  const boitier = (id) => eq(id);
+  assert.deepEqual(connexionObjectif(objectif(['K']), boitier('pentax-k-70')).adaptateurs, []);
+  assert.equal(connexionObjectif(objectif(['EF']), boitier('canon-eos-m50')).adaptateurs.length, 1, 'EF sur EOS M : bague');
+  assert.equal(connexionObjectif(objectif(['K']), c350).ok, true, 'Pentax K sur Canon EF : bague fine');
+  assert.equal(connexionObjectif(objectif(['F']), boitier('pentax-k-70')).ok, false, 'Nikon F sur Pentax K : pas de bague sans lentille');
+  assert.equal(connexionObjectif(objectif(['A']), c350).ok, false, 'Sony A sur Canon EF : tirage trop proche');
+  assert.equal(connexionObjectif(objectif(['EF-M']), c350).ok, false, 'EF-M sur reflex : impossible');
+});

@@ -5,6 +5,206 @@
  "attribution": "Projet Lensfun et contributeurs",
  "equipements": [
   {
+   "id": "canon-ef-m-18-55mm-f-35-56-is-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 18-55mm f/3.5-5.6 IS STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 55,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-55-200mm-f-45-63-is-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 55-200mm f/4.5-6.3 IS STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 6.3,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-22mm-f-2-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 22mm f/2 STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 22,
+    "focale_max_mm": 22,
+    "ouverture_max": 2.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-28mm-f-35-macro-is-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 28mm f/3.5 Macro IS STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 3.5,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-15-45mm-f-35-63-is-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 15-45mm f/3.5-6.3 IS STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 15,
+    "focale_max_mm": 45,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 6.3,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-11-22mm-f-4-56-is-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 11-22mm f/4-5.6 IS STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 11,
+    "focale_max_mm": 22,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-ef-m-32mm-f-14-stm",
+   "type": "objectif",
+   "marque": "Canon",
+   "modele": "EF-M 32mm f/1.4 STM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 32,
+    "focale_max_mm": 32,
+    "ouverture_max": 1.4,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "EF-M"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "canon-rf-24-105mm-f4l-is-usm",
    "type": "objectif",
    "marque": "Canon",
@@ -5715,6 +5915,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "MFT",
      "X"
     ],
@@ -6170,6 +6371,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -6232,6 +6434,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -8586,7 +8789,8 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
-     "E"
+     "E",
+     "EF-M"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -9516,6 +9720,174 @@
    "date_verification": "2026-12-06"
   },
   {
+   "id": "cosina-cosinon-s-50mm-1-2",
+   "type": "objectif",
+   "marque": "Cosina",
+   "modele": "Cosinon-S 50mm 1:2",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "cosina-24mm-1-20-macro",
+   "type": "objectif",
+   "marque": "Cosina",
+   "modele": "24mm 1:2.0 Macro",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 24,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "cosina-cosinon-w-28mm-1-28",
+   "type": "objectif",
+   "marque": "Cosina",
+   "modele": "Cosinon-W 28mm 1:2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "cosina-cosinon-w-35mm-1-28",
+   "type": "objectif",
+   "marque": "Cosina",
+   "modele": "Cosinon-W 35mm 1:2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "cosina-cosinon-t-135mm-1-35",
+   "type": "objectif",
+   "marque": "Cosina",
+   "modele": "Cosinon-T 135mm 1:3.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 135,
+    "focale_max_mm": 135,
+    "ouverture_max": 3.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "mitakon-wide-mc-f-24mm-1-28",
+   "type": "objectif",
+   "marque": "Mitakon",
+   "modele": "wide MC f=24mm 1:2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 24,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "mitakon-speedmaster-50mm-f-095-iii",
    "type": "objectif",
    "marque": "Mitakon",
@@ -9558,6 +9930,7 @@
     "montures_disponibles": [
      "EF",
      "F",
+     "K",
      "M42"
     ],
     "poids_g": null,
@@ -9615,6 +9988,7 @@
     "ouverture_max_tele": 4.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -9786,7 +10160,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -9815,7 +10190,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -9844,6 +10220,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "MFT",
      "X"
     ],
@@ -9931,6 +10308,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "MFT",
      "X"
     ],
@@ -9961,6 +10339,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "MFT",
      "X"
     ],
@@ -10113,6 +10492,7 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "F",
+     "K",
      "M42"
     ],
     "poids_g": null,
@@ -10172,9 +10552,11 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
      "F",
+     "K",
      "Z"
     ],
     "poids_g": null,
@@ -10204,6 +10586,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "X",
@@ -10291,9 +10674,11 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -10355,6 +10740,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -10985,7 +11371,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -11070,6 +11457,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -11103,6 +11491,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -11285,6 +11674,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "MFT",
      "X",
      "Z"
@@ -11379,6 +11769,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -11411,7 +11802,8 @@
     "ouverture_max": 1.4,
     "couverture": "plein_format",
     "montures_disponibles": [
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -11496,9 +11888,11 @@
     "ouverture_max": 4.0,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
      "F",
+     "K",
      "M42",
      "X"
     ],
@@ -11965,6 +12359,7 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -12088,6 +12483,7 @@
     "montures_disponibles": [
      "EF",
      "F",
+     "K",
      "M42"
     ],
     "poids_g": null,
@@ -12559,6 +12955,7 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "E",
+     "EF-M",
      "L",
      "MFT",
      "RF",
@@ -15727,6 +16124,488 @@
    },
    "liens": {
     "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "konica-minolta-km-24-105mm-f-35-45-af-d",
+   "type": "objectif",
+   "marque": "Konica Minolta",
+   "modele": "KM 24-105mm f/3.5-4.5 AF D",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 105,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "konica-minolta-km-28-100mm-f-35-56-af-d",
+   "type": "objectif",
+   "marque": "Konica Minolta",
+   "modele": "KM 28-100mm f/3.5-5.6 AF D",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 100,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "konica-minolta-km-80-200mm-f-28",
+   "type": "objectif",
+   "marque": "Konica Minolta",
+   "modele": "KM 80-200mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 80,
+    "focale_max_mm": 200,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "konica-minolta-km-20mm-f-28",
+   "type": "objectif",
+   "marque": "Konica Minolta",
+   "modele": "KM 20mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 20,
+    "focale_max_mm": 20,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-35-105mm-f-35-45",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 35-105mm f/3.5-4.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 105,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-135mm-f-28",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 135mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 135,
+    "focale_max_mm": 135,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-100-300mm-f-45-56-apo-d",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 100-300mm f/4.5-5.6 APO (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 100,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-85mm-f-14g-d",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 85mm f/1.4G (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 85,
+    "focale_max_mm": 85,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-28-75mm-f28-d",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 28-75mm F2.8 (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 75,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-50mm-f-28-macro",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 50mm f/2.8 Macro",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-50mm-f-14",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 50mm f/1.4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-50mm-f14-new",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 50mm F1.4 [New]",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-50mm-f-17",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 50mm f/1.7",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.7,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-17-35mm-f-28-4-d",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 17-35mm f/2.8-4 (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 17,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.8,
+    "ouverture_max_tele": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-minolta-sony-af-24-105mm-f-35-45-d",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "Minolta/Sony AF 24-105mm f/3.5-4.5 (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 105,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-70-210mm-f-4-macro",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 70-210mm f/4 Macro",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 210,
+    "ouverture_max": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "minolta-af-35-70mm-f4",
+   "type": "objectif",
+   "marque": "Minolta",
+   "modele": "AF 35-70mm F4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 70,
+    "ouverture_max": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
    },
    "source_donnees": {
     "statut": "a_verifier",
@@ -19813,6 +20692,1367 @@
    "date_verification": "2026-12-06"
   },
   {
+   "id": "pentax-smc-pentax-da-12-24mm-f-4-ed-al-if",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 12-24mm f/4 ED AL IF",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 12,
+    "focale_max_mm": 24,
+    "ouverture_max": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-16-45mm-f-4-ed-al",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 16-45mm f/4 ED AL",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 45,
+    "ouverture_max": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-d-fa-15-30mm-f-28-ed-sdm-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-D FA 15-30mm f/2.8 ED SDM WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 15,
+    "focale_max_mm": 30,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-16-85mm-f-35-56-ed-dc-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 16-85mm f/3.5-5.6 ED DC WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 85,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-18-55mm-f-35-56-al",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 18-55mm f/3.5-5.6 AL",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 55,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-18-55mm-f-35-56-al-ii-l-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 18-55mm f/3.5-5.6 AL II/L/WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 55,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-18-135mm-f-35-56-ed-al-if-dc-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 18-135mm f/3.5-5.6 ED AL IF DC WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 135,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-18-250mm-f-35-63-ed-al-if",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 18-250mm f/3.5-6.3 ED AL [IF]",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 250,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 6.3,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-pentax-f-28-80mm-f-35-45",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "Pentax-F 28-80mm f/3.5-4.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 80,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-d-fa-28-105mm-f-35-56-ed-dc-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-D FA 28-105mm f/3.5-5.6 ED DC WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 105,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-d-fa-70-200mm-f-28-ed-dc-aw",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-D FA* 70-200mm f/2.8 ED DC AW",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 200,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-50-200mm-f-4-56-da-ed",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 50-200mm f/4-5.6 DA ED",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-55-300mm-f-4-58-ed-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 55-300mm f/4-5.8 ED WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-55-300mm-f-4-58-ed",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 55-300mm f/4-5.8 ED",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-l-55-300mm-f-4-58-ed",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA L 55-300mm f/4-5.8 ED",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-15mm-f-4-ed-al-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 15mm f/4 ED AL Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 15,
+    "focale_max_mm": 15,
+    "ouverture_max": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-k-30mm-f-28",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax K 30mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 30,
+    "focale_max_mm": 30,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-40mm-f-28-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 40mm f/2.8 Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 40,
+    "focale_max_mm": 40,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-40mm-f-28-xs",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 40mm f/2.8 XS",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 40,
+    "focale_max_mm": 40,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-43mm-f-19-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 43mm f/1.9 Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 43,
+    "focale_max_mm": 43,
+    "ouverture_max": 1.9,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-77mm-f-18-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 77mm f/1.8 Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 77,
+    "focale_max_mm": 77,
+    "ouverture_max": 1.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-takumar-135mm-f-25-bayonet",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "Takumar 135mm f/2.5 Bayonet",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 135,
+    "focale_max_mm": 135,
+    "ouverture_max": 2.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-50mm-f-17",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 50mm f/1.7",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.7,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-50mm-f-2",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 50mm f/2",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-d-fa-macro-100mm-f-28-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-D FA Macro 100mm f/2.8 WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 100,
+    "focale_max_mm": 100,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-150mm-f-35",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 150mm f/3.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 150,
+    "focale_max_mm": 150,
+    "ouverture_max": 3.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-35mm-f-24-al",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 35mm f/2.4 AL",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.4,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-70mm-f-24-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 70mm f/2.4 Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 70,
+    "ouverture_max": 2.4,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-70mm-f-24-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 70mm f/2.4 Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 70,
+    "ouverture_max": 2.4,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-50-135mm-f-28-ed-if-sdm",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA* 50-135mm f/2.8 ED IF SDM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 135,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-50mm-f-14",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 50mm f/1.4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-21mm-f-32-ed-al-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 21mm f/3.2 ED AL Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 21,
+    "focale_max_mm": 21,
+    "ouverture_max": 3.2,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-21mm-f-32-al-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 21mm f/3.2 AL Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 21,
+    "focale_max_mm": 21,
+    "ouverture_max": 3.2,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-28mm-f-28-al",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 28mm f/2.8 AL",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-16-50mm-f-28-ed-al-if-sdm",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA* 16-50mm f/2.8 ED AL IF SDM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-fish-eye-10-17mm-f-35-45-ed-if",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA Fish-Eye 10-17mm f/3.5-4.5 ED IF",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 10,
+    "focale_max_mm": 17,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-a-50mm-f-17",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-A 50mm f/1.7",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.7,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-a-28mm-1-28",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-A 28mm 1:2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-28mm-1-35",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 28mm 1:3.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 3.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-35mm-1-2",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 35mm 1:2",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-31mm-f-18-al-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 31mm f/1.8 AL Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 31,
+    "focale_max_mm": 31,
+    "ouverture_max": 1.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-50mm-f-18",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 50mm f/1.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-20-40mm-f-28-4-ed-limited-dc-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 20-40mm f/2.8-4 ED Limited DC WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 20,
+    "focale_max_mm": 40,
+    "ouverture_max": 2.8,
+    "ouverture_max_tele": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-l-18-50mm-f-4-56-dc-wr-re",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA L 18-50mm f/4-5.6 DC WR RE",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 50,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-18-50mm-f-4-56-dc-wr-re",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 18-50mm f/4-5.6 DC WR RE",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 50,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-d-fa-150-450mm-f-45-56-ed-dc-aw",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-D FA 150-450mm f/4.5-5.6 ED DC AW",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 150,
+    "focale_max_mm": 450,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-l-50-200mm-f-4-56-ed-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA L 50-200mm f/4-5.6 ED WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-17-70mm-f-4-al-if-sdm",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 17-70mm f/4 AL [IF] SDM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 17,
+    "focale_max_mm": 70,
+    "ouverture_max": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "pentax-super-takumar-55mm-f-18",
    "type": "objectif",
    "marque": "Pentax",
@@ -19869,6 +22109,62 @@
    "date_verification": "2026-12-06"
   },
   {
+   "id": "pentax-hd-pentax-d-fa-24-70mm-f-28-ed-sdm-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-D FA 24-70mm f/2.8 ED SDM WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 70,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-35mm-f-28-macro-limited",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA 35mm f/2.8 Macro Limited",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "pentax-smc-takumar-50mm-f-14",
    "type": "objectif",
    "marque": "Pentax",
@@ -19883,6 +22179,345 @@
     "montures_disponibles": [
      "E",
      "M42"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-28-70mm-f-4-al",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 28-70mm f/4 AL",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 70,
+    "ouverture_max": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-a-50mm-f-14",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-A 50mm f/1.4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-f-28mm-f-28",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-F 28mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-60-250mm-f-4-if-sdm",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax DA* 60-250mm f/4 IF SDM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 60,
+    "focale_max_mm": 250,
+    "ouverture_max": 4.0,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-55-300mm-f-45-63-ed-plm-wr-re",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA 55-300mm f/4.5-6.3 ED PLM WR RE",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 6.3,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-f-35-80mm-f-4-56",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-F 35-80mm f/4-5.6",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 80,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-11-18mm-f-28-ed-dc-aw",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax-DA* 11-18mm f/2.8 ED DC AW",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 11,
+    "focale_max_mm": 18,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-da-16-50mm-f-28-ed-plm-aw",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD Pentax DA* 16-50mm f/2.8 ED PLM AW",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-f-zoom-35-70mm-f-35-45",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-F ZOOM 35-70mm f/3.5-4.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 70,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-50mm-f-14",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 50mm f/1.4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-fa-50mm-f-17",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-FA 50mm f/1.7",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.7,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-55mm-f-14-sdm",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-DA* 55mm f/1.4 SDM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 55,
+    "ouverture_max": 1.4,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -19926,6 +22561,34 @@
    "date_verification": "2026-12-06"
   },
   {
+   "id": "pentax-smc-pentax-m-28mm-f-28",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 28mm f/2.8",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 28,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "pentax-super-multi-coated-takumar-400mm-f-56",
    "type": "objectif",
    "marque": "Pentax",
@@ -19939,6 +22602,174 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "M42"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-hd-pentax-d-fa-21mm-f24-ed-limited-dc-wr",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "HD PENTAX-D FA 21mm F2.4 ED Limited DC WR",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 21,
+    "focale_max_mm": 21,
+    "ouverture_max": 2.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-da-14mm-f28-ed-if",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc PENTAX-DA 14mm F2.8 ED[IF]",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 14,
+    "focale_max_mm": 14,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-200mm-f-4",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 200mm f/4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 200,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-75-150mm-f-4",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 75-150mm f/4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 75,
+    "focale_max_mm": 150,
+    "ouverture_max": 4.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-135mm-f-35",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 135mm f/3.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 135,
+    "focale_max_mm": 135,
+    "ouverture_max": 3.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-smc-pentax-m-80-200mm-f-45",
+   "type": "objectif",
+   "marque": "Pentax",
+   "modele": "smc Pentax-M 80-200mm f/4.5",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 80,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.5,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -19982,6 +22813,62 @@
    "date_verification": "2026-12-06"
   },
   {
+   "id": "ricoh-50mm-1-20",
+   "type": "objectif",
+   "marque": "Ricoh",
+   "modele": "50mm 1:2.0",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "ricoh-rikenon-p-50mm-f-2",
+   "type": "objectif",
+   "marque": "Ricoh",
+   "modele": "Rikenon P 50mm f/2",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://lensfun.github.io/"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
    "id": "samyang-8mm-f-35-fish-eye-cs",
    "type": "objectif",
    "marque": "Samyang",
@@ -19994,9 +22881,11 @@
     "ouverture_max": 3.5,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
      "F",
+     "K",
      "MFT",
      "X"
     ],
@@ -20026,9 +22915,12 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
+     "EF-M",
      "F",
+     "K",
      "MFT",
      "X"
     ],
@@ -20086,8 +22978,11 @@
     "ouverture_max": 2.0,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
+     "EF-M",
      "F",
+     "K",
      "MFT",
      "X"
     ],
@@ -20117,9 +23012,12 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
+     "EF-M",
      "F",
+     "K",
      "MFT",
      "X"
     ],
@@ -20178,9 +23076,11 @@
     "ouverture_max": 3.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20238,9 +23138,12 @@
     "ouverture_max": 1.4,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "E",
      "EF",
+     "EF-M",
      "F",
+     "K",
      "MFT",
      "X"
     ],
@@ -20270,8 +23173,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20356,8 +23261,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20416,7 +23323,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20445,8 +23353,10 @@
     "ouverture_max_tele": 4.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20475,8 +23385,10 @@
     "ouverture_max_tele": 4.0,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20505,8 +23417,10 @@
     "ouverture_max_tele": 4.0,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20535,8 +23449,10 @@
     "ouverture_max_tele": 4.5,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20565,7 +23481,8 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20595,7 +23512,8 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20625,7 +23543,8 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20654,8 +23573,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20685,7 +23606,8 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20714,8 +23636,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20743,8 +23667,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20772,8 +23698,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20801,8 +23729,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20831,7 +23761,36 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sigma-28-70mm-f-28-af",
+   "type": "objectif",
+   "marque": "Sigma",
+   "modele": "28-70mm f/2.8 AF",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 70,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20860,8 +23819,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20890,8 +23851,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20920,8 +23883,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20951,7 +23916,8 @@
     "couverture": "aps-c",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -20980,8 +23946,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21010,8 +23978,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21040,8 +24010,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21070,8 +24042,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21129,8 +24103,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21158,8 +24134,10 @@
     "ouverture_max": 3.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21187,8 +24165,10 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21216,8 +24196,10 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21245,8 +24227,10 @@
     "ouverture_max": 1.4,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21274,8 +24258,10 @@
     "ouverture_max": 1.4,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21303,8 +24289,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21332,8 +24320,10 @@
     "ouverture_max": 1.4,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21390,8 +24380,38 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sigma-17-50mm-f-28-ex-dc-hsm",
+   "type": "objectif",
+   "marque": "Sigma",
+   "modele": "17-50mm f/2.8 EX DC HSM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 17,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21480,8 +24500,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21509,8 +24531,10 @@
     "ouverture_max": 3.5,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21539,8 +24563,10 @@
     "ouverture_max_tele": 4.0,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21568,8 +24594,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21597,8 +24625,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21627,7 +24657,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21655,8 +24686,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21684,8 +24717,10 @@
     "ouverture_max": 4.0,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21713,8 +24748,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21742,8 +24779,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21771,6 +24810,7 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -21830,6 +24870,7 @@
     "ouverture_max": 4.0,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -21860,8 +24901,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21889,6 +24932,7 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -21918,6 +24962,7 @@
     "ouverture_max": 1.4,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -21947,7 +24992,9 @@
     "ouverture_max": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
-     "F"
+     "A",
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -21976,8 +25023,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22005,8 +25054,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22066,6 +25117,35 @@
     "montures_disponibles": [
      "EF",
      "F"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sigma-24mm-f-28-super-wide-ii",
+   "type": "objectif",
+   "marque": "Sigma",
+   "modele": "24mm f/2.8 Super Wide II",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 24,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22214,8 +25294,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22273,8 +25355,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22302,8 +25386,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22360,8 +25446,10 @@
     "ouverture_max": 1.4,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22390,8 +25478,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22420,6 +25510,7 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -22449,14 +25540,640 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
    },
    "liens": {
     "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-dt-16-105mm-f-35-56",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF DT 16-105mm f/3.5-5.6",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 105,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-16-50mm-f-28-ssm",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 16-50mm f/2.8 SSM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 50,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-18-55mm-f-35-56-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 18-55mm f/3.5-5.6 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 55,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-minolta-sony-af-dt-18-70mm-f-35-56-d",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "Minolta/Sony AF DT 18-70mm f/3.5-5.6 (D)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 70,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-dt-55-200mm-f-4-56-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF DT 55-200mm f/4-5.6 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 200,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-50mm-f-14",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "50mm f/1.4",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-35mm-f-18-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 35mm f/1.8 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 1.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-50mm-f-18-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 50mm f/1.8 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-55-300mm-f-45-56-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 55-300mm f/4.5-5.6 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 55,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-dt-18-135mm-f-35-56-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "DT 18-135mm f/3.5-5.6 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 135,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-dt-30mm-f-28-sam-macro",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF DT 30mm f/2.8 SAM Macro",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 30,
+    "focale_max_mm": 30,
+    "ouverture_max": 2.8,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-dt-18-250mm-f-35-63",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF DT 18-250mm f/3.5-6.3",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 18,
+    "focale_max_mm": 250,
+    "ouverture_max": 3.5,
+    "ouverture_max_tele": 6.3,
+    "couverture": "aps-c",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-500mm-f8-reflex",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF 500mm F8 Reflex",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 500,
+    "focale_max_mm": 500,
+    "ouverture_max": 8.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-af-100mm-f28-macro",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "AF 100mm F2.8 Macro",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 100,
+    "focale_max_mm": 100,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-zeiss-vario-sonnar-t-16-35mm-f-28-za-ssm-ii",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "Zeiss Vario-Sonnar T* 16-35mm f/2.8 ZA SSM II",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 16,
+    "focale_max_mm": 35,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-zeiss-vario-sonnar-t-24-70mm-f-28-za-ssm-ii",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "Zeiss Vario-Sonnar T* 24-70mm f/2.8 ZA SSM II",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 70,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-70-300mm-f-45-56-g-ssm-ii",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "70-300mm f/4.5-5.6 G SSM II",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.5,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-35mm-f-14-g",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "35mm f/1.4 G",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 35,
+    "focale_max_mm": 35,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-zeiss-planar-t-50mm-f-14-za-ssm",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "Zeiss Planar T* 50mm f/1.4 ZA SSM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 50,
+    "focale_max_mm": 50,
+    "ouverture_max": 1.4,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-carl-zeiss-distagon-t-24mm-f2-za-ssm-sal24f20z",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "Carl Zeiss Distagon T* 24mm F2 ZA SSM (SAL24F20Z)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 24,
+    "focale_max_mm": 24,
+    "ouverture_max": 2.0,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-28-75mm-f28-sam",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "28-75mm F2.8 SAM",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 28,
+    "focale_max_mm": 75,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-85mm-f28-sam-sal85f28",
+   "type": "objectif",
+   "marque": "Sony",
+   "modele": "85mm F2.8 SAM (SAL85F28)",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 85,
+    "focale_max_mm": 85,
+    "ouverture_max": 2.8,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
    },
    "source_donnees": {
     "statut": "a_verifier",
@@ -22479,8 +26196,10 @@
     "ouverture_max_tele": 4.5,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22540,7 +26259,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22598,8 +26318,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22627,8 +26349,10 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22686,8 +26410,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22716,6 +26442,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -22746,8 +26473,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22777,7 +26506,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22865,7 +26595,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22893,8 +26624,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22923,7 +26656,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22952,8 +26686,10 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -22982,6 +26718,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23011,7 +26748,8 @@
     "ouverture_max": 3.5,
     "couverture": "aps-c",
     "montures_disponibles": [
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23039,6 +26777,7 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23069,8 +26808,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23099,8 +26840,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23129,8 +26872,38 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
+    ],
+    "poids_g": null,
+    "filetage_filtre_mm": null
+   },
+   "liens": {
+    "constructeur": "https://www.tamron.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Base Lensfun (lensfun.github.io, CC-BY-SA 3.0) : focale, ouverture, monture et couverture déduites du nom du modèle ; poids et filetage non renseignés",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "tamron-sp-70-300mm-f-4-56-di-usd",
+   "type": "objectif",
+   "marque": "Tamron",
+   "modele": "SP 70-300mm f/4-5.6 Di USD",
+   "annee": null,
+   "gamme_prix": null,
+   "specs": {
+    "focale_min_mm": 70,
+    "focale_max_mm": 300,
+    "ouverture_max": 4.0,
+    "ouverture_max_tele": 5.6,
+    "couverture": "plein_format",
+    "montures_disponibles": [
+     "A"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23159,6 +26932,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23188,8 +26962,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23217,8 +26993,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23247,8 +27025,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23277,6 +27057,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23307,6 +27088,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23337,6 +27119,7 @@
     "ouverture_max_tele": 6.3,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23366,6 +27149,7 @@
     "ouverture_max": 2.0,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23395,8 +27179,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23425,8 +27211,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -23454,6 +27242,7 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23512,6 +27301,7 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23571,6 +27361,7 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23748,6 +27539,7 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23777,6 +27569,7 @@
     "ouverture_max": 1.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23836,6 +27629,7 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23865,6 +27659,7 @@
     "ouverture_max": 2.8,
     "couverture": "aps-c",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -23983,7 +27778,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24042,7 +27838,8 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24127,7 +27924,8 @@
     "ouverture_max": 8.0,
     "couverture": "plein_format",
     "montures_disponibles": [
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24241,8 +28039,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24270,8 +28070,10 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24415,8 +28217,10 @@
     "ouverture_max_tele": 4.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24473,8 +28277,10 @@
     "ouverture_max_tele": 5.6,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null
@@ -24642,6 +28448,7 @@
     "ouverture_max": 3.5,
     "couverture": "plein_format",
     "montures_disponibles": [
+     "A",
      "EF",
      "F"
     ],
@@ -24672,6 +28479,7 @@
     "couverture": "plein_format",
     "montures_disponibles": [
      "F",
+     "K",
      "M42"
     ],
     "poids_g": null,
@@ -24700,7 +28508,8 @@
     "ouverture_max": 2.8,
     "couverture": "plein_format",
     "montures_disponibles": [
-     "F"
+     "F",
+     "K"
     ],
     "poids_g": null,
     "filetage_filtre_mm": null

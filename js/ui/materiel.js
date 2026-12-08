@@ -5,7 +5,8 @@ import { h, remplir, toast, state, enregistrer, nomComplet, resumeEquipement, ba
   indexerEquipements, tousEquipements, estPossede, basculerPossede, dateLocaleISO, stockage, icone, configPropre } from './core.js';
 import { sitePropre } from './lieu.js';
 
-const CONNEXIONS = ['EF', 'RF', 'F', 'Z', 'E', 'MFT', 'L', 'X', 'M42', 'M48', 'M54', 'SCT', '2"', '1.25"'];
+const BAIONNETTES = ['EF', 'EF-M', 'RF', 'F', 'Z', 'E', 'A', 'K', 'MFT', 'L', 'X'];
+const CONNEXIONS = [...BAIONNETTES, 'M42', 'M48', 'M54', 'SCT', '2"', '1.25"'];
 
 // Définition des formulaires : [clé (chemin dans specs), type, options]
 const FORMULAIRES = {
@@ -39,7 +40,7 @@ const FORMULAIRES = {
     ['ouverture_max', 'nombre', { requis: true, min: 0.95, max: 16 }],
     ['ouverture_max_tele', 'nombre', { min: 0.95, max: 32 }],
     ['couverture', 'enum', { valeurs: ['plein_format', 'aps-c', 'm43'] }],
-    ['montures_disponibles', 'multi', { valeurs: ['EF', 'RF', 'F', 'Z', 'E', 'MFT', 'L', 'X'] }],
+    ['montures_disponibles', 'multi', { valeurs: BAIONNETTES }],
     ['poids_g', 'nombre', { min: 1, max: 10000 }],
     ['filetage_filtre_mm', 'nombre', { min: 20, max: 150 }],
   ],

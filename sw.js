@@ -6,7 +6,7 @@
 // VERSION est une empreinte du contenu, écrite par scripts/build/maj-sw.mjs (un test vérifie qu'elle est à jour).
 // Les requêtes vers d'autres domaines (météo, fonds de carte, relevés du ciel) ne passent pas par ce cache.
 const PREFIXE = 'astromateriel-';
-const VERSION = 'astromateriel-aa83204c1e52';
+const VERSION = 'astromateriel-23ecbd294019';
 const FICHIERS = [
   './',
   './index.html',

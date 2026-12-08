@@ -3,7 +3,7 @@
 import { diagonale, echantillonnage, ouvertureObjectif } from './optics.js';
 
 /** Tirage mécanique (mm) des montures d'appareils photo à baïonnette. */
-export const TIRAGES_BAIONNETTE = { EF: 44.0, F: 46.5, E: 18.0, Z: 16.0, RF: 20.0, MFT: 19.25, L: 20.0, X: 17.7 };
+export const TIRAGES_BAIONNETTE = { EF: 44.0, 'EF-M': 18.0, F: 46.5, E: 18.0, A: 44.5, K: 45.46, Z: 16.0, RF: 20.0, MFT: 19.25, L: 20.0, X: 17.7 };
 
 /** Pas de vis « astro » (filetages) ; T2 = M42×0,75. */
 const FILETAGES = ['M42', 'M48', 'M54', 'SCT', '2"', '1.25"'];
@@ -117,6 +117,9 @@ export function cheminConnexion(sortie, camera) {
   return { ok: false };
 }
 
+/** Écart de tirage en deçà duquel aucune bague sans lentille n'est réalisable (Nikon F → Pentax K : 1,04 mm, n'existe pas ; Pentax K → Canon EF : 1,46 mm, existe). */
+const EPAISSEUR_BAGUE_MIN_MM = 1.2;
+
 /** Connexion objectif photo → boîtier : identique, ou bague d'adaptation si le tirage du boîtier est plus court. */
 export function connexionObjectif(objectif, camera) {
   const montures = objectif.specs.montures_disponibles;
@@ -124,7 +127,7 @@ export function connexionObjectif(objectif, camera) {
   if (montures.includes(entree)) return { ok: true, monture: entree, adaptateurs: [] };
   const tirageCam = TIRAGES_BAIONNETTE[entree] ?? camera.specs.tirage_capteur_mm;
   const candidates = montures
-    .filter((m) => TIRAGES_BAIONNETTE[m] !== undefined && tirageCam !== null && TIRAGES_BAIONNETTE[m] - tirageCam >= 1)
+    .filter((m) => TIRAGES_BAIONNETTE[m] !== undefined && tirageCam !== null && TIRAGES_BAIONNETTE[m] - tirageCam >= EPAISSEUR_BAGUE_MIN_MM)
     .sort((a, b) => TIRAGES_BAIONNETTE[b] - TIRAGES_BAIONNETTE[a]);
   if (candidates.length) {
     const m = candidates[0];

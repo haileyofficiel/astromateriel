@@ -6470,7 +6470,7 @@
     "bruit_lecture_e": null,
     "capacite_puits_e": null,
     "courant_obscurite_e_s": null,
-    "adc_bits": 12,
+    "adc_bits": 14,
     "connexion": "MFT",
     "tirage_capteur_mm": 19.25,
     "poids_g": 823
@@ -6797,6 +6797,6806 @@
    },
    "liens": {
     "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-300d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 300D",
+   "annee": 2003,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 6,3 Mpx",
+     "largeur_mm": 22.7,
+     "hauteur_mm": 15.1
+    },
+    "pixel_um": 7.39,
+    "resolution_px": [
+     3072,
+     2048
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 560
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-350d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 350D",
+   "annee": 2005,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 8 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.8
+    },
+    "pixel_um": 6.42,
+    "resolution_px": [
+     3456,
+     2304
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 485
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-400d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 400D",
+   "annee": 2006,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 10,1 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.8
+    },
+    "pixel_um": 5.71,
+    "resolution_px": [
+     3888,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 510
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-450d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 450D",
+   "annee": 2008,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,2 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.8
+    },
+    "pixel_um": 5.2,
+    "resolution_px": [
+     4272,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 475
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-500d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 500D",
+   "annee": 2009,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 15,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.69,
+    "resolution_px": [
+     4752,
+     3168
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 480
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-550d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 550D",
+   "annee": 2010,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 530
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-650d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 650D",
+   "annee": 2012,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 575
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-760d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 760D",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 565
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-100d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 100D",
+   "annee": 2013,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 407
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-200d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 200D",
+   "annee": 2017,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 453
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-1000d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 1000D",
+   "annee": 2008,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 10,1 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.8
+    },
+    "pixel_um": 5.71,
+    "resolution_px": [
+     3888,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 450
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-1100d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 1100D",
+   "annee": 2011,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,2 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.7
+    },
+    "pixel_um": 5.2,
+    "resolution_px": [
+     4272,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 495
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-10d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 10D",
+   "annee": 2003,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 6,3 Mpx",
+     "largeur_mm": 22.7,
+     "hauteur_mm": 15.1
+    },
+    "pixel_um": 7.39,
+    "resolution_px": [
+     3072,
+     2048
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 790
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-20d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 20D",
+   "annee": 2004,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 8,2 Mpx",
+     "largeur_mm": 22.5,
+     "hauteur_mm": 15.0
+    },
+    "pixel_um": 6.42,
+    "resolution_px": [
+     3504,
+     2336
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 685
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-20da",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 20Da",
+   "annee": 2005,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 8,2 Mpx (filtre IR modifié Hα)",
+     "largeur_mm": 22.5,
+     "hauteur_mm": 15.0
+    },
+    "pixel_um": 6.42,
+    "resolution_px": [
+     3504,
+     2336
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 685
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-30d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 30D",
+   "annee": 2006,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 8,2 Mpx",
+     "largeur_mm": 22.5,
+     "hauteur_mm": 15.0
+    },
+    "pixel_um": 6.42,
+    "resolution_px": [
+     3504,
+     2336
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 700
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-40d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 40D",
+   "annee": 2007,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 10,1 Mpx",
+     "largeur_mm": 22.2,
+     "hauteur_mm": 14.8
+    },
+    "pixel_um": 5.71,
+    "resolution_px": [
+     3888,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 740
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-50d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 50D",
+   "annee": 2008,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 15,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.69,
+    "resolution_px": [
+     4752,
+     3168
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 730
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-70d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 70D",
+   "annee": 2013,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 20,2 Mpx",
+     "largeur_mm": 22.5,
+     "hauteur_mm": 15.0
+    },
+    "pixel_um": 4.11,
+    "resolution_px": [
+     5472,
+     3648
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 755
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-7d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 7D",
+   "annee": 2009,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 820
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-5d",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 5D",
+   "annee": 2005,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 12,8 Mpx",
+     "largeur_mm": 35.8,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 8.2,
+    "resolution_px": [
+     4368,
+     2912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 810
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-5ds",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 5DS",
+   "annee": 2015,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 50,6 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.14,
+    "resolution_px": [
+     8688,
+     5792
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 930
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-5ds-r",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS 5DS R",
+   "annee": 2015,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 50,6 Mpx (filtre passe-bas neutralisé)",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.14,
+    "resolution_px": [
+     8688,
+     5792
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 930
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-1d-x-mark-ii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS-1D X Mark II",
+   "annee": 2016,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 20,2 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 6.56,
+    "resolution_px": [
+     5472,
+     3648
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 1530
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-1d-x-mark-iii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS-1D X Mark III",
+   "annee": 2020,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 20,1 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 6.58,
+    "resolution_px": [
+     5472,
+     3648
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF",
+    "tirage_capteur_mm": 44.0,
+    "poids_g": 1440
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-r1",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS R1",
+   "annee": 2024,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 24,2 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 6.0,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "RF",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 1115
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-r3",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS R3",
+   "annee": 2021,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 24,1 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 6.0,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "RF",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 1015
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-r5-mark-ii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS R5 Mark II",
+   "annee": 2024,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 45 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.39,
+    "resolution_px": [
+     8192,
+     5464
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "RF",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 746
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-r6-mark-iii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS R6 Mark III",
+   "annee": 2025,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 32,5 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 5.17,
+    "resolution_px": [
+     6960,
+     4640
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "RF",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 699
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-r100",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS R100",
+   "annee": 2023,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "RF",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 356
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M",
+   "annee": 2012,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 298
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m10",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M10",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 18 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     5184,
+     3456
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 301
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m3",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M3",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 366
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m5",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M5",
+   "annee": 2016,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 427
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m6",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M6",
+   "annee": 2017,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 390
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m6-mark-ii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M6 Mark II",
+   "annee": 2019,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 32,5 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.2,
+    "resolution_px": [
+     6960,
+     4640
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 408
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m50",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M50",
+   "annee": 2018,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 387
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m50-mark-ii",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M50 Mark II",
+   "annee": 2020,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 387
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m100",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M100",
+   "annee": 2017,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 302
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "canon-eos-m200",
+   "type": "camera",
+   "marque": "Canon",
+   "modele": "EOS M200",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 22.3,
+     "hauteur_mm": 14.9
+    },
+    "pixel_um": 3.72,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "EF-M",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 299
+   },
+   "liens": {
+    "constructeur": "https://www.canon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d40",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D40",
+   "annee": 2006,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 6,1 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 7.88,
+    "resolution_px": [
+     3008,
+     2000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 475
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d50",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D50",
+   "annee": 2005,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 6,1 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 7.88,
+    "resolution_px": [
+     3008,
+     2000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 540
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d60",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D60",
+   "annee": 2008,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 6.1,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 495
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d70",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D70",
+   "annee": 2004,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 6,1 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 7.88,
+    "resolution_px": [
+     3008,
+     2000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 595
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d70s",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D70s",
+   "annee": 2005,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 6,1 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 7.88,
+    "resolution_px": [
+     3008,
+     2000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 600
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d80",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D80",
+   "annee": 2006,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 6.1,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 585
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d90",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D90",
+   "annee": 2008,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 620
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d200",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D200",
+   "annee": 2005,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 6.1,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 830
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d300",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D300",
+   "annee": 2007,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 825
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d300s",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D300S",
+   "annee": 2009,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 840
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d500",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D500",
+   "annee": 2016,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 20,9 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.22,
+    "resolution_px": [
+     5568,
+     3712
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 860
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3000",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3000",
+   "annee": 2009,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 6.1,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 485
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3100",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3100",
+   "annee": 2010,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 14,2 Mpx",
+     "largeur_mm": 23.1,
+     "hauteur_mm": 15.4
+    },
+    "pixel_um": 5.01,
+    "resolution_px": [
+     4608,
+     3072
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 505
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3200",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3200",
+   "annee": 2012,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.2,
+     "hauteur_mm": 15.4
+    },
+    "pixel_um": 3.86,
+    "resolution_px": [
+     6016,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 505
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3300",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3300",
+   "annee": 2014,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 460
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3400",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3400",
+   "annee": 2016,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 445
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d5000",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D5000",
+   "annee": 2009,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 560
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d5100",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D5100",
+   "annee": 2011,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.79,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 560
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d5200",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D5200",
+   "annee": 2012,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 555
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d5500",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D5500",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 470
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d7000",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D7000",
+   "annee": 2010,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.79,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 780
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d7100",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D7100",
+   "annee": 2013,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 765
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d700",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D700",
+   "annee": 2008,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 12,1 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 8.46,
+    "resolution_px": [
+     4256,
+     2832
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1075
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d800",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D800",
+   "annee": 2012,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 36,3 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.88,
+    "resolution_px": [
+     7360,
+     4912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1000
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d800e",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D800E",
+   "annee": 2012,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 36,3 Mpx (filtre passe-bas neutralisé)",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.88,
+    "resolution_px": [
+     7360,
+     4912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1000
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-df",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "Df",
+   "annee": 2013,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 16,2 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 7.31,
+    "resolution_px": [
+     4928,
+     3280
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 765
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3",
+   "annee": 2007,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 12,1 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 8.46,
+    "resolution_px": [
+     4256,
+     2832
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1300
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d3s",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D3S",
+   "annee": 2009,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 12,1 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 8.46,
+    "resolution_px": [
+     4256,
+     2832
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1325
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d4",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D4",
+   "annee": 2012,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 16,2 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 7.31,
+    "resolution_px": [
+     4928,
+     3280
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1340
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d4s",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D4S",
+   "annee": 2014,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 16,2 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 7.31,
+    "resolution_px": [
+     4928,
+     3280
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1350
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d5",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D5",
+   "annee": 2016,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 20,8 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 6.45,
+    "resolution_px": [
+     5568,
+     3712
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1405
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-d6",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "D6",
+   "annee": 2020,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 20,8 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 6.45,
+    "resolution_px": [
+     5568,
+     3712
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "F",
+    "tirage_capteur_mm": 46.5,
+    "poids_g": 1450
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-z5ii",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "Z5II",
+   "annee": 2025,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 24,5 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 5.94,
+    "resolution_px": [
+     6048,
+     4032
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "Z",
+    "tirage_capteur_mm": 16.0,
+    "poids_g": 700
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-z9",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "Z9",
+   "annee": 2021,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 45,7 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 4.35,
+    "resolution_px": [
+     8256,
+     5504
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "Z",
+    "tirage_capteur_mm": 16.0,
+    "poids_g": 1340
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-z30",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "Z30",
+   "annee": 2022,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 20,9 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.22,
+    "resolution_px": [
+     5568,
+     3712
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "Z",
+    "tirage_capteur_mm": 16.0,
+    "poids_g": 405
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "nikon-z50ii",
+   "type": "camera",
+   "marque": "Nikon",
+   "modele": "Z50II",
+   "annee": 2024,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 20,9 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.22,
+    "resolution_px": [
+     5568,
+     3712
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "Z",
+    "tirage_capteur_mm": 16.0,
+    "poids_g": 550
+   },
+   "liens": {
+    "constructeur": "https://www.nikon.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-7",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 7",
+   "annee": 2013,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 24,3 Mpx",
+     "largeur_mm": 35.8,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 5.97,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 474
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-7-v",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 7 V",
+   "annee": 2025,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS partiellement empilé 33 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 5.12,
+    "resolution_px": [
+     7008,
+     4672
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 695
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-7r",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 7R",
+   "annee": 2013,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 36,4 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.88,
+    "resolution_px": [
+     7360,
+     4912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 465
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-7s",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 7S",
+   "annee": 2014,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 12,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 8.4,
+    "resolution_px": [
+     4240,
+     2832
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 489
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-7cr",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 7CR",
+   "annee": 2023,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 61 Mpx",
+     "largeur_mm": 35.7,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 3.76,
+    "resolution_px": [
+     9504,
+     6336
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 515
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-9-ii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 9 II",
+   "annee": 2019,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 24,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 678
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-9-iii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 9 III",
+   "annee": 2023,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé à obturateur global 24,6 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 702
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-1-ii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 1 II",
+   "annee": 2024,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS empilé 50,1 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.16,
+    "resolution_px": [
+     8640,
+     5760
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 743
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-nex-5n",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "NEX-5N",
+   "annee": 2011,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 16,1 Mpx",
+     "largeur_mm": 23.4,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.76,
+    "resolution_px": [
+     4912,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 269
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-nex-6",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "NEX-6",
+   "annee": 2012,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 16,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.78,
+    "resolution_px": [
+     4912,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 345
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-nex-7",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "NEX-7",
+   "annee": 2011,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 350
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-5000",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 5000",
+   "annee": 2014,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 20,1 Mpx",
+     "largeur_mm": 23.2,
+     "hauteur_mm": 15.4
+    },
+    "pixel_um": 4.25,
+    "resolution_px": [
+     5456,
+     3632
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 269
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-5100",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 5100",
+   "annee": 2014,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 283
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-6100",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 6100",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 396
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-6300",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 6300",
+   "annee": 2016,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 404
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-6500",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 6500",
+   "annee": 2016,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 453
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-zv-e10",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "ZV-E10",
+   "annee": 2021,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 343
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-zv-e10-ii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "ZV-E10 II",
+   "annee": 2024,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI APS-C 26 Mpx",
+     "largeur_mm": 23.3,
+     "hauteur_mm": 15.5
+    },
+    "pixel_um": 3.76,
+    "resolution_px": [
+     6192,
+     4128
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "E",
+    "tirage_capteur_mm": 18.0,
+    "poids_g": 377
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-100",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 100",
+   "annee": 2006,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 6.1,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 545
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-700",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 700",
+   "annee": 2007,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4272,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 690
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-900",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 900",
+   "annee": 2008,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 24,6 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 5.94,
+    "resolution_px": [
+     6048,
+     4032
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 850
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-58",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 58",
+   "annee": 2013,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 20,1 Mpx (miroir fixe SLT)",
+     "largeur_mm": 23.2,
+     "hauteur_mm": 15.4
+    },
+    "pixel_um": 4.25,
+    "resolution_px": [
+     5456,
+     3632
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 492
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-65",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 65",
+   "annee": 2011,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx (miroir fixe SLT)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 543
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-68",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 68",
+   "annee": 2015,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx (miroir fixe SLT)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 610
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-77",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 77",
+   "annee": 2011,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx (miroir fixe SLT)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 653
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-77-ii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 77 II",
+   "annee": 2014,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx (miroir fixe SLT)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 647
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-99",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 99",
+   "annee": 2012,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 24,3 Mpx (miroir fixe SLT)",
+     "largeur_mm": 35.8,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.97,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 733
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sony-alpha-99-ii",
+   "type": "camera",
+   "marque": "Sony",
+   "modele": "Alpha 99 II",
+   "annee": 2016,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS BSI 42,4 Mpx (miroir fixe SLT)",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.51,
+    "resolution_px": [
+     7952,
+     5304
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "A",
+    "tirage_capteur_mm": 44.5,
+    "poids_g": 849
+   },
+   "liens": {
+    "constructeur": "https://www.sony.fr"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k10d",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K10D",
+   "annee": 2006,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CCD APS-C 10,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 6.07,
+    "resolution_px": [
+     3872,
+     2592
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 790
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k20d",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K20D",
+   "annee": 2008,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 14,6 Mpx",
+     "largeur_mm": 23.4,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 5.01,
+    "resolution_px": [
+     4672,
+     3104
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 800
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-7",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-7",
+   "annee": 2009,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 14,6 Mpx",
+     "largeur_mm": 23.4,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 5.01,
+    "resolution_px": [
+     4672,
+     3104
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 750
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-x",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-x",
+   "annee": 2009,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,4 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 580
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-r",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-r",
+   "annee": 2010,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 12,4 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.8
+    },
+    "pixel_um": 5.5,
+    "resolution_px": [
+     4288,
+     2848
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 598
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-5",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-5",
+   "annee": 2010,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,3 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.81,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 740
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-5-ii",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-5 II",
+   "annee": 2012,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,3 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.81,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 760
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-30",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-30",
+   "annee": 2012,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,3 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.81,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 650
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-50",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-50",
+   "annee": 2013,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 16,3 Mpx",
+     "largeur_mm": 23.7,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 4.81,
+    "resolution_px": [
+     4928,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 650
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-3",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-3",
+   "annee": 2013,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,4 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.91,
+    "resolution_px": [
+     6016,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 800
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-3-ii",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-3 II",
+   "annee": 2015,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,4 Mpx (GPS intégré)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.91,
+    "resolution_px": [
+     6016,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 785
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-3-mark-iii",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-3 Mark III",
+   "annee": 2021,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS BSI APS-C 25,7 Mpx",
+     "largeur_mm": 23.3,
+     "hauteur_mm": 15.5
+    },
+    "pixel_um": 3.76,
+    "resolution_px": [
+     6192,
+     4128
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 820
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-s2",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-S2",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 20,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.29,
+    "resolution_px": [
+     5472,
+     3648
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 678
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-70",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-70",
+   "annee": 2016,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 688
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-kp",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "KP",
+   "annee": 2017,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,3 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.91,
+    "resolution_px": [
+     6016,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 703
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-kf",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "KF",
+   "annee": 2022,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 684
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-1",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-1",
+   "annee": 2016,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 36,4 Mpx (GPS intégré)",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.88,
+    "resolution_px": [
+     7360,
+     4912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 1010
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "pentax-k-1-mark-ii",
+   "type": "camera",
+   "marque": "Pentax",
+   "modele": "K-1 Mark II",
+   "annee": 2018,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "reflex",
+    "capteur": {
+     "nom": "CMOS 36,4 Mpx (GPS intégré)",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.88,
+    "resolution_px": [
+     7360,
+     4912
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "K",
+    "tirage_capteur_mm": 45.46,
+    "poids_g": 1010
+   },
+   "liens": {
+    "constructeur": "https://www.ricoh-imaging.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t1",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T1",
+   "annee": 2014,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS II 16,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.82,
+    "resolution_px": [
+     4896,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 440
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t10",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T10",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS II 16,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 4.82,
+    "resolution_px": [
+     4896,
+     3264
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 381
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t20",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T20",
+   "annee": 2017,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS III 24,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 383
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t30",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T30",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 4 26,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     6240,
+     4160
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 383
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t50",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T50",
+   "annee": 2024,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 5 HR 40,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 3.04,
+    "resolution_px": [
+     7728,
+     5152
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 438
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t100",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T100",
+   "annee": 2018,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx (matrice de Bayer)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 448
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-t200",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-T200",
+   "annee": 2020,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx (matrice de Bayer)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 370
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-a7",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-A7",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS APS-C 24,2 Mpx (matrice de Bayer)",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 320
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-h1",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-H1",
+   "annee": 2018,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS III 24,3 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 673
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-h2s",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-H2S",
+   "annee": 2022,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 5 HS empilé 26,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     6240,
+     4160
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 660
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-e3",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-E3",
+   "annee": 2017,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS III 24,3 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.92,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 337
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-e4",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-E4",
+   "annee": 2021,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 4 26,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     6240,
+     4160
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 364
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-e5",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-E5",
+   "annee": 2025,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 5 HR 40,2 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.7
+    },
+    "pixel_um": 3.04,
+    "resolution_px": [
+     7728,
+     5152
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 445
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-pro2",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-Pro2",
+   "annee": 2016,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS III 24,3 Mpx",
+     "largeur_mm": 23.6,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 495
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-pro3",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-Pro3",
+   "annee": 2019,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 4 26,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     6240,
+     4160
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 497
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "fujifilm-x-m5",
+   "type": "camera",
+   "marque": "Fujifilm",
+   "modele": "X-M5",
+   "annee": 2024,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "X-Trans CMOS 4 26,1 Mpx",
+     "largeur_mm": 23.5,
+     "hauteur_mm": 15.6
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     6240,
+     4160
+    ],
+    "format": "aps-c",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "X",
+    "tirage_capteur_mm": 17.7,
+    "poids_g": 355
+   },
+   "liens": {
+    "constructeur": "https://www.fujifilm-x.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-g7",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix G7",
+   "annee": 2015,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     4592,
+     3448
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 410
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-g90",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix G90",
+   "annee": 2019,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 536
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-g100",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix G100",
+   "annee": 2020,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 352
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gx80",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GX80",
+   "annee": 2016,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.77,
+    "resolution_px": [
+     4592,
+     3448
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 426
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gx8",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GX8",
+   "annee": 2015,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 487
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gx9",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GX9",
+   "annee": 2018,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 450
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gh4",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GH4",
+   "annee": 2014,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 560
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gh5-ii",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GH5 II",
+   "annee": 2021,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 727
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-gh7",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix GH7",
+   "annee": 2024,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS BSI 25,2 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.0,
+    "resolution_px": [
+     5776,
+     4336
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 805
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-g9-ii",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix G9 II",
+   "annee": 2023,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 25,2 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.0,
+    "resolution_px": [
+     5776,
+     4336
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 658
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-s1",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix S1",
+   "annee": 2019,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 24,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 1017
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-s1h",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix S1H",
+   "annee": 2019,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 24,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 1164
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-s5-iix",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix S5 IIX",
+   "annee": 2023,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 24,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 740
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-s9",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix S9",
+   "annee": 2024,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 24,2 Mpx",
+     "largeur_mm": 35.6,
+     "hauteur_mm": 23.8
+    },
+    "pixel_um": 5.93,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 486
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "panasonic-lumix-s1r-ii",
+   "type": "camera",
+   "marque": "Panasonic",
+   "modele": "Lumix S1R II",
+   "annee": 2025,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 44,3 Mpx",
+     "largeur_mm": 35.8,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 4.4,
+    "resolution_px": [
+     8144,
+     5424
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 795
+   },
+   "liens": {
+    "constructeur": "https://www.panasonic.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m1",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M1",
+   "annee": 2013,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 497
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m1-mark-ii",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M1 Mark II",
+   "annee": 2016,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,4 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 574
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m1x",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M1X",
+   "annee": 2019,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,4 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 997
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m5",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M5",
+   "annee": 2012,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,1 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 425
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m5-mark-ii",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M5 Mark II",
+   "annee": 2015,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,1 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 469
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-om-d-e-m10",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "OM-D E-M10",
+   "annee": 2014,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,1 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 396
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-pen-f",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "PEN-F",
+   "annee": 2016,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 427
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-pen-e-pl8",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "PEN E-PL8",
+   "annee": 2016,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,1 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 374
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-pen-e-pl10",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "PEN E-PL10",
+   "annee": 2019,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 16,1 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.75,
+    "resolution_px": [
+     4608,
+     3456
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 380
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "olympus-pen-e-p7",
+   "type": "camera",
+   "marque": "Olympus",
+   "modele": "PEN E-P7",
+   "annee": 2021,
+   "gamme_prix": "entree",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,3 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 337
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "om-system-om-1-mark-ii",
+   "type": "camera",
+   "marque": "OM System",
+   "modele": "OM-1 Mark II",
+   "annee": 2024,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS empilé 20,4 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 599
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "om-system-om-3",
+   "type": "camera",
+   "marque": "OM System",
+   "modele": "OM-3",
+   "annee": 2025,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS empilé 20,4 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 496
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "om-system-om-5-mark-ii",
+   "type": "camera",
+   "marque": "OM System",
+   "modele": "OM-5 Mark II",
+   "annee": 2025,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "Live MOS 20,4 Mpx",
+     "largeur_mm": 17.3,
+     "hauteur_mm": 13.0
+    },
+    "pixel_um": 3.34,
+    "resolution_px": [
+     5184,
+     3888
+    ],
+    "format": "m43",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 12,
+    "connexion": "MFT",
+    "tirage_capteur_mm": 19.25,
+    "poids_g": 418
+   },
+   "liens": {
+    "constructeur": "https://explore.omsystem.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sigma-fp",
+   "type": "camera",
+   "marque": "Sigma",
+   "modele": "fp",
+   "annee": 2019,
+   "gamme_prix": "moyen",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 24,6 Mpx",
+     "largeur_mm": 35.9,
+     "hauteur_mm": 23.9
+    },
+    "pixel_um": 5.98,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 422
+   },
+   "liens": {
+    "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "sigma-fp-l",
+   "type": "camera",
+   "marque": "Sigma",
+   "modele": "fp L",
+   "annee": 2021,
+   "gamme_prix": "avance",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 61 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 3.78,
+    "resolution_px": [
+     9520,
+     6328
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 427
+   },
+   "liens": {
+    "constructeur": "https://www.sigma-global.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "leica-sl2",
+   "type": "camera",
+   "marque": "Leica",
+   "modele": "SL2",
+   "annee": 2019,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS 47,3 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 4.3,
+    "resolution_px": [
+     8368,
+     5584
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 916
+   },
+   "liens": {
+    "constructeur": "https://leica-camera.com"
+   },
+   "source_donnees": {
+    "statut": "a_verifier",
+    "reference": "Caractéristiques publiées par le constructeur, saisies en lot et non revérifiées une à une",
+    "note": "Fiche générée en lot depuis les caractéristiques publiées ; à revérifier avant usage critique."
+   },
+   "date_verification": "2026-12-06"
+  },
+  {
+   "id": "leica-sl2-s",
+   "type": "camera",
+   "marque": "Leica",
+   "modele": "SL2-S",
+   "annee": 2020,
+   "gamme_prix": "haut",
+   "specs": {
+    "categorie": "hybride",
+    "capteur": {
+     "nom": "CMOS BSI 24,6 Mpx",
+     "largeur_mm": 36.0,
+     "hauteur_mm": 24.0
+    },
+    "pixel_um": 6.0,
+    "resolution_px": [
+     6000,
+     4000
+    ],
+    "format": "plein_format",
+    "couleur": true,
+    "refroidie": false,
+    "bruit_lecture_e": null,
+    "capacite_puits_e": null,
+    "courant_obscurite_e_s": null,
+    "adc_bits": 14,
+    "connexion": "L",
+    "tirage_capteur_mm": 20.0,
+    "poids_g": 931
+   },
+   "liens": {
+    "constructeur": "https://leica-camera.com"
    },
    "source_donnees": {
     "statut": "a_verifier",
